@@ -10,7 +10,7 @@ The first step of Gradatim's cycle. It takes the user's idea and sets up the pro
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** a look at the folder, two or three questions, `git init` and one file. A quick start adds one read of the code, a round only where something is open, the drafts and one agreement. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** a look at the folder, two to four questions, `git init` and one file. A quick start adds one read of the code, a round only where something is open, the drafts and one agreement. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -24,7 +24,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 |---|---|---|
 | Agent file | `AGENTS.md` | reads, creates, changes |
 
-It also runs `git init` where no repository holds the folder. It reads the folder's other files, and changes none of them. Its quick start also writes, on their steps' behalf, what [the quick start](../method/references/quick-start.md)'s table lists.
+It also runs `git init` where no repository holds the folder. It reads the folder's other files, and changes none of them. At the user's yes, it turns on Claude Code's auto-update for Gradatim's marketplace with this skill's `scripts/auto-update.mjs`, which changes that switch alone. Its quick start also writes, on their steps' behalf, what [the quick start](../method/references/quick-start.md)'s table lists.
 
 ## Steps
 
@@ -35,7 +35,8 @@ It also runs `git init` where no repository holds the folder. It reads the folde
    - which paths of [the documents](../method/references/documents.md)' map hold a file of the project's own, in any folder: one is enough for Gradatim's documents to go in `docs/gradatim/`;
    - a git rule in its instruction files, such as one that asks first or bars git writes; and, through the host's map, its hooks, its settings and its own skills;
    - whether its `AGENTS.md` holds the line "The documents flow top-down: …", which ends the run as "Stop" says;
-   - whether a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` sits in it or in a folder above it. The user's own `.claude/CLAUDE.md` in their home folder doesn't count.
+   - whether a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` sits in it or in a folder above it. The user's own `.claude/CLAUDE.md` in their home folder doesn't count;
+   - whether Gradatim updates itself: run this skill's `scripts/auto-update.mjs` once. Its first line starts with `off` only where Claude Code installed Gradatim from its marketplace and doesn't update it on its own.
 
    Done when you can say what the folder holds.
 3. **The idea.** Take it from the user's words, in this message or an earlier one, exactly as written: questioning it is the decide step's work. In a folder with code, where there are none, take what the project is from its README, and don't ask. Otherwise, if there is none, ask for it in plain text, with no options, and end your reply. Done when you have the idea.
@@ -48,8 +49,8 @@ It also runs `git init` where no repository holds the folder. It reads the folde
    - "One developer": each task is built on `main`, with no branch or pull request of its own unless it calls for one;
    - "A team": each task gets its own branch and a pull request.
 
-   Recommend what that folder shows, such as a team where its history has several authors, and otherwise one developer, with the reason. In a folder with code, ask it in one reply with "How should Gradatim start here?", whose options are "From what's here (Recommended)": one read of the code and one agreement to the first task's design; and "The full cycle": research, decide, concept, architecture and new sprint, each with its own agreement. There the options of "Who will work on this project?" name the base found, such as "One developer, on `master`". Above them, in two to six lines, say what you found and what Gradatim will do: the folder its documents go in; each git rule and hook, which it follows, asking where one refuses a write; and the project's own skills, each beside the Gradatim step that does the same work. A hook that refuses writes where Gradatim's documents go is asked about first, alone, as [the capabilities](../method/references/capabilities.md#a-refused-write) say. Done when the user chose.
-6. **Write**, in the folder the user chose: create it if it is new; run `git init` unless a repository holds it, as `git init <path>` when it isn't the folder you run in; and write `AGENTS.md` from the block below. Make no commit: that is the user's.
+   Recommend what that folder shows, such as a team where its history has several authors, and otherwise one developer, with the reason. In a folder with code, ask it in one reply with "How should Gradatim start here?", whose options are "From what's here (Recommended)": one read of the code and one agreement to the first task's design; and "The full cycle": research, decide, concept, architecture and new sprint, each with its own agreement. There the options of "Who will work on this project?" name the base found, such as "One developer, on `master`". Above them, in two to six lines, say what you found and what Gradatim will do: the folder its documents go in; each git rule and hook, which it follows, asking where one refuses a write; and the project's own skills, each beside the Gradatim step that does the same work. A hook that refuses writes where Gradatim's documents go is asked about first, alone, as [the capabilities](../method/references/capabilities.md#a-refused-write) say. Where Look's `auto-update.mjs` printed `off`, ask "Keep Gradatim up to date?" in the same reply, with the options "Update automatically (Recommended)": Claude Code then installs each new version of Gradatim in the background, without asking, and `/plugin`'s Marketplaces tab turns it off again; and "I'll update myself", with `claude plugin update gradatim@gradus`. Done when the user chose.
+6. **Write**, in the folder the user chose: create it if it is new; run `git init` unless a repository holds it, as `git init <path>` when it isn't the folder you run in; and write `AGENTS.md` from the block below. Make no commit: that is the user's. On "Update automatically", and only then, run `scripts/auto-update.mjs --on`, and say in a line what it printed.
 
    Where Gradatim's documents go in a folder of their own, add the folder's line below "This project follows Gradatim's cycle.", and write the list's paths inside that folder. The user may name another folder:
 

@@ -23,7 +23,7 @@
 |---|---|---|
 | Agent file | `AGENTS.md` | reads, creates, changes |
 
-It also runs `git init` where no repository holds the folder. It reads the folder's other files, and changes none of them. Its quick start also writes, on their steps' behalf, what [the quick start](../../skills/method/references/quick-start.md)'s table lists.
+It also runs `git init` where no repository holds the folder. It reads the folder's other files, and changes none of them. At the user's yes, it turns on Claude Code's auto-update for Gradatim's marketplace with this skill's `scripts/auto-update.mjs`, which changes that switch alone. Its quick start also writes, on their steps' behalf, what [the quick start](../../skills/method/references/quick-start.md)'s table lists.
 
 <!-- end of the generated block -->
 

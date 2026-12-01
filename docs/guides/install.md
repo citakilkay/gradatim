@@ -20,6 +20,7 @@ claude plugin install gradatim@gradus
 In a session, the same is `/plugin marketplace add citakilkay/gradatim`, then `/plugin install gradatim@gradus`, which opens the plugin's details so that you choose where it installs.
 
 - **Update:** `claude plugin marketplace update gradus`, which reads the repository again, then `claude plugin update gradatim@gradus`.
+- **Auto-update:** off for a marketplace from GitHub, until you turn it on. `init-project` offers to turn it on for Gradatim's marketplace; or run `/plugin`, open **Marketplaces**, choose `gradus`, and turn auto-update on. Claude Code then updates Gradatim in the background a few minutes into a session, and `/reload-plugins` or the next session loads it. Claude Code's desktop app turns that updater off for its sessions, so there the update comes from a session started in a terminal, or from the two commands above.
 - **Remove:** `claude plugin uninstall gradatim@gradus`. `claude plugin marketplace remove gradus` also drops the marketplace, and uninstalls every plugin installed from it.
 
 ### A subagent's model

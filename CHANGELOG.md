@@ -4,6 +4,12 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-01
+
+### Added
+
+- On Claude Code, `init-project` asks whether to keep Gradatim up to date, where you installed it from its marketplace and haven't chosen yet. At your yes it turns on Claude Code's auto-update for Gradatim's marketplace alone, the switch under Marketplaces in `/plugin`, where you can turn it off again. Claude Code then installs each new version in the background. Its desktop app turns that updater off in its own sessions, so there a new version arrives through a session started in a terminal.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
