@@ -10,7 +10,7 @@ The third step of Gradatim's cycle, and the one that runs again whenever the dir
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the idea and the research read; two to five rounds of up to four questions, drafted as you go; the agreement; on a change, one search for what it reaches, and the sync in a subagent. Fewer rounds for a small change. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the idea and the research read; two to five rounds of up to four questions, drafted as you go; the agreement; on a change, one search for what it reaches, and the sync. Fewer rounds for a small change. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -90,13 +90,13 @@ On a change, it also reads what its search for the change's reach finds. In the 
    - log the session in the index's change log.
 
    Where the index has another form, keep its rows and its form, and add yours to it. Other steps take a decision as final only by its row in the index, so write no row before the yes. Done when the marks are written.
-7. **Sync.** Where `AGENTS.md` links the concept, run [the sync](../method/references/sync.md) for the session's decisions: hand it to a subagent with the brief the sync gives, with the impact's documents as its list, or, where your host has no subagents, run it here. Otherwise skip it: the concept step writes its documents from the decisions. Done when you have its report, or you skipped it.
+7. **Sync.** Where `AGENTS.md` links the concept, run [the sync](../method/references/sync.md) here for the session's decisions, with the impact's documents as its list. Otherwise skip it: the concept step writes its documents from the decisions. Done when its report is written, or you skipped it.
 8. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: concept while `AGENTS.md` links no concept; else the step the change affects, such as concept for the plan or architecture for the stack. End with:
 
    ```
    **Decide: done.**
    **Written:** <the session file and the index, linked, and each record that gained a forward note>.
-   <the sync's drift report, word for word as it came back, or "No sync: there is no concept yet.", or "No sync: the concept is still a draft.">
+   <the sync's drift report, word for word as the sync wrote it, or "No sync: there is no concept yet.", or "No sync: the concept is still a draft.">
    **Open:** <the deferrals, each with its time, and the choices left for another step>, or nothing.
    **Next:** <step>, with <skill>: <why, from the project's state>.
    1. Start <skill> now (Recommended)

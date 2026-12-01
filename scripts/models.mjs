@@ -56,11 +56,10 @@ export function modelWordsIn(line) {
   return spansOf(line).filter((span) => FAMILIES.test(span) || PROVIDERS.test(span) || EFFORT.test(span) || (aboutEffort && LEVELS.test(span)));
 }
 
-// A line that hands work to a subagent: "hand <the job> to a subagent", "give a subagent <the job>", or the
-// sync's "In a subagent". It names its kind as "the model your host's map gives <kind>", or it links the sync,
-// which names the sync's own kind (writing rule 12). Code spans are set aside before the line is read.
+// A line that hands work to a subagent: "hand <the job> to a subagent", "give a subagent <the job>", or a
+// procedure's "In a subagent", as the sync's read until MTH-13 moved it into the session. It names its kind as
+// "the model your host's map gives <kind>" (writing rule 12). Code spans are set aside before the line is read.
 const HAND_OFF = /\bhand(?:s|ing)?\b[^.;:]*?\bto\s+(?:a|an|one|each)\s+(?:[a-z]+\s+)?subagents?\b|\bgives?\s+a\s+subagent\b|^\s*[-*]\s+\*\*In a subagent\*\*/i;
-const SYNC_LINK = /\]\((?:\.\.\/method\/references\/)?sync\.md(?:#[^)]*)?\)/;
 export function handOffProblems(text, kinds, { stepsOnly = true } = {}) {
   const named = new RegExp(`the model your host[’']s map gives (?:${kinds.map(escaped).join('|')})(?![a-z])`, 'i');
   const problems = [];
@@ -72,7 +71,7 @@ export function handOffProblems(text, kinds, { stepsOnly = true } = {}) {
     }
     if (!inSteps) continue;
     const plain = withoutCodeSpans(line);
-    if (!HAND_OFF.test(plain) || SYNC_LINK.test(line) || (kinds.length > 0 && named.test(plain))) continue;
+    if (!HAND_OFF.test(plain) || (kinds.length > 0 && named.test(plain))) continue;
     problems.push({ line: lineNo, text: line.trim() });
   }
   return problems;

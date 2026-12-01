@@ -8,6 +8,8 @@
 // pages: each quote is looked for in its file at the commit the header names, and in the file as it stands,
 // with no network and no write. A miss is a fault until the report and its index row are in git's last
 // commit, and a note after that, since the code moves on and no step may change the report.
+// Each kind opens with a TL;DR of one to five bullets, each citing the findings it rests on (RES-2). A
+// report the index lists may open with the Summary it had before, since an indexed report is append-only.
 //
 // Usage, from the project's folder or anywhere:
 //   node <the skill's folder>/scripts/check-report.mjs <report.md> [<report.md> …] [--offline]
@@ -26,9 +28,13 @@ import { basename, dirname, join, posix, resolve, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projectRootOf } from '../../method/scripts/check-docs.mjs';
 
-export const REPORT_PARTS = ['Summary', 'Findings', 'The options', 'Risks, watch-outs and trade-offs', 'Gaps', 'Sources', 'Notes'];
-export const COMPARISON_PARTS = ['Summary', 'The ideas side by side', 'Risks, watch-outs and trade-offs', 'Gaps', 'Notes'];
-export const CODE_PARTS = ['Summary', 'Findings', 'Risks, watch-outs and trade-offs', 'Gaps', 'Sources', 'Notes'];
+export const REPORT_PARTS = ['TL;DR', 'Findings', 'The options', 'Risks, watch-outs and trade-offs', 'Gaps', 'Sources', 'Notes'];
+export const COMPARISON_PARTS = ['TL;DR', 'The ideas side by side', 'Risks, watch-outs and trade-offs', 'Gaps', 'Notes'];
+export const CODE_PARTS = ['TL;DR', 'Findings', 'Risks, watch-outs and trade-offs', 'Gaps', 'Sources', 'Notes'];
+// The part each kind opens with, and the one a report indexed before RES-2 holds in its place.
+const TLDR = 'TL;DR';
+const OLD_OPENING = 'Summary';
+const MAX_BULLETS = 5;
 export const CODE_SECTIONS = ['What it does', 'Stack and structure', 'Commands and tests', 'Half built'];
 // The report on the project's code is told by its file name (MTH-8).
 export const isCode = (file) => /^\d{2,}-the-code\.md$/.test(basename(file));
@@ -174,8 +180,48 @@ function findingProblems(findings) {
   return problems;
 }
 
-export function shapeProblems(report, { folder, offline, code = false } = {}) {
-  if (code) return codeShapeProblems(report);
+// The parts in their order. A report the index lists may open with the Summary it had before RES-2 in the TL;DR's
+// place; a draft that does gets one problem, and the rest of its parts are held to the order as they stand.
+function partsProblems(report, expected, { final, kind }) {
+  const problems = [];
+  const names = report.parts.map((part) => part.name);
+  const old = names[0] === OLD_OPENING;
+  if (old && !final)
+    problems.push(`the report opens with "${OLD_OPENING}": a new report opens with "${TLDR}" in its place, three to five bullets that each end with the findings they rest on; only a report the index listed before keeps its ${OLD_OPENING}`);
+  const read = old ? [TLDR, ...names.slice(1)] : names;
+  if (read.join('|') !== expected.join('|')) problems.push(`the parts are [${names.join(', ')}]; a ${kind} has ${expected.join(', ')}, in that order`);
+  return problems;
+}
+
+// The TL;DR: one to five bullets, each ending with the findings it rests on, as (F2), or as (01 F2) in a comparison, the
+// bullet on what is still open too. A line indented under a bullet goes on with it. Three as a floor, and that no bullet
+// names an option to take, are the template's and the judge's.
+function tldrProblems(report, { comparison }) {
+  if (!report.partAt[TLDR]) return [];
+  const problems = [];
+  const bullets = [];
+  for (const { text, index } of partLines(report, TLDR)) {
+    if (!text.trim()) continue;
+    if (/^[-*] /.test(text)) bullets.push({ text, index });
+    else if (/^\s+\S/.test(text) && bullets.length > 0) bullets[bullets.length - 1].text += ` ${text.trim()}`;
+    else problems.push(`line ${index + 1}: a line of "${TLDR}" that isn't a bullet: the ${TLDR} is three to five bullets, each ending with the findings it rests on`);
+  }
+  if (bullets.length === 0) problems.push(`"${TLDR}" has no bullet: it holds three to five, each ending with the findings it rests on`);
+  else if (bullets.length > MAX_BULLETS) problems.push(`"${TLDR}" has ${bullets.length} bullets: five at most`);
+  for (const { text, index } of bullets) {
+    if (!comparison) {
+      if (!/\bF\d+\b/.test(text)) problems.push(`line ${index + 1}: a bullet of "${TLDR}" cites no finding: it ends with the findings it rests on, as (F2)`);
+      continue;
+    }
+    const bare = /(?<!\b\d{2,} )\bF(\d+)\b/.exec(text);
+    if (bare) problems.push(`line ${index + 1}: a bullet of "${TLDR}" cites F${bare[1]} with no report's number: a comparison cites a finding as "NN Fk", such as (01 F2)`);
+    else if (!/\b\d{2,} F\d+\b/.test(text)) problems.push(`line ${index + 1}: a bullet of "${TLDR}" cites no finding: it ends with the findings it rests on, as (01 F2)`);
+  }
+  return problems;
+}
+
+export function shapeProblems(report, { folder, offline, code = false, final = false } = {}) {
+  if (code) return codeShapeProblems(report, { final });
   const problems = [];
   const comparison = isComparison(report);
   const expected = comparison ? COMPARISON_PARTS : REPORT_PARTS;
@@ -184,8 +230,8 @@ export function shapeProblems(report, { folder, offline, code = false } = {}) {
   else if (!/decides nothing/i.test(report.header)) problems.push(`the header line doesn't say that the report decides nothing`);
   else if (!comparison && !/Quotes:/.test(report.header)) problems.push(`the header line has no "Quotes:", where this script writes the count`);
   else if (!comparison && !/Missing:/.test(report.header)) problems.push(`the header line has no "Missing:", which says what a missing research tool would have added, or "nothing"`);
-  const names = report.parts.map((part) => part.name);
-  if (names.join('|') !== expected.join('|')) problems.push(`the parts are [${names.join(', ')}]; a ${comparison ? 'comparison' : 'report'} has ${expected.join(', ')}, in that order`);
+  problems.push(...partsProblems(report, expected, { final, kind: comparison ? 'comparison' : 'report' }));
+  problems.push(...tldrProblems(report, { comparison }));
 
   problems.push(...markedProblems(report));
 
@@ -268,7 +314,7 @@ function codeQuotesOf(report, sources) {
   return quotes;
 }
 
-function codeShapeProblems(report) {
+function codeShapeProblems(report, { final = false } = {}) {
   const problems = [];
   if (!/^#\s+\d{2,} · \S/.test(report.title)) problems.push(`the title isn't "# NN · What does the code already do?"`);
   if (!report.header) problems.push(`no header line in italics under the title`);
@@ -279,8 +325,8 @@ function codeShapeProblems(report) {
     if (!/\bRead:/.test(report.header)) problems.push(`the header line has no "Read:", which names the files the read covered`);
     if (!/\bNot read:/.test(report.header)) problems.push(`the header line has no "Not read:", which names what the read left out, or "nothing"`);
   }
-  const names = report.parts.map((part) => part.name);
-  if (names.join('|') !== CODE_PARTS.join('|')) problems.push(`the parts are [${names.join(', ')}]; a report on the code has ${CODE_PARTS.join(', ')}, in that order`);
+  problems.push(...partsProblems(report, CODE_PARTS, { final, kind: 'report on the code' }));
+  problems.push(...tldrProblems(report, { comparison: false }));
   const sections = partLines(report, 'Findings').map(({ text }) => /^###\s+(.+?)\s*$/.exec(text)?.[1]).filter(Boolean);
   if (sections.join('|') !== CODE_SECTIONS.join('|'))
     problems.push(`"Findings" has the sections [${sections.join(', ')}]; a report on the code has ${CODE_SECTIONS.join(', ')}, in that order`);
@@ -546,8 +592,8 @@ export async function checkReport(file, { offline = false, fetchPage = fetchText
   const text = readFileSync(file, 'utf8');
   const report = parse(text);
   const code = isCode(file);
-  const problems = shapeProblems(report, { folder: dirname(resolve(file)), offline, code });
   const final = indexed(file);
+  const problems = shapeProblems(report, { folder: dirname(resolve(file)), offline, code, final });
   const finalInGit = final && finalBefore(file);
   const before = finalInGit ? committed(file) : null;
   // Where marks may go: all of a draft; in an indexed report, only what follows its committed

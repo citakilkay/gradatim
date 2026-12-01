@@ -2,9 +2,12 @@
 
 *Researched 2026-11-04 for which book-metadata source (and how) Shelf uses for ISBN lookup. It decides nothing. Replaces [01](01-open-library.md). Depth: 5 sub-questions, 11 searches, 30 sources (4 of them live API calls), 3 read in full. Tools: Exa search and fetch, the check script's --text and --quote modes, curl against the live API. Missing: nothing; the Internet Archive Terms of Use page could not be read as text by any tool (see Gaps). Quotes: 27 of 29 found on their pages on 2026-11-04; 2 not reached.*
 
-## Summary
+## TL;DR
 
-Open Library offers three keyless, read-only ways to resolve an ISBN: `/isbn/{isbn}.json`, the Books API with `jscmd=data`, and `search.json` with an `isbn:` query (F1–F5). Covers come from a separate Covers API in three sizes, rate-limited by ISBN but not by cover ID, and a missing cover returns a 1×1 image unless `?default=false` is set (F6–F9). The usage policy asks for caching, a User-Agent with contact details, and low, human-driven volume, with 1 request per second unidentified (F10–F13). The catalogue data is CC0; the licence of cover images is not stated in the sources read (F14–F15). JSON endpoints and covers send `Access-Control-Allow-Origin: *`, but rate-limit responses do not (F16–F18). Coverage is high for English-language books and much thinner elsewhere, with duplicates and junk records, and the service was fully down for about two weeks in October 2024 (F19–F25).
+- Three keyless, read-only ways resolve an ISBN: `/isbn/{isbn}.json`, the Books API with `jscmd=data`, and `search.json` with an `isbn:` query; covers come from a separate Covers API in three sizes, rate-limited by ISBN but not by cover ID (F1–F5, F6–F9).
+- The usage policy asks for caching, a User-Agent with contact details, and low, human-driven volume, with 1 request a second unidentified; the catalogue data is CC0, and the cover images' licence isn't stated in the sources read (F10–F13, F14–F15).
+- The main risk is the service itself: it was fully down for about two weeks in October 2024, it has no offline mode of its own, and in a browser a rate-limited call comes back with no CORS header, so it looks like being offline (F16–F18, F23, F25).
+- Still open: coverage, high for English-language books and much thinner elsewhere, with duplicates and junk records, and the uptime, for which no figure was found (F19–F22, F24).
 
 ## Findings
 

@@ -31,7 +31,7 @@
 
 ## Testing
 
-<What is tested at which level, and the gate a change passes before it merges.>
+<The testing bar (`light` or `strict`), what is tested or checked by a reusable script, and the gate a change passes before it merges.>
 
 ## Open choices
 
@@ -49,6 +49,7 @@
 - **The opening line** names every decision the architecture rests on. Each decision it cites holds, or is drafted in the records.
 - **A module's code** is three capital letters, and each is the code of one module. It is never the name of a standard that a text writes with a number, such as UTF or ISO. Infrastructure work, such as the server, the sign-in or the hosting, gets a module of its own.
 - **Stories** are listed by id, one by one: every planned story of the MVP sits in a module. A module with no story yet leaves the cell empty. A review adds the story of a pick it plans to its module's cell.
+- **Testing:** open with the testing bar (`light` by default: logic that can break unseen, calculations, edge-case rules, money, kept data, security and shared seams; none for UI layout, copy, wiring, configuration or glue; or `strict`, testing every change, UI and end-to-end included). A project's own rule in `AGENTS.md` always wins. Under `light`, add no component-test or browser-test framework to a new project's gate unless asked.
 - **Open choices:** one row for each deferral that holds. With none, the part reads "Nothing open."
 - **No task is named,** since the tasks come with the sprints. The sync logs a task's change in the change log.
 - **A part of the project's own,** such as Security, Runtime or Observability, goes after Testing, only where the concept or the decisions raise it.

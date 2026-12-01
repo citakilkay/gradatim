@@ -2,9 +2,12 @@
 
 *Compared 2026-11-04 from [01](01-open-library.md) and [02](02-google-books.md), for which public book API Shelf uses for ISBN lookup. It decides nothing, and it adds no source.*
 
-## Summary
+## TL;DR
 
-Both APIs can return title, author names and a cover for an ISBN in one call from the browser, though Open Library's one-call endpoint is marked legacy (01 F2, 02 F2). They differ most on access and terms. Open Library needs no key and allows 1 to 3 requests a second, but it goes down with the Internet Archive (01 F13, 01 F14, 01 F16). Google Books failed every keyless call on the day of research, and quotas for one's own key are undocumented (02 F13, 02 F14). On storage, Open Library's data is CC0, and no rule on keeping covers on the device was found. Google's terms allow cached copies only as long as the cache header says, one day for covers (01 F19, 01 F8, 02 F7, 02 F19). Coverage is unmeasured for both: each has a large catalogue and reported misses (01 F9, 01 F10, 02 F8, 02 F10).
+- Both can return a book's title, author names and cover for an ISBN in one call from the browser, though Open Library's one-call endpoint is marked legacy (01 F2, 02 F2).
+- They differ most on access: Open Library needs no key and allows 1 to 3 requests a second, but goes down with the Internet Archive; Google Books failed every keyless call on the day of research, and the quotas for a key of its own are undocumented (01 F13, 01 F14, 01 F16, 02 F13, 02 F14).
+- On storage, Open Library's data is CC0, and no rule on keeping covers on the device was found; Google's terms allow cached copies only as long as the cache header says, one day for covers (01 F19, 01 F8, 02 F7, 02 F19).
+- Still open: coverage, unmeasured for both, each with a large catalogue and reported misses (01 F9, 01 F10, 02 F8, 02 F10).
 
 ## The ideas side by side
 

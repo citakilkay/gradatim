@@ -13,13 +13,13 @@
 | 7 | design task | `design-task` | Brainstorms a task with the user and writes its design | For each task, in the board's order | build task | 7 |
 | 8 | build task | `build-task` | Builds the task and makes sure it works. A problem that needs thought becomes an issue | After the task's design | close task | 8a |
 | 9 | close task | `close-task` | Checks the criteria, reviews the code, updates what the task made stale, and seals the task | After the task's build | draft PR where a pull request is due; else design task for the next task, or close sprint when no task is left to do | 8b |
-| 10 | draft PR | `draft-pr` | Opens a draft pull request, with an explainer when it is large | After a task's close, where a pull request is due | design task for the next task; close sprint when no task is left to do | 9a |
+| 10 | draft PR | `draft-pr` | Opens a draft pull request, with an explainer when it is large | After a task's close, where a pull request is due; any time for two branches | design task for the next task; close sprint when no task is left to do | 9a |
 | 11 | close sprint | `close-sprint` | Checks the sprint's critical changes, defers what is left, brings the main documents in line, and seals the sprint | When the sprint's work is done | release when there is something to ship; else review when it is due; else new sprint | 9b |
 | 12 | release | `ship-release` | Ships by the runbook, checks the release and records it. Rolls back a release that fails its check | After a sprint's close, and any time | review when it is due; else new sprint | — |
 | 13 | review | `review-project` | Ranks improvements to the architecture, the UX and the features in an artifact, with badges. The user's picks become stories | Suggested after two or three sprint closes | new sprint; decide for a pick that changes the direction, architecture for one that changes the stack or the modules | 10 |
 | 14 | demo | `record-demo` | Records a walkthrough of the feature the user asks for, or the whole UI | Any time the project has a UI | the step the user was on | Bonus |
 
-The last column is the step's number in the owner's idea, which has two steps 8 and two steps 9.
+The last column is the step's number in the idea, which has two steps 8 and two steps 9.
 
 ## The loops
 
@@ -44,7 +44,7 @@ At most one sprint is open at a time.
 | A question needs facts | research | decide, if the facts change a choice |
 | A build meets a problem that needs thought, not a quick fix | build task writes an issue and goes on with what doesn't depend on it | new sprint offers the issue |
 | A task's close finds work that has to wait | close task, through new sprint's "add a task" | The task loop, or deferral at the sprint's close |
-| An urgent bug, or a task the user asks for | new sprint's "add a task": its place in the order, the capacity and a log row | The task loop |
+| An urgent bug, or a task the user asks for | new sprint's "add a task", with its story where none holds it | The task loop |
 | A release fails its check | release rolls it back by the runbook and records that | new sprint opens the next sprint with the fix first |
 | Any of the last three while no sprint is open | new sprint opens the next sprint with that work first | The task loop |
 | The user picks a review's recommendation | review adds it as a story | new sprint takes it. A pick that changes the direction goes to decide, and one that changes the stack to architecture |
@@ -53,7 +53,7 @@ At most one sprint is open at a time.
 ## Where the project stands
 
 Read the project's state from its documents, never from memory:
-- **The open sprint** is the one that `docs/sprints/README.md` lists as `open`. There is none before the first new sprint, and none between a sprint's close and the next new sprint.
+- **The open sprint** is the one that `docs/sprints/README.md` lists as `open`. There is none before the first new sprint, nor between a sprint's close and the next one.
 - **The next task** is the first `to-do` task on the open sprint's board whose dependencies are all `completed`.
 - **A task under way** is `in-progress` on the board.
 - **A task built** is `in-progress`, with a row in its log that opens "Built by the build task step": close task comes next.

@@ -2,9 +2,13 @@
 
 *Researched 2026-11-04 for which public book API Shelf uses for ISBN lookup (Open Library vs Google Books). It decides nothing. Depth: 5 sub-questions, 8 searches, 20 sources, 7 read in full. Tools: WebSearch, the check script's --text and --quote modes, and curl for keyless test calls to the API and the cover endpoint (no key, no sign-in, a plain user agent). Missing: Firecrawl or Exa would have given clean full text of the Stack Overflow threads (stackoverflow.com and its mirror refused a plain fetch, 403 and 401) and of the 2025 UK/Lithuania metadata paper (503), and a search that returns page content would have found a measured ISBN hit rate, if one exists; the Google Cloud console quota page needs a sign-in and was not opened. Quotes: 32 of 33 found on their pages on 2026-11-04; 1 not reached.*
 
-## Summary
+## TL;DR
 
-One keyless GET to `volumes?q=isbn:<n>` is documented to return title, authors, ISBN-10/13 identifiers and cover links together (F1, F2, F3). Covers come as Google-hosted URLs in up to six sizes, served with a one-day cache header, and Google's API terms forbid keeping copies longer than the cache header allows, which bears directly on offline shelves (F5, F6, F7). Google Books holds more than 40 million scanned titles, but ISBN queries miss some valid books and can surface the wrong edition or cover, and results vary by country (F8, F9, F10, F11). On 2026-11-04 every keyless call failed with HTTP 429 on a shared project's daily quota, so in practice a key is needed; quotas for one's own key are undocumented and reported inconsistently (F12, F13, F14). The Books API's own terms forbid charging users without Google's permission, and the branding rules require "powered by Google" attribution, a link to Google Books per result, and unaltered results (F16, F17, F18).
+- One keyless GET to `volumes?q=isbn:<n>` is documented to return the title, the authors, the ISBN-10 and ISBN-13 identifiers and cover links together (F1, F2, F3).
+- Covers come as Google-hosted links in up to six sizes, with a one-day cache header, and Google's API terms forbid keeping copies longer than that header allows, which bears on offline shelves (F5, F6, F7).
+- The main risk is access: every keyless call failed with HTTP 429 on the day of research, so in practice it takes a key, whose quotas are undocumented and reported inconsistently (F12, F13, F14).
+- The Books terms forbid charging users without Google's permission, and the branding rules require "powered by Google", a link to Google Books for each result, and results left unaltered (F16, F17, F18).
+- Still open: how well it covers Shelf's books. It holds more than 40 million scanned titles, but ISBN queries miss some valid books, can surface the wrong edition or cover, and vary by country (F8, F9, F10, F11).
 
 ## Findings
 

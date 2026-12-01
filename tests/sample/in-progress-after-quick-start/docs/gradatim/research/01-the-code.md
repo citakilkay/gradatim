@@ -2,9 +2,12 @@
 
 *Read 2026-11-18 at commit `1d1d773`, for what the plan and the decisions start from. It decides nothing. Read: 20 files, every file git lists: `src/shelf.js`, `package.json`, `.gitignore`, `README.md`, `AGENTS.md` (with its uncommitted change), `.claude/` (settings, hook, skill) and `docs/` (notes, issues, specs, decisions, agents, sprints). Not read: nothing; no secret file is in the repository, and no `node_modules/` or built files are there.*
 
-## Summary
+## TL;DR
 
-A reader opens one page, adds a book by its title, and sees every book with its shelf, which is always "To read" (F1); a script reads the same list as JSON at `GET /books` (F2). It is one ES module on Node's own `http` module, with no dependency and no framework (F3, F4). There are no test files, though `npm test` runs `node --test` (F5). Half built: SHF-3, shelves the reader names, is in progress with a design and a to-do in the code (F6); STO-1, keeping the books in a file, is to do while the books live in memory (F7); BOK-4, the year's count of finished books, is to do and rests on a "Finished" shelf that does not exist yet (F8); the open issue on port 3000 (F9).
+- A reader opens one page, adds a book by its title, and sees every book with its shelf, which is always "To read"; a script reads the same list as JSON at `GET /books` (F1, F2).
+- It is one ES module on Node's own `http` module, with no dependency and no framework (F3, F4).
+- The risk that matters most to a later step: there are no test files, though `npm test` runs `node --test` (F5).
+- Half built: SHF-3, shelves the reader names, is in progress with a design and a to-do in the code; STO-1, keeping the books in a file, is to do while the books live in memory; BOK-4, the year's count of finished books, is to do and rests on a "Finished" shelf that does not exist yet; and the issue on port 3000 is open (F6, F7, F8, F9).
 
 ## Findings
 

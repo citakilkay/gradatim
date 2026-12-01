@@ -7,9 +7,11 @@
 
 *Compared YYYY-MM-DD from [NN](NN-<topic>.md) and [NN](NN-<topic>.md), for <the choice it feeds>. It decides nothing, and it adds no source.*
 
-## Summary
+## TL;DR
 
-<Three to six lines: where the ideas differ, and where they are alike. No idea is named as the one to take.>
+- <Where the ideas differ most> (01 F2, 02 F1).
+- <Where they are alike> (01 F3, 02 F3).
+- <What is still open> (02 F4).
 
 ## The ideas side by side
 
@@ -30,5 +32,6 @@
 ## Notes
 ````
 
+- **TL;DR:** three to five short bullets in plain words, for a reader who stops there: where the ideas differ most, where they are alike, and what is still open. Each ends with the findings it rests on, as `(01 F2, 02 F1)`, and none names an idea as the one to take.
 - **The table:** one row per question that the reports share, and one column per idea. Each cell ends with the finding it rests on, or says "not found" with the report's number.
 - **No pick.** The comparison sets out how the ideas differ. Choosing one is the decide step's work.

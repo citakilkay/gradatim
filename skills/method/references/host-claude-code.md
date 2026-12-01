@@ -1,13 +1,13 @@
 # Claude Code
 
-*The map from each capability in [capabilities.md](capabilities.md) to Claude Code's tools. Checked on 2026-10-28, against Claude Code's docs and version 2.1.301; the instruction file on 2026-11-02, against its memory docs; the artifact on 2026-11-10, against its artifacts docs and version 2.1.318; the browsers on 2026-11-08, against its desktop and Chrome docs; a subagent's model on 2026-11-13, against its subagents docs and version 2.1.322; hooks on 2026-11-18, against its hooks docs. Tried here.*
+*The map from each capability in [capabilities.md](capabilities.md) to Claude Code's tools. Checked on 2026-10-28, against Claude Code's docs and version 2.1.301; the instruction file on 2026-11-02, against its memory docs; the artifact on 2026-11-10, against its artifacts docs and version 2.1.318; the browsers on 2026-11-08, against its desktop and Chrome docs; a subagent's model on 2026-11-13, against its subagents docs and version 2.1.322; hooks on 2026-11-18, against its hooks docs; the fetch on 2026-11-29, against runs on version 2.1.332. Tried here.*
 
 | Capability | Tool | Notes |
 |---|---|---|
 | Ask the user | `AskUserQuestion` | 1 to 4 questions per call, each with 2 to 4 options and a header of at most 12 characters. The tool adds "Other". Subagents don't have it, and a `claude -p` run doesn't offer it |
-| Hand work to a subagent | `Agent` | It runs in the background by default, so wait for its result. To give a subagent an answer, continue it by its id with `SendMessage`, which may need loading first |
+| Hand work to a subagent | `Agent` | Work here unless the step hands the job off, or leaves the choice to you. It runs in the background by default, so wait for its result. To give a subagent an answer, continue it by its id with `SendMessage`, which may need loading first |
 | Search the web | `WebSearch` | Not on Amazon Bedrock |
-| Fetch a page | `WebFetch` | A second model summarises the page, so where exact text matters, fetch it with a command |
+| Fetch a page | `WebFetch`, or the `web-fetch` agent through `Agent` | A session may have no `WebFetch`, as on 2.1.332: its `web-fetch` agent fetches, on Haiku, and a subagent has `WebFetch`. A second model summarises the page, so where exact text matters, fetch it with a command |
 | Research tools | The MCP servers the user added | Their tools may be listed by name only: load them with `ToolSearch` |
 | Drive a browser | The desktop app's Browser pane, or an MCP server such as Playwright MCP; Claude in Chrome last | The Browser pane, in the desktop app's local sessions, has a clean profile with none of the user's logins. Claude in Chrome drives the user's own Chrome and logins: use it only for a check that needs their signed-in session, at their yes. It needs a direct Anthropic plan and `/login`, starts with `claude --chrome`, and doesn't run in WSL |
 | Run a command | `Bash`, and `PowerShell` on Windows | The user's permission mode decides which commands ask first |

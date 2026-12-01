@@ -27,10 +27,10 @@ Done when the wrap prints "no fault". Where a command is refused, give the user 
 - Give the file's path with the step's summary, and say to open it in a browser.
 - Where your host's map says it can publish, the agreement gains "Yes, and publish it: <what the map says publishing makes>", before "Not yet". It runs after the final marks, as a git write does. Publish the file as it is, under its `<title>`, and only at that yes.
 - The agreement then holds three options: final, publish and Not yet.
-- **A PR's explainer** takes no such option. Where your host's map says it can publish, and no rule of the user's bars it, write it outside the project, in your host's scratch folder, and publish it once it is wrapped, with no question: its step gives the page's address, and the project keeps no file. Else it stays at its path in `docs/artifacts/`, on the pull request's branch.
+- **A PR's explainer** takes no such option. Where your host's map says it can publish, and no rule of the user's bars it, write it outside the project, in your host's scratch folder, and publish it once it is wrapped, with no question: its step gives the page's address, and the project keeps no file. Else it stays at its path in `docs/artifacts/`, on the pull request's branch, where its step writes the sprint's row; any other pull request gets none.
 
 ## Keeping it current
 
-- **The overview** shows the plan: the concept, the MVP, the roadmap and the phases. Concept makes it again when the plan changes, and review when its picks add stories. The sync leaves it to concept, and says so.
+- **The overview** shows the plan: the concept, the MVP, the roadmap and the phases. Concept makes it again when the plan changes, review when its picks add stories, and new sprint when an added task adds one. The sync leaves it to concept, and says so.
 - **A PR's explainer** changes only while its PR is open, and is sealed at the merge.
 - **A review report** is a draft until the sprint rules list it, and sealed from then on.

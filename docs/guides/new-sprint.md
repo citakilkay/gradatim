@@ -14,8 +14,8 @@
 ## When to use it
 
 - The user asks for Gradatim's new sprint step, to plan the next sprint, or to open the first one.
-- The user asks to add a task to the open sprint: an urgent bug, or work split off a task.
-- Not for a change to a story, the cut, the roadmap's order or an estimate: that is [`write-concept`](write-concept.md). Not for the stack, the structure or a module: that is [`write-architecture`](write-architecture.md). Not for a change of direction: that is [`decide-direction`](decide-direction.md). Not for designing a task: that is [`design-task`](design-task.md). Not for closing a sprint: that is [`close-sprint`](close-sprint.md). Not for a folder with no Gradatim project: that is [`init-project`](init-project.md).
+- The user asks to add a task to the open sprint: an urgent bug, work split off a task, or new work that no story holds yet.
+- Not for a change to the plan with no task to add, such as an estimate or the cut: that is [`write-concept`](write-concept.md). Not for the stack, the structure or a module: that is [`write-architecture`](write-architecture.md). Not for a change of direction: that is [`decide-direction`](decide-direction.md). Not for designing a task: that is [`design-task`](design-task.md). Not for closing a sprint: that is [`close-sprint`](close-sprint.md). Not for a folder with no Gradatim project: that is [`init-project`](init-project.md).
 
 ## What it reads and writes
 
@@ -23,10 +23,11 @@
 |---|---|---|
 | Agent file | `AGENTS.md` | reads |
 | Decisions index | `docs/decisions/README.md` | reads |
-| MVP | `docs/MVP.md` | reads |
-| Roadmap | `docs/ROADMAP.md` | reads |
-| Phase | `docs/PHASE-<k>.md` | reads |
-| Architecture | `docs/ARCHITECTURE.md` | reads |
+| MVP | `docs/MVP.md` | reads, changes |
+| Roadmap | `docs/ROADMAP.md` | reads, changes |
+| Phase | `docs/PHASE-<k>.md` | reads, changes |
+| Overview | `docs/artifacts/NN-overview.html` | reads, changes |
+| Architecture | `docs/ARCHITECTURE.md` | reads, changes |
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Release record | `docs/RELEASES.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads, creates, changes |
@@ -35,6 +36,6 @@
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, changes |
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads, changes |
 
-It changes the rules, the items and the issues only at the yes. It writes nothing to git, and runs no sync.
+It changes the plan, the overview and a module's Stories cell only for an added task's new story, and these, the rules, the items and the issues only at the yes. A change that an added task brings goes through [the change](../../skills/method/references/change.md), with its sync. It writes nothing to git.
 
 <!-- end of the generated block -->

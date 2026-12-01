@@ -4,6 +4,22 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Added
+
+- When research proposed the topics, its summary ends with the model's own read of your idea, from the whole research: go, no-go or go if, with the findings behind it and what would change it. It binds nothing, picks no option, and no file holds it.
+- In a repository that Gradatim didn't set up, `draft-pr` runs when you call it by its name: it reads only git, GitHub and your rules, opens the draft, and writes nothing there. A plain ask for a pull request there stays your host's own.
+
+### Changed
+
+- Every research report, comparison and report on your code opens with a TL;DR of three to five short bullets, each ending with the findings it rests on, and research's summary shows each report's TL;DR. Reports your research index already lists keep their Summary.
+- A step does its work in your session unless a fresh context serves it better. `build-task` builds a task's steps here or in subagents, as the task calls for, and says which, and why, in one line.
+- The sync that carries a change down your documents runs in your session, after decide, architecture, a task's design, build and close, and a sprint's close.
+- `draft-pr` opens a draft for any two branches you name, whatever the sprint's state, and for a task that isn't closed yet, which its description notes under "Risks". It writes the sprint's row, with its agreement, only for a closed task of the open sprint; anywhere else it writes nothing in your project, and its last message asks you to say what to change.
+- `write-architecture` asks you to choose a `Light` (recommended) or `Strict` testing bar when existing code does not already settle it, and `design-task`, `build-task` and `close-task` follow it (with any testing rule in `AGENTS.md` winning). Under `light`, `build-task` writes tests first only for logic that can break unseen (calculations, edge-case rules, money, kept data, security and shared seams, or a small zero-dependency check script where no test runner exists) and shows UI layout, copy, wiring and configuration in a live browser or by numbered steps with no new browser tests or kept screenshots; `close-task`'s reviewer judges coverage against that bar.
+- `new-sprint` adds a task to the open sprint in one step, with one agreement. Where no story of your plan holds the work, it writes the story with the task, in the MVP or the phase, the roadmap, its module's stories and the overview. A task that goes against a decision or the plan's order is added in the same run, with a dated note under the decision and the sync that brings your documents in line. Only a change of your project's direction goes to `decide-direction`, or to `write-architecture` for the stack and the modules.
+
 ## [1.0.2] - 2026-11-28
 
 ### Changed

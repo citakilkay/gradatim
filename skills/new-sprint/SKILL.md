@@ -6,17 +6,17 @@ license: MIT
 
 # New sprint
 
-The sixth step of Gradatim's cycle, and the first of the delivery loop. From the plan, the architecture and the work left open, it agrees a sprint's scope with the user and writes the sprint: its rules on first use, a README whose board lists the tasks in the order of work, and a file for each task. It also adds a task to the open sprint. The plan's stories, cut, order and estimates are the concept step's, the modules and their codes are architecture's, and designing a task is design task's.
+The sixth step of Gradatim's cycle, and the first of the delivery loop. From the plan, the architecture and the work left open, it agrees a sprint's scope with the user and writes the sprint: its rules on first use, a README whose board lists the tasks in the order of work, and a file for each task. It also adds a task to the open sprint, with the story or the change it needs. Otherwise the plan's stories, cut, order and estimates are the concept step's, the modules and their codes are architecture's, and designing a task is design task's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the plan, the architecture and the work left open read; on first use one question on the size; one on the scope; the rules, the README and one file per task drafted and checked; the agreement; and at the yes the sprint's row and the `addressed by` marks. Adding a task shows the task, then writes it at the yes. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the plan, the architecture and the work left open read; on first use one question on the size; one on the scope; the rules, the README and one file per task drafted and checked; the agreement; and at the yes the sprint's row and the `addressed by` marks. Adding a task shows the task, with any story or change it brings, then writes them at the yes. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
 - The user asks for Gradatim's new sprint step, to plan the next sprint, or to open the first one.
-- The user asks to add a task to the open sprint: an urgent bug, or work split off a task.
-- Not for a change to a story, the cut, the roadmap's order or an estimate: that is `write-concept`. Not for the stack, the structure or a module: that is `write-architecture`. Not for a change of direction: that is `decide-direction`. Not for designing a task: that is `design-task`. Not for closing a sprint: that is `close-sprint`. Not for a folder with no Gradatim project: that is `init-project`.
+- The user asks to add a task to the open sprint: an urgent bug, work split off a task, or new work that no story holds yet.
+- Not for a change to the plan with no task to add, such as an estimate or the cut: that is `write-concept`. Not for the stack, the structure or a module: that is `write-architecture`. Not for a change of direction: that is `decide-direction`. Not for designing a task: that is `design-task`. Not for closing a sprint: that is `close-sprint`. Not for a folder with no Gradatim project: that is `init-project`.
 
 ## Reads and writes
 
@@ -24,10 +24,11 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 |---|---|---|
 | Agent file | `AGENTS.md` | reads |
 | Decisions index | `docs/decisions/README.md` | reads |
-| MVP | `docs/MVP.md` | reads |
-| Roadmap | `docs/ROADMAP.md` | reads |
-| Phase | `docs/PHASE-<k>.md` | reads |
-| Architecture | `docs/ARCHITECTURE.md` | reads |
+| MVP | `docs/MVP.md` | reads, changes |
+| Roadmap | `docs/ROADMAP.md` | reads, changes |
+| Phase | `docs/PHASE-<k>.md` | reads, changes |
+| Overview | `docs/artifacts/NN-overview.html` | reads, changes |
+| Architecture | `docs/ARCHITECTURE.md` | reads, changes |
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Release record | `docs/RELEASES.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads, creates, changes |
@@ -36,7 +37,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, changes |
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads, changes |
 
-It changes the rules, the items and the issues only at the yes. It writes nothing to git, and runs no sync.
+It changes the plan, the overview and a module's Stories cell only for an added task's new story, and these, the rules, the items and the issues only at the yes. A change that an added task brings goes through [the change](../method/references/change.md), with its sync. It writes nothing to git.
 
 ## Steps
 
@@ -121,7 +122,7 @@ It changes the rules, the items and the issues only at the yes. It writes nothin
   1. Start `close-sprint` now (Recommended)
   2. Stop here
   ```
-- If the user asks to change a story, the cut, the roadmap's order or a story's estimate, write nothing, and reply:
+- If the user asks to change a story, the cut, the roadmap's order or a story's estimate, with no task to add, write nothing, and reply:
 
   ```
   **Gradatim · new sprint**
@@ -129,6 +130,16 @@ It changes the rules, the items and the issues only at the yes. It writes nothin
   **New sprint: stopped.** <The ask> changes the plan, which is the concept step's: <what you found>. Nothing was written.
   **Next:** concept, with `write-concept`: it changes the plan.
   1. Start `write-concept` now (Recommended)
+  2. Stop here
+  ```
+- If a task the user asks for changes the project's direction, as [the change](../method/references/change.md) says, write nothing, and reply:
+
+  ```
+  **Gradatim · new sprint**
+
+  **New sprint: stopped.** <The ask> changes the project's direction: <why, in a line>. Nothing was written.
+  **Next:** <decide, with `decide-direction`, or architecture, with `write-architecture`, for the stack or the modules>: it makes the change.
+  1. Start `<its skill>` now (Recommended)
   2. Stop here
   ```
 - If the user says to stop at a question, keep what was drafted. End with "**New sprint: stopped.**", what was drafted, and that the next run offers to go on from it. Offer no option.

@@ -10,7 +10,7 @@ The eleventh step of Gradatim's cycle, and the last of the delivery loop. It clo
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the board, the tasks' last rows, the items and the seals, read; one question on the tasks left; one check in a subagent, with a question on what it couldn't show; the agreement; and at the yes the rows, the statuses, the items, the stories and the progress, the sync in a subagent, and one commit. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the board, the tasks' last rows, the items and the seals, read; one question on the tasks left; one check in a subagent, with a question on what it couldn't show; the agreement; and at the yes the rows, the statuses, the items, the stories and the progress, the sync, and one commit. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -116,7 +116,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
    3. **The statuses,** together: `deferred` in each such task's header and on the board; and `closed YYYY-MM-DD` in the README's header and in the rules' row, with the rules' change-log row, and a rule the user agreed to change. This seals the README, and each deferred task with its design.
    4. **The items:** each new one from [its template](assets/deferred-item.md); each file whose task is `completed`, deleted as a plain file, not by `git rm`; and each other taken file back to `Status: open`, with its row.
    5. **The plan:** `delivered` on each story's line, where the story sits whole, with a change-log row; and the roadmap's Progress line, with its row.
-   6. **The sync:** run [the sync](../method/references/sync.md) for the closed sprint: hand it to a subagent with the brief the sync gives, and the main documents as its list; a host with no subagents runs it here. Keep its report as it came.
+   6. **The sync:** run [the sync](../method/references/sync.md) here for the closed sprint, with the main documents as its list. Keep its report as the sync wrote it.
    7. **The checks:** check-design once more, then `node <this skill's folder>/../method/scripts/check-plan.mjs <the project's folder>`, and fix what they name in a living document.
    8. **The commit,** last, so that it holds the rest, unless a rule of the user's bars git writes:
 
@@ -136,7 +136,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
    **Closed:** sprint <n>, on YYYY-MM-DD: <the tasks closed>; <each task deferred, with its item's file name, or dropped>.
    **Items:** <each written, each deleted and each back to `open`, by its file name; each issue left open>, or none.
    **Delivered:** <the stories marked `delivered`>, or no story.
-   <the sync's drift report, word for word as it came back, from "**Drift report**" on>
+   <the sync's drift report, word for word as the sync wrote it, from "**Drift report**" on>
    **Git:** <the commit's message, on `<branch>`, pushed or not>, or, under the user's rule, the commands to run.
    **Open:** <what the check left, with the user's reason; a branch to push or a pull request to merge; each seal that no commit holds, which can't be checked until it is committed; what the report left for another step>, or nothing.
    **Review:** <due: two sprints have closed since the last review, or in all where none has run; or not due yet>.

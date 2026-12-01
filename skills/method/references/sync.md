@@ -1,20 +1,18 @@
 # The sync
 
-*How a change reaches every document it made stale. Written by MTH-3 on 2026-11-05. Decide, architecture, close task and close sprint run it after their user's yes, and design task and build task for a change they took: close task before it seals its task, design task and build task before their own final marks, the others after theirs. [documents.md](documents.md) holds the documents, their kinds and the hierarchy it follows.*
+*How a change reaches every document it made stale. Written by MTH-3 on 2026-11-05, and moved into the session by MTH-13 on 2026-11-29. Decide, architecture, close task and close sprint run it after their user's yes, and design task, build task and new sprint's "add a task" for a change they took: close task before it seals its task, design task, build task and "add a task" before their own final marks, the others after theirs. [documents.md](documents.md) holds the documents, their kinds and the hierarchy it follows.*
 
 **A usual sync:** one search for the change's ids and terms, the hits read, one edit per document, and the check. Fewer for a small change, more when it reaches many tasks.
 
 ## Who runs it, and how
 
-- **Its callers:** decide, for its decisions; architecture, for a changed stack or structure; design task, build task and close task, for a change they took, as [the change](change.md) says; close task, for what the task made stale; close sprint, for what the sprint built.
-- **In a subagent** where your host has one, on the model your host's map gives a build. Wait for its report. Without subagents, run it here, at the same point, and keep its report apart.
-- **The brief** holds:
-  - the absolute paths of the project, this file, documents.md, [the check](../scripts/check-docs.mjs) and your host's map;
+- **Its callers:** decide, for its decisions; architecture, for a changed stack or structure; design task, build task, close task and new sprint's "add a task", for a change they took, as [the change](change.md) says; close task, for what the task made stale; close sprint, for what the sprint built.
+- **Here, in the session,** at the point your caller names. Keep its report apart from the rest of the reply.
+- **From your caller:**
   - the source, with its record's path: the decisions and what they replace, a change and its note or record, the closed task and the facts it added, or the closed sprint;
-  - your list of documents to check, such as a task's "Documents to check on close";
-  - from design task, build task or close task, that the task's file and design are its own: leave them, and report what in them is stale;
-  - today's date;
-  - that its reply is the report alone. It asks the user nothing and hands a question back instead, starts no subagent, and runs no git command.
+  - its list of documents to check, such as a task's "Documents to check on close";
+  - from design task, build task or close task, that the task's file and design are its own: leave them, and report what in them is stale.
+- It asks the user nothing and runs no git command; a stale spot that needs a choice goes in the report, and your caller's commit holds the edits.
 
 ## What it may change
 
@@ -54,13 +52,13 @@ These documents only, and only while they are living. It creates and deletes non
 1. Read the source's record.
 2. Take the caller's list. Then search `docs/` and `AGENTS.md` once, for the source's ids, the ids it touches and the terms of what changed, and read each hit in its context.
 3. Go down the tiers from the highest document the change touches: the concept, the plan, the architecture with `AGENTS.md` and the agent docs, the open sprint, then the open tasks with their designs, issues and deferred items. Update each from the one above it, or leave it because it is still true. A fact a task added goes where facts of its kind live, such as a command in the agent docs.
-4. Run `node <the method's folder>/scripts/check-docs.mjs <the project's folder>`. Fix a fault that is clear and sits in a document you may change, such as a link to an issue, which becomes its file name in backticks. Report the rest.
+4. Run [the check](../scripts/check-docs.mjs): `node <the method's folder>/scripts/check-docs.mjs <the project's folder>`. Fix a fault that is clear and sits in a document you may change, such as a link to an issue, which becomes its file name in backticks. Report the rest.
 
 Done when the check shows no fault that your edits made, and the report is written.
 
 ## The report
 
-A subagent's whole reply, and what the caller shows in its final message:
+What the caller shows in its final message, word for word:
 
 ```
 **Drift report** for <the source>:

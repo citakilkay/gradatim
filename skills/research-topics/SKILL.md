@@ -65,13 +65,18 @@ It changes a report only by a dated note at its end. It reads the project's code
    Done when each topic's report passes the script.
 4. **Compare.** Only for ideas of one choice: write the comparison from [its template](assets/comparison.md), at its number. Write it from the ideas' reports alone. Each cell cites a finding, as `NN Fk`, and no idea is picked. Run the script on it. Done when it passes.
 5. **Agree.** Show the summary in one part per report, the comparison last. Each part gives:
-   - the question and its options;
-   - **Risks and trade-offs:** the risks, watch-outs and trade-offs, in two or three lines;
+   - its question;
+   - its TL;DR, as the report has it;
    - what is unverified, or rests on one source;
-   - what a missing tool would have added;
-   - whether it is enough to decide from, or what more research would settle.
+   - what a missing tool would have added.
 
-   For the report on the code, the part gives what exists, what is half built and what the read didn't read, in place of the options and the tools.
+   For the report on the code, the part gives its TL;DR and what the read didn't read.
+
+   Where step 2 asked which topics to research, end the summary with your own read of the idea, from the whole research: whether to go on with it, unless the user took only the code's read. Research decides nothing, so the read binds nothing, picks no option as the one to take, and no file holds it:
+
+   ```
+   **My own read, which binds nothing:** <go, no-go, or go if …>, from <NN Fk>, <NN Fk> and <NN Fk>. It would change if <…>.
+   ```
 
    Then ask in plain text, since a dialog would cover the summary, and end your reply:
 

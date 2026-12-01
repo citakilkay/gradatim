@@ -37,3 +37,9 @@
 It also reads the project's own code and files, and changes none of them. It changes `AGENTS.md` and the index only at the yes, and in a decision session adds only a forward note. [The sync](../../skills/method/references/sync.md) changes what its own table lists. It writes nothing to git.
 
 <!-- end of the generated block -->
+
+## Good to know
+
+- **The testing bar:** on a new project, or where existing code has no clear testing practice yet, architecture asks you to choose `Light` (recommended) or `Strict` and records the choice in `docs/ARCHITECTURE.md` and `docs/decisions/architecture.md`. Existing code that already has tests keeps the practice it shows with no extra question.
+- **`Light` vs `Strict`:** `Light` tests logic that can break unseen (calculations, edge-case rules, money, kept data, security and shared seams) and skips tests for UI layout, copy, wiring, configuration and glue, leaving UI to a browser or your look; UI can regress unseen in later tasks, while `Strict` tests every change at the cost of slower builds.
+- **Your own rule wins:** add a testing rule in `AGENTS.md`, whether stricter (such as testing every change) or looser, and later steps follow it over `docs/ARCHITECTURE.md`. If a rule leaves money, security or kept data unchecked, a step warns once and obeys.

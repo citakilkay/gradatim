@@ -35,5 +35,6 @@ It changes a report only by a dated note at its end. It reads the project's code
 ## Good to know
 
 - **On a project with code,** the code is read once, into `docs/research/NN-the-code.md`, which the later steps read in place of the code. The read runs none of the project's commands, and opens no secret file, such as `.env` or a key.
+- **Each report opens with a TL;DR,** three to five short bullets that end with the findings they rest on, and the summary at the end of a run shows each report's TL;DR. Where research proposed the topics, the summary ends with the model's own read of your idea, go, no-go or go if, which binds nothing, picks no option and goes in no file: choosing stays the decide step's.
 - **A report is final once the research index lists it.** A report with no row there is a draft that a stopped run left, and the next run asks first whether to finish it.
 - **Firecrawl and Exa** are used for the searches and the full reads where your host has them. Without them, research uses the host's own web search and fetch, and [When something goes wrong](install.md#when-something-goes-wrong) says how to add one.

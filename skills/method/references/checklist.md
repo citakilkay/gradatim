@@ -36,6 +36,6 @@
     - each Fixed part says what breaks without it;
     - the size line fits the skill's runs;
     - no step tells the model to verify or re-check its own work, or hands it to a reviewer subagent, unless the idea asks for the check;
-    - a subagent runs only work that is independent and big enough;
+    - the work runs here, and a subagent only where jobs run side by side, a look must not be coloured, or this context can't hold the work, or where the step leaves the choice to the model;
     - each hand-off names its kind, and one below Opus was adopted on a trial;
     - each line added after a failed run names that run in the task's design.

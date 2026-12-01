@@ -7,9 +7,11 @@
 
 *Researched YYYY-MM-DD for <the choice it feeds>. It decides nothing. Depth: <n> sub-questions, <n> searches, <n> sources, <n> read in full. Tools: <the tools used>. Missing: <what Firecrawl or Exa would have added>, or nothing. Quotes: not checked yet.*
 
-## Summary
+## TL;DR
 
-<Three to six lines on what the sources show, citing finding ids. No option is named as the one to take.>
+- <What the sources show for the question, in plain words> (F1, F3).
+- <The risk that matters most> (F2).
+- <What is still open> (F4).
 
 ## Findings
 
@@ -48,6 +50,7 @@
 ## The parts
 
 - **The header line:** where the report replaces an earlier one, add `Replaces [NN](NN-<topic>.md).` after "It decides nothing.". The script writes the quote count after "Quotes:".
+- **TL;DR:** three to five short bullets in plain words, for a reader who stops there: what the sources show for the question, the risk that matters most, and what is still open. Each ends with the findings it rests on, and none names an option as the one to take.
 - **Findings:** numbered F1, F2… across the report, under one heading per sub-question, and every bullet there is a finding: what the sources didn't settle goes in Gaps. Each finding ends with its sources' numbers and its confidence:
   - **high:** two independent sources, one of them primary;
   - **medium:** one primary source, or secondary sources that agree;

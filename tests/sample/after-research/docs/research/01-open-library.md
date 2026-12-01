@@ -2,9 +2,13 @@
 
 *Researched 2026-11-04 for which public book API Shelf uses for ISBN lookup (Open Library vs Google Books). It decides nothing. Depth: 5 sub-questions, 17 searches, 24 sources, 5 read in full. Tools: WebSearch, WebFetch, the check script's --quote and --text modes, curl for live API responses and headers. Missing: Firecrawl or Exa would have given clean full text of pages that scripts build or that a plain fetch couldn't reach (the Internet Archive's terms at archive.org/about/terms.php, a 2025 paper comparing Google Books and Open Library metadata, a 2024 outage report that returned 404), and search that returns page content, such as the openlibrary repo's nginx rate-limit config. Quotes: 32 of 32 found on their pages on 2026-11-04.*
 
-## Summary
+## TL;DR
 
-Open Library answers an ISBN lookup without a key, and one call to the legacy Books API (`/api/books?jscmd=data`) returns title, author names and cover URLs together; the newer ISBN API returns author keys only, so it takes a second request for names (F1, F2, F3). Covers come by plain URL in three sizes; lookups by ISBN are capped at 100 per IP per 5 minutes, lookups by cover ID are not, and cover images are served long-cacheable from archive.org (F5, F6, F7). The catalogue is large (nearly 38M editions in 2022) and a small spot check found recent and non-English titles, but about a third of editions carry no ISBN and imported records are of uneven quality (F9, F10, F11, F12). Rate limits are 1 request per second, 3 when identified; CORS is open; the October 2024 Internet Archive attacks took it offline for days (F14, F15, F16, F17). The data is CC0, but the usage guidelines say the API is not meant as a backend for high-traffic commercial services, and the covers carry their own rights (F19, F20, F21, F22).
+- One keyless call to the legacy Books API (`/api/books?jscmd=data`) returns a book's title, author names and cover links by its ISBN; the newer ISBN API gives author keys only, so the names take a second request (F1, F2, F3).
+- Covers come by plain URL in three sizes, served long-cacheable from archive.org; lookups by ISBN are capped at 100 per IP every 5 minutes, and lookups by cover ID are not (F5, F6, F7).
+- The main risk is the service itself: the October 2024 attacks on the Internet Archive took it offline for days. Calls are held to 1 a second, 3 when identified, and a browser may call it directly (F14, F15, F16, F17).
+- The data is CC0, but the guidelines say the API isn't meant as a backend for high-traffic commercial services, and the covers carry rights of their own (F19, F20, F21, F22).
+- Still open: how many of Shelf's books it holds. The catalogue held nearly 38M editions in 2022, but about a third of editions carry no ISBN, imported records are of uneven quality, and a six-ISBN spot check says little (F9, F10, F11, F12).
 
 ## Findings
 

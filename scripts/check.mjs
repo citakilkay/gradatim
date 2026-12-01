@@ -359,8 +359,8 @@ for (const file of portableFiles) {
 
 // A subagent's model (MTH-7, writing rule 12). No skill names a model, a provider or an effort in a code span:
 // the checklist joins the maps and the writing rules, which name what the rest may not. Each line of a skill's
-// Steps, or of the sync, that hands work to a subagent names a kind from the capabilities' table, or links the
-// sync. A map that gives models gives each kind exactly one, and Claude Code's map gives them.
+// Steps, or of a procedure, that hands work to a subagent names a kind from the capabilities' table. A map that
+// gives models gives each kind exactly one, and Claude Code's map gives them.
 const kinds = existsSync(capabilitiesFile) ? kindsIn(readFileSync(capabilitiesFile, 'utf8')) : [];
 if (existsSync(capabilitiesFile) && kinds.length === 0) error(shown(capabilitiesFile), `no table of the kinds of a subagent's job, headed "Kind"`);
 for (const file of portableFiles.filter((file) => file !== 'skills/method/references/checklist.md'))
@@ -376,7 +376,7 @@ const theSync = 'skills/method/references/sync.md';
 const procedures = [theSync, 'skills/method/references/quick-start.md', 'skills/method/references/change.md'];
 for (const file of [...files.filter((file) => /^(?:tests\/)?skills\/[^/]+\/SKILL\.md$/.test(file)), ...procedures].filter((file) => existsSync(join(root, file))))
   for (const { line } of handOffProblems(readFileSync(join(root, file), 'utf8'), kinds, { stepsOnly: !procedures.includes(file) }))
-    error(`${file}:${line}`, `hands work to a subagent with no kind: say "on the model your host's map gives <a kind from the capabilities' table>", or link the sync`);
+    error(`${file}:${line}`, `hands work to a subagent with no kind: say "on the model your host's map gives <a kind from the capabilities' table>"`);
 for (const name of mapNames) {
   const rows = mapModels(readFileSync(join(referencesDir, name), 'utf8'));
   if (rows === null) {
@@ -743,11 +743,12 @@ for (const file of files.filter((file) => SAMPLE_LAYER.test(file)))
 // The sample's research reports pass research-topics' own check, offline, so that its template,
 // its script and the kept states agree (RES-1). This repository's git isn't the sample's, so no
 // committed text is read. A layer holds no code, so a report on the code is checked for its shape
-// here, and for its quotes by the script's tests, on its state built whole (MTH-8).
+// here, and for its quotes by the script's tests, on its state built whole (MTH-8). A folder of Gradatim's own,
+// `docs/gradatim/research/`, is checked the same (RES-2).
 const reportCheck = join(skillsRoot, 'research-topics', 'scripts', 'check-report.mjs');
 if (existsSync(reportCheck)) {
   const { checkReport } = await import(pathToFileURL(reportCheck).href);
-  for (const file of files.filter((file) => /^tests\/sample\/[^/]+\/docs\/research\/\d{2,}-[^/]+\.md$/.test(file))) {
+  for (const file of files.filter((file) => /^tests\/sample\/[^/]+\/docs\/(?:gradatim\/)?research\/\d{2,}-[^/]+\.md$/.test(file))) {
     const { problems } = await checkReport(join(root, file), { offline: true, committed: () => null, readCode: false });
     for (const problem of problems) error(file, `research-topics' check of a report: ${problem}`);
   }

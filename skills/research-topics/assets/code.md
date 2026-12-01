@@ -32,9 +32,11 @@
 
 *Read YYYY-MM-DD at commit `<hash>`, for what the plan and the decisions start from. It decides nothing. Read: <n> files, <which, by folder>. Not read: <what, and why>, or nothing.*
 
-## Summary
+## TL;DR
 
-<Three to six lines: what a user can do with the code today, how it is built, and what is half built, citing finding ids.>
+- <What a user can do with the code today, and how it is built> (F1, F2).
+- <The risk that matters most to a later step> (F3).
+- Half built: <what is started and not finished, as "Half built" holds it, or nothing> (F4).
 
 ## Findings
 
@@ -77,6 +79,7 @@
 ## The parts
 
 - **The header line:** the commit is the one the read saw, in backticks after "at commit", or "with no commit" where the repository has none. "Read:" names how many files and which; "Not read:" names what was left out and why, such as a secret file, a folder of built files, or a module a large project left for later, or reads "nothing".
+- **TL;DR:** three to five short bullets in plain words, for a reader who stops there: what a user can do with the code today and how it is built, the risk that matters most to a later step, and, in a bullet that opens "Half built:", what is started and not finished. Each ends with the findings it rests on.
 - **Findings:** numbered F1, F2… across the four sections, which stay in this order. A section with nothing to say holds one line of plain text, such as "Nothing is half built.", not a bullet. Every finding but an inference carries, on the line below it, the exact line from its file in double quotes, after `> `, then its source's number; where a quote leaves words out, mark the gap with "…". A finding of "What it does" says what a user does, not how the code does it.
 - **Confidence:** high where a line shows the whole of it; medium where it rests on one file or the code shows it only in part; low where the files disagree; "Confidence: inference" for a reading of your own, naming the findings it builds on.
 - **Sources:** numbered in the order they are first cited, each a path from the project's folder in backticks, never a link: the report is append-only, and a later task may move the file.
