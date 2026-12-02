@@ -1,9 +1,10 @@
 // Wraps a Gradatim artifact in the kit, as ../references/artifacts.md says. The step writes only
 // the page's content, a <title> and one <main>. This script puts the kit's shell around it, in
-// place: the doctype, the charset and viewport metas, the title, and ../assets/artifact.css as the
-// kit's style. It then checks the page with check-artifact.mjs, and writes it only if it passes.
-// A page it wrapped before is wrapped again with the current kit; with the same kit it is left as
-// it is. It reads no network.
+// place: the doctype, the charset and viewport metas, the links to the kit's three fonts, the title,
+// and ../assets/artifact.css as the kit's style. It then checks the page with check-artifact.mjs,
+// and writes it only if it passes. A page it wrapped before is wrapped again with the current kit;
+// with the same kit it is left as it is. It reads no network: the page loads its fonts where it is
+// opened online, and falls back to the system's fonts offline.
 //
 // Usage, from anywhere:
 //   node <the method skill's folder>/scripts/wrap-artifact.mjs <file>… [--offline]
@@ -11,7 +12,7 @@
 
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { KIT_FILE, artifactKinds, checkArtifactText, formatFinding, kitHash } from './check-artifact.mjs';
+import { FONT_LINKS, KIT_FILE, artifactKinds, checkArtifactText, formatFinding, isFontLink, kitHash } from './check-artifact.mjs';
 
 const GENERATOR = 'Gradatim artifact kit';
 const COMMENTS = /<!--[\s\S]*?-->/g;
@@ -46,6 +47,7 @@ function keptByWrap(source, title, mainStart, mainEnd) {
   return (source.slice(0, mainStart) + source.slice(mainEnd))
     .replace(title[0], '')
     .replace(/<style\b[^>]*\bdata-kit\b[^>]*>[\s\S]*?<\/style\s*>/i, '')
+    .replace(/<link\b[^>]*>/gi, (link) => (isFontLink(link) ? '' : link))
     .replace(/<!doctype html>/i, '')
     .replace(/<\/?(?:html|head|body)\b[^>]*>/gi, '')
     .replace(/<meta\b[^>]*>/gi, (meta) => (/\b(?:charset|name\s*=\s*"(?:viewport|generator)")/i.test(meta) ? '' : meta));
@@ -64,6 +66,7 @@ export function pageOf({ title, main, lang }, css) {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<meta name="generator" content="${GENERATOR} ${hash}">`,
+    ...FONT_LINKS,
     `<title>${escapeText(title)}</title>`,
     `<style data-kit="${hash}">`,
     style,

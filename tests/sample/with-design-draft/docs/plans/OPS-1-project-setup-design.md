@@ -1,6 +1,6 @@
 # OPS-1 · Project setup and Cloudflare Pages: design
 
-*The design of task [OPS-1](../sprints/sprint-1/OPS-1-project-setup.md), for the MVP. Written by the design task step on 2026-11-07.*
+*The design of task [OPS-1](../sprints/sprint-1/OPS-1-project-setup.md), for the MVP. Written by the design task step on 2026-11-07. Stopped before the agreement: parts 1 and 2 of 3, the idea with its decision and the steps, approved in the chat; part 3, the criteria, the estimate and what to watch for, open.*
 
 ## The idea
 

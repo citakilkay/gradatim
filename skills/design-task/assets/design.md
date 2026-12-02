@@ -9,8 +9,10 @@
 
 ## The idea
 
+- <Today and after: what happens today, and what happens once the task is built, as a rule with one worked example> (decision <k>).
 - <A main idea, in one sentence: what the build does, and why> (decision <k>).
-- <A call made for the user, which they may overturn> (chosen for the user).
+- <An edge that changes behaviour, and what happens there> (decision <k>).
+- <A call made for the user, which they may overturn, with its reason> (chosen for the user).
 
 ## The user's decisions
 
@@ -52,7 +54,8 @@
 | YYYY-MM-DD | Written by the design task step. |
 ````
 
-- **The idea:** three to ten bullets. Each ends with "(decision k)", with a decision of the project that holds, by its id, or with "(chosen for the user)".
+- **A stopped run's draft:** a sentence in its opening line, after the date, names the parts approved in the chat and the parts still open, by number and title, such as "Stopped before the agreement: part 1 of 3, the idea, approved; parts 2 and 3, the steps and the criteria, open." The yes takes the sentence out.
+- **The idea:** three to ten bullets, opening with today and after, as a rule with one worked example. An edge that changes behaviour is a bullet too, and a call's bullet carries its reason. Each ends with "(decision k)", with a decision of the project that holds, by its id, or with "(chosen for the user)".
 - **The user's decisions** are numbered 1, 2… and cited as "(decision 2)". A `D` and a number names a decision of the project's index, and the check reads it so.
 - **The steps:** each a `### k.` heading, two to six bullets of behaviour, and its **Done when:** with its proof. The build reads the code, and picks the files and the names.
 - **The criteria:** one row for each criterion of the task, and for each one the design adds. The yes writes the added ones into the task, marked.

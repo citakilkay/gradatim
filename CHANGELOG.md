@@ -4,6 +4,16 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
+### Changed
+
+- `design-task` opens with a short brief: the facts behind the task's decisions, the questions ahead and the calls it made for you. Each option says what it changes and what it costs.
+- `design-task` offers the design in a few short parts, one a message, before it writes any file. Say yes for the next part, "write it" to approve the rest, or what to change. At your yes to the last part, the design is written, checked and marked.
+- A design you stop midway is kept as a draft that names the parts you approved, and the next run shows only the open ones.
+- The pages Gradatim makes, the overview, a pull request's explainer and a review report, read as short briefings: a bar at the top with a link to each section, a note beside each section's number, and a picture where it says more than a paragraph: what a user does as a flow, the parts a pull request changes as lanes, and a review's items in one strip, each as wide as its size.
+- A page loads its fonts, Spectral and IBM Plex, from Google Fonts where it is opened online, and reads in your system's fonts offline. Nothing else comes from the network, and no page runs a script.
+
 ## [1.1.1] - 2026-12-01
 
 ### Added

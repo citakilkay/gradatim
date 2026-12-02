@@ -1,31 +1,61 @@
 <title>{{Project}} overview</title>
 <main class="kit" data-kind="overview">
 
-<!-- The overview: what the project will look like, its milestones and their estimated times.
-     Fill each slot from the concept, the MVP, the roadmap and the phases. Repeat a part as often
-     as the plan needs, and drop a section that has nothing to show. Colours come only from the
-     kit's classes and tokens. Then run the wrap. -->
+<!-- The overview: what the project will look like, its milestones and their estimated times, as a short
+     briefing. Fill each slot from the concept, the MVP, the roadmap and the phases. Each heading says what
+     its section shows, a callout's label states a claim, and a caption says what to read from its part.
+     Repeat a part as often as the plan needs; drop a section that has nothing to show, and its link in the
+     top bar with it. No sketch of the screens: they are the design tasks' work. Colours come only from the
+     kit's classes and tokens, and parts.html, beside this template, holds any other part. Then run the wrap. -->
+
+<div class="topbar">
+  <span class="mark">{{Project}}</span>
+  <nav>
+    <a href="#short">The short version</a>
+    <a href="#path">Start to finish</a>
+    <a href="#plan">The plan</a>
+    <a href="#out">Left out</a>
+    <a href="#after">After the MVP</a>
+    <a href="#change-log">Change log</a>
+  </nav>
+</div>
 
 <header class="masthead">
   <p class="eyebrow">Overview</p>
-  <h1>{{Project}}</h1>
-  <p class="standfirst">{{What the project is and whom it is for, in one or two sentences}}</p>
-  <p class="meta"><span><b>Made</b> {{YYYY-MM-DD}}</span> <span><b>The plan</b> about {{n}} dev-days</span> <span><b>Milestones</b> {{n}}</span></p>
+  <h1>{{Project}}: {{what it gives its user, in a few words}}</h1>
+  <p class="standfirst">{{What the project is and whom it is for, in two or three sentences, the one that matters most in bold}}</p>
+  <p class="meta"><span><b>Made</b> {{YYYY-MM-DD}}</span> <span><b>The plan</b> about <span class="num">{{n}}</span> dev-days</span> <span><b>Milestones</b> <span class="num">{{n}}</span></span> <span><b>Decisions</b> {{D1 to D9}}</span></p>
 </header>
 
-<section class="sec" id="what">
-  <h2>What it will be</h2>
-  <p>{{The concept in a short paragraph: what a user does with it, and what it leaves out}}</p>
-  <ul>
-    <li>{{A trait that shapes it, with the decision behind it, such as D4}}</li>
-  </ul>
+<section class="sec" id="short">
+  <h2 data-note="If nothing else gets read">{{The plan as a claim, such as "Offline shelves first, then the account"}}</h2>
+  <p class="lede">{{The MVP and what follows it, in two or three sentences}}</p>
+  <!-- One callout with the sentence that matters most; a second, class="callout warn", only for a limit a reader must know. -->
+  <div class="callout">
+    <p class="label">{{The sentence that matters most, as a claim}}</p>
+    <p>{{What backs it, with the decision behind it, such as D4}}</p>
+  </div>
 </section>
 
-<section class="sec" id="milestones">
-  <h2>Milestones</h2>
+<section class="sec" id="path">
+  <h2 data-note="Start to finish">{{What a user does, as a claim}}</h2>
+  <!-- A flow of four to six steps, from the MVP's stories: what a user does, start to finish. key accents
+       the step that holds the MVP's promise. -->
+  <figure>
+    <ol class="flow">
+      <li><b>{{A step}}</b>{{what happens, in a few words}}</li>
+      <li class="key"><b>{{The step that holds the promise}}</b>{{what happens}}</li>
+      <li><b>{{A step}}</b>{{what happens}}</li>
+    </ol>
+    <figcaption>{{What to read from the flow, and the stories it covers}}</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="plan">
+  <h2 data-note="Order, not dates">{{The plan's shape as a claim, such as "The MVP is half the plan"}}</h2>
   <p>{{One sentence on the order, and how long the whole plan takes}}</p>
-  <!-- One li per milestone, in order. --from is where its bar starts and --share how long it is,
-       each a percentage of the whole plan's dev-days. A milestone after the MVP takes class="later". -->
+  <!-- One li per milestone, in order. --from is where its bar starts and --share how long it is, each a
+       percentage of the whole plan's dev-days, from 0% to 100%. A milestone after the MVP takes class="later". -->
   <ol class="timeline">
     <li style="--from:0%;--share:{{n}}%">
       <span class="t">{{The MVP}}</span>
@@ -40,34 +70,51 @@
       <span class="d">{{What it delivers, by its stories}}</span>
     </li>
   </ol>
+  <!-- Each milestone's stories as a track, in the order they are built: id, title, what a user gets, dev-days.
+       A story the code already meets, `existing` in the plan, reads "exists" in its figure. key tints a row
+       its milestone hinges on; the rows of a milestone after the MVP take class="later". -->
+  <h3>{{The MVP}}, in the order it is built</h3>
+  <ol class="track">
+    <li><span class="id">{{M1}}</span><span class="tx"><b>{{Its title}}</b> <span>{{what a user gets}}</span></span><span class="n">{{n}}</span></li>
+    <li class="key"><span class="id">{{M2}}</span><span class="tx"><b>{{Its title}}</b> <span>{{what a user gets}}</span></span><span class="n">{{n}}</span></li>
+  </ol>
+  <h3>{{Phase 1}}</h3>
+  <ol class="track">
+    <li class="later"><span class="id">{{P1.1}}</span><span class="tx"><b>{{Its title}}</b> <span>{{what a user gets}}</span></span><span class="n">{{n}}</span></li>
+  </ol>
+  <p>{{Dev-days on the right; what the tinted rows have in common}}</p>
 </section>
 
-<section class="sec" id="stories">
-  <h2>The stories</h2>
-  <!-- A story the code already meets, `existing` in the plan, reads "exists" in its Dev-days cell. -->
+<section class="sec" id="out">
+  <h2 data-note="By decision">What {{Project}} deliberately leaves out</h2>
   <div class="frame">
     <table>
-      <thead><tr><th>Story</th><th>What it gives</th><th>Milestone</th><th class="n">Dev-days</th></tr></thead>
+      <caption>{{What to read from it, such as "Each is a decision with its record."}}</caption>
+      <thead><tr><th>Not in {{Project}}</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td class="id">{{M1}}</td><td>{{What a user gets}}</td><td>{{The MVP}}</td><td class="n">{{n}}</td></tr>
+        <tr><td><b>{{What it leaves out}}</b></td><td>{{Why, with the decision, such as D8}}</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="sec" id="later">
-  <h2>What comes after</h2>
+<section class="sec" id="after">
+  <h2 data-note="The phases">{{What comes after the MVP, as a claim}}</h2>
   <div class="phases">
     <div class="phase now">
-      <p class="h">{{The MVP}}</p>
+      <p class="h">{{The MVP}} · first</p>
       <p class="w">{{Its aim, in a few words}}</p>
-      <p>{{Its stories, by id}}</p>
+      <dl><dt>Stories</dt><dd>{{M1 to M9}}, <b>{{n}} dev-days</b></dd><dt>Done when</dt><dd>{{Its done-when line}}</dd></dl>
     </div>
     <div class="phase later">
-      <p class="h">{{Phase 1}}</p>
+      <p class="h">{{Phase 1}} · next</p>
       <p class="w">{{Its aim, in a few words}}</p>
-      <p>{{Its stories, by id}}</p>
+      <dl><dt>Stories</dt><dd>{{P1.1 to P1.3}}, <b>{{n}} dev-days</b></dd><dt>Done when</dt><dd>{{Its done-when line}}</dd></dl>
     </div>
+  </div>
+  <!-- The step's own proposals, the stories whose Decisions read "none, proposed", one card each; drop this part where there are none. -->
+  <div class="opts">
+    <div class="opt"><span class="k">{{P2.1}} · proposed</span><b>{{Its title}}</b><span class="d">{{What it gives, in a line}}</span></div>
   </div>
 </section>
 

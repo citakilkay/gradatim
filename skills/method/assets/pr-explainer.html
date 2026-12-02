@@ -1,10 +1,25 @@
 <title>{{Project}} pull request: {{CAT-1, and what it does in a few words}}</title>
 <main class="kit" data-kind="pr-explainer">
 
-<!-- A pull request's explainer: what it aims at, and the features it changes or affects. Fill each
-     slot from the PR's tasks, their designs and the code. Repeat a part as often as the PR needs,
-     and drop a section that has nothing to show. Colours come only from the kit's classes and
-     tokens. Then run the wrap. -->
+<!-- A pull request's explainer: what it aims at, and the features it changes or affects, as a short
+     briefing. Fill each slot from the PR's tasks, their designs and the code. Each heading says what its
+     section shows, and a caption says what to read from its part. Repeat a part as often as the PR needs.
+     Every explainer keeps its before and after; drop another section that has nothing to show, and its
+     link in the top bar with it. Colours come only from
+     the kit's classes and tokens, and parts.html, beside this template, holds any other part. Then run the
+     wrap. -->
+
+<div class="topbar">
+  <span class="mark">{{Project}}</span>
+  <nav>
+    <a href="#short">The short version</a>
+    <a href="#changes">What it changes</a>
+    <a href="#before-after">Before and after</a>
+    <a href="#check">What to check</a>
+    <a href="#risks">Risks</a>
+    <a href="#change-log">Change log</a>
+  </nav>
+</div>
 
 <header class="masthead">
   <p class="eyebrow">Pull request</p>
@@ -13,16 +28,25 @@
   <p class="meta"><span><b>Opened</b> {{YYYY-MM-DD}}</span> <span><b>Tasks</b> {{CAT-1}}</span> <span><b>Stories</b> {{M1}}</span> <span><b>Branch</b> {{cat-1-the-task}} into {{main}}</span></p>
 </header>
 
-<section class="sec" id="aim">
-  <h2>What it aims at</h2>
-  <p>{{The aim in a short paragraph: what a user can do once it is merged}}</p>
+<section class="sec" id="short">
+  <h2 data-note="If nothing else gets read">{{What a user can do once it is merged, as a claim}}</h2>
+  <p class="lede">{{The aim in two or three sentences}}</p>
   <ul class="rows">
     <li><span class="k">{{CAT-1}}</span><span class="tx"><b>{{The task's title}}</b> <span>{{what it built, for story M1}}</span></span></li>
   </ul>
 </section>
 
 <section class="sec" id="changes">
-  <h2>What it changes</h2>
+  <h2 data-note="Changed and touched">{{Where it changes the project, as a claim}}</h2>
+  <!-- Lanes of the project's parts, by module or layer, with the parts this PR changes as changed and those
+       it touches as affected; or, where the change is a path a user takes, a flow whose steps are marked the
+       same way: <ol class="flow"><li class="changed"><b>A step</b>what happens</li></ol>. -->
+  <figure>
+    <div class="lanes">
+      <div class="lane"><p class="k">{{A module or a layer}}</p><ul><li class="changed">{{A part it changes}}</li><li class="affected">{{A part it touches}}</li><li>{{A part it leaves as it was}}</li></ul></div>
+    </div>
+    <figcaption>Accented: changed by this pull request. Dashed: touched, not changed. {{What else to read from it}}</figcaption>
+  </figure>
   <!-- changed: a feature this PR changes; affected: one it touches without changing it. -->
   <ul class="rows">
     <li><span class="k"><span class="tag changed">changed</span></span><span class="tx"><b>{{A feature}}</b> <span>{{what changes in it}}</span></span></li>
@@ -31,7 +55,7 @@
 </section>
 
 <section class="sec" id="before-after">
-  <h2>Before and after</h2>
+  <h2 data-note="For a user">{{The difference a user sees, as a claim}}</h2>
   <div class="pair">
     <div class="side">
       <p class="label">Before</p>
@@ -45,13 +69,22 @@
 </section>
 
 <section class="sec" id="check">
-  <h2>What to check</h2>
+  <h2 data-note="For the reviewer">{{What to try before the merge, as a claim}}</h2>
   <ol class="steps">
     <li><span class="t">{{What to try}}</span><span class="d">{{What a reviewer should see}}</span></li>
   </ol>
-  <div class="callout warn">
-    <p class="label">Risks</p>
-    <p>{{What could go wrong, and what guards it}}</p>
+</section>
+
+<section class="sec" id="risks">
+  <h2 data-note="What could go wrong">{{The risks, as a claim}}</h2>
+  <!-- One entry per risk, class high, medium or low: the chip names it in a word or two, the title says it.
+       Guarded by says what guards it, and Not guarded what nothing does; drop Not guarded where nothing is left. -->
+  <div class="risks">
+    <div class="risk medium">
+      <div class="hd"><span class="sev">{{A word or two}}</span><span class="ti">{{The risk, in a sentence}}</span></div>
+      <p>{{Where it would show}}</p>
+      <div class="guard"><span><b>Guarded by</b> {{what guards it}}</span><span class="no"><b>Not guarded</b> {{what nothing guards}}</span></div>
+    </div>
   </div>
 </section>
 

@@ -33,7 +33,7 @@ Status: `planned` · Estimate: <n> dev-days · Depends on: <ids, or —> · Deci
 
 ## The overview
 
-Made again in place, as concept makes it on a later run: the same file and number; the plan's total, each milestone's bar and dev-days, the stories table and the phases, with the new stories; its change log keeps its rows and gains `<tr><td class="n">YYYY-MM-DD</td><td>The picks of the review after sprint <n>: <ids></td></tr>`. Then the wrap.
+Made again in place, as concept makes it on a later run: the same file and number; the plan's total, each milestone's bar and dev-days, each milestone's track and the phases, with the new stories; its change log keeps its rows and gains `<tr><td class="n">YYYY-MM-DD</td><td>The picks of the review after sprint <n>: <ids></td></tr>`. Then the wrap.
 
 ## The review's row
 

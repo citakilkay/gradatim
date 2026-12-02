@@ -1,0 +1,267 @@
+<title>Shelf · the kit's parts</title>
+<main class="kit" data-kind="parts">
+
+<!-- Every part of the kit, filled once with made-up content for Shelf, a reading app. Read it only when
+     your kind's template lacks a part the page needs; the template's own parts come first. The markup and
+     classes are as shown, and colours come only from the kit's classes and tokens. -->
+
+<!-- The top bar: the project's name, then one link to each section of the page, in order. A section
+     dropped takes its link with it. -->
+<div class="topbar">
+  <span class="mark">Shelf</span>
+  <nav>
+    <a href="#text">Text</a>
+    <a href="#diagrams">Diagrams</a>
+    <a href="#plan">Plan</a>
+    <a href="#cards">Cards</a>
+    <a href="#risks">Risks</a>
+    <a href="#items">Items</a>
+    <a href="#change-log">Change log</a>
+  </nav>
+</div>
+
+<header class="masthead">
+  <p class="eyebrow">The kit's parts</p>
+  <h1>Every part a page can hold, filled once</h1>
+  <p class="standfirst">Made-up content for <strong>Shelf</strong>, a small app where a reader keeps their books on shelves they name, online and offline.</p>
+  <p class="meta"><span><b>Made</b> 2026-12-02</span> <span><b>The plan</b> about <span class="num">17.25</span> dev-days</span> <span><b>Milestones</b> <span class="num">3</span></span></p>
+</header>
+
+<!-- A section: its h2 says something, and data-note puts a short note under its number. -->
+<section class="sec" id="text">
+  <h2 data-note="If nothing else gets read">Adding a book never waits for the network</h2>
+  <!-- A lede: the point in two or three sentences. A figure in a sentence takes class="num". -->
+  <p class="lede">A reader types an ISBN and the book is on its shelf at once. <strong>The MVP is about <span class="num">8.75</span> dev-days</strong> of the plan's <span class="num">17.25</span>.</p>
+  <!-- A callout: its label states the claim, and the text backs it; warn and stop for a caution and a hard stop. -->
+  <div class="callout">
+    <p class="label">Shelves work with no network</p>
+    <p>Books and covers live on the device; the details fill in once a lookup succeeds.</p>
+  </div>
+  <div class="callout warn">
+    <p class="label">Stored covers wait on Open Library's answer</p>
+    <p>If they say no, Shelf keeps only the cover's address and shows a placeholder offline.</p>
+  </div>
+  <div class="callout stop">
+    <p class="label">Until phase 1, clearing the browser loses the shelves</p>
+    <p>The MVP keeps the only copy on the device; the account and sync come next.</p>
+  </div>
+  <!-- Tags: a word in a line, a row or a card. -->
+  <p><span class="tag">plain</span> <span class="tag accent">accent</span> <span class="tag planned">planned</span> <span class="tag ok">ok</span> <span class="tag delivered">delivered</span> <span class="tag warn">warn</span> <span class="tag stop">stop</span> <span class="tag dropped">dropped</span></p>
+</section>
+
+<section class="sec" id="diagrams">
+  <h2 data-note="Drawn from lists">A book goes from its ISBN to its shelf in five steps</h2>
+  <!-- A flow: four to six steps in order, each a title and a line; key accents a step. In a pull
+       request's explainer, changed and affected mark the steps it touches. -->
+  <figure>
+    <ol class="flow">
+      <li><b>Types an ISBN</b>and picks a shelf</li>
+      <li class="key"><b>Saved at once</b>online or offline</li>
+      <li><b>Details fill in</b>from Open Library</li>
+      <li><b>Cover stored</b>on the device</li>
+      <li><b>Moved to Finished</b>with today's date</li>
+    </ol>
+    <figcaption>The accented step is the promise the MVP makes: nothing waits for the network.</figcaption>
+  </figure>
+  <!-- Lanes: a system's parts by layer; changed is a part a change alters, affected one it touches
+       without altering, and key accents a part in any other page. -->
+  <figure>
+    <div class="lanes">
+      <div class="lane"><p class="k">Screens</p><ul><li class="changed">Add a book</li><li>Shelf</li><li class="affected">Finished this year</li></ul></div>
+      <div class="lane"><p class="k">On the device</p><ul><li class="changed">Book store</li><li>Shelf store</li><li>Covers</li></ul></div>
+      <div class="lane"><p class="k">Outside</p><ul><li class="key">Open Library's ISBN API</li><li>Open Library's covers</li></ul></div>
+    </div>
+    <figcaption>Accented: changed. Dashed: touched, not changed. The outside lane is what the change calls.</figcaption>
+  </figure>
+  <!-- Bars: one value a row; --v is the row's share of the largest, as a percentage; muted greys one. -->
+  <ul class="bars">
+    <li style="--v:100%"><span class="k">Title and author lookup</span><span class="bar"></span><span class="n">2 days</span></li>
+    <li style="--v:75%"><span class="k">Shelves the reader names</span><span class="bar"></span><span class="n">1.5 days</span></li>
+    <li class="muted" style="--v:12.5%"><span class="k">Ask about stored covers</span><span class="bar"></span><span class="n">0.25 day</span></li>
+  </ul>
+  <!-- A strip: every item of a list in one bar, each as wide as its size, --w, such as its dev-days;
+       strong accents an item. -->
+  <figure>
+    <ol class="strip">
+      <li class="strong" style="--w:2"><a href="#item-1">1</a></li>
+      <li class="strong" style="--w:1"><a href="#item-2">2</a></li>
+      <li style="--w:0.5"><a href="#item-3">3</a></li>
+    </ol>
+    <figcaption>Three items, each as wide as its size in dev-days; the accented ones are strong.</figcaption>
+  </figure>
+  <!-- A diagram, for the rare shape no list draws: inline SVG with a viewBox, role="img", a title that
+       says what it shows, and the kit's dg- classes. A worked example uses real numbers. -->
+  <figure class="diagram">
+    <div class="frame">
+      <svg viewBox="0 0 560 130" role="img">
+        <title>A book typed offline is saved at once, and its details arrive once the device is online.</title>
+        <text class="dg-s" x="10" y="18">Offline</text>
+        <text class="dg-s" x="400" y="18">Back online</text>
+        <rect class="dg-box" x="10" y="34" width="150" height="56" rx="3"/>
+        <text class="dg-t" x="22" y="57">ISBN typed</text>
+        <text class="dg-c" x="22" y="75">9780140328721</text>
+        <path class="dg-line" d="M160 62H199"/>
+        <path class="dg-arrow" d="M205 62l-7-4v8z"/>
+        <rect class="dg-box-a" x="205" y="34" width="150" height="56" rx="3"/>
+        <text class="dg-big" x="280" y="63" text-anchor="middle">saved</text>
+        <text class="dg-c" x="280" y="80" text-anchor="middle">0 network calls</text>
+        <path class="dg-line-a" d="M355 62H394"/>
+        <path class="dg-arrow" d="M400 62l-7-4v8z"/>
+        <rect class="dg-box" x="400" y="34" width="150" height="56" rx="3"/>
+        <text class="dg-n" x="475" y="57" text-anchor="middle">Fantastic Mr Fox</text>
+        <text class="dg-c" x="475" y="75" text-anchor="middle">Roald Dahl · cover stored</text>
+        <text class="dg-c" x="10" y="118">The lookup runs once the device is online, within Open Library's request limits.</text>
+      </svg>
+    </div>
+    <figcaption>The book is on its shelf before any network call; its details arrive later.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="plan">
+  <h2 data-note="Order, not dates">The MVP first, then the yearly count and sync</h2>
+  <!-- A timeline: one li per milestone; --from and --share are percentages of the whole plan's dev-days,
+       and later greys a milestone after the first. -->
+  <ol class="timeline">
+    <li style="--from:0%;--share:50.7%"><span class="t">The MVP</span><span class="bar"><span class="in">M1 to M9</span></span><span class="est">8.75 dev-days</span><span class="d">Shelves on one device, offline.</span></li>
+    <li class="later" style="--from:50.7%;--share:31.9%"><span class="t">Phase 1</span><span class="bar"><span class="in">P1.1 to P1.3</span></span><span class="est">5.5 dev-days</span><span class="d">The yearly count, and sync across devices.</span></li>
+  </ol>
+  <!-- A track: rows in order, each an id, a title with its line, and a figure; key tints the row the
+       rest hinges on, and later greys an id. -->
+  <ol class="track">
+    <li><span class="id">M3</span><span class="tx"><b>Add a book by its ISBN</b> <span>saved at once, online or offline</span></span><span class="n">1</span></li>
+    <li class="key"><span class="id">M4</span><span class="tx"><b>Title and author from Open Library</b> <span>the lookup every later story reads</span></span><span class="n">2</span></li>
+    <li class="later"><span class="id">P1.1</span><span class="tx"><b>Books finished this year</b> <span>counted by each finished date</span></span><span class="n">0.5</span></li>
+  </ol>
+  <!-- Steps: what to do, in order, each a title and a line. -->
+  <ol class="steps">
+    <li><span class="t">Open Shelf once online</span><span class="d">It installs, and opens offline from then on.</span></li>
+    <li><span class="t">Turn the network off, and add a book</span><span class="d">It shows on its shelf at once, by its ISBN.</span></li>
+  </ol>
+  <!-- Rows: a key, then its text; a tag can be the key. -->
+  <ul class="rows">
+    <li><span class="k"><span class="tag changed">changed</span></span><span class="tx"><b>Add a book</b> <span>saves before the lookup</span></span></li>
+    <li><span class="k"><span class="tag affected">affected</span></span><span class="tx"><b>Shelf</b> <span>shows a book by its ISBN until its details arrive</span></span></li>
+  </ul>
+</section>
+
+<section class="sec" id="cards">
+  <h2 data-note="Side by side">Phase 2 holds three proposals, none decided</h2>
+  <!-- Phase cards: now for the current one, later for what may follow, with labelled lines in a dl. -->
+  <div class="phases">
+    <div class="phase now">
+      <p class="h">The MVP · first</p>
+      <p class="w">Shelves on one device</p>
+      <dl><dt>Stories</dt><dd>M1 to M9, <b>8.75 dev-days</b></dd><dt>Done when</dt><dd>A book added offline shows its details once online</dd></dl>
+    </div>
+    <div class="phase later">
+      <p class="h">Phase 2 · proposed</p>
+      <p class="w">Quicker adding and finding</p>
+      <p>P2.1 to P2.3, 3 dev-days</p>
+    </div>
+  </div>
+  <!-- Option cards: what could come, each a key line, a name and a line; key marks the one to read first. -->
+  <div class="opts">
+    <div class="opt key"><span class="k">P2.1 · proposed</span><b>Scan a book's barcode</b><span class="d">The camera reads the ISBN, instead of typing it.</span></div>
+    <div class="opt"><span class="k">P2.2 · proposed</span><b>Find a book across shelves</b><span class="d">Search by title or author, offline too.</span></div>
+  </div>
+  <!-- A before and an after. -->
+  <div class="pair">
+    <div class="side"><p class="label">Before</p><p>Adding a book waits for the lookup, and fails offline.</p></div>
+    <div class="side after"><p class="label">After</p><p>The book is saved at once, and its details fill in later.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="risks">
+  <h2 data-note="What could go wrong">One risk is high until the account comes</h2>
+  <!-- Risk entries: high, medium or low; the chip names the risk in a few words, the title says it, and
+       the guard says what guards it and what doesn't. -->
+  <div class="risks">
+    <div class="risk high">
+      <div class="hd"><span class="sev">Data loss</span><span class="ti">Clearing the browser deletes every shelf</span></div>
+      <p>Until phase 1's sync, the device holds the only copy.</p>
+      <div class="guard"><span><b>Guarded by</b> a line on the first screen that says so.</span><span class="no"><b>Not guarded</b> a reader who clears their browser anyway.</span></div>
+    </div>
+    <div class="risk medium">
+      <div class="hd"><span class="sev">Rate limit</span><span class="ti">Many books added at once can reach Open Library's request limit</span></div>
+      <div class="guard"><span><b>Guarded by</b> lookups queued, one a second.</span></div>
+    </div>
+    <div class="risk low">
+      <div class="hd"><span class="sev">Cosmetic</span><span class="ti">A cover may show late on a slow network</span></div>
+    </div>
+  </div>
+  <!-- A table: always in a frame, with a caption that says what to read from it; wide keeps its columns
+       on a phone, which then scrolls the frame. -->
+  <div class="frame">
+    <table class="wide">
+      <caption>Each story keeps its id when it moves; the days are senior dev-days, not dates.</caption>
+      <thead><tr><th>Story</th><th>What it gives</th><th class="n">Dev-days</th></tr></thead>
+      <tbody>
+        <tr><td class="id">M1</td><td>Shelf opens and runs with no network</td><td class="n">1</td></tr>
+        <tr><td class="id">M2</td><td><b>Shelves the reader names</b>, with Finished kept as the finished shelf</td><td class="n">1.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- A fold: detail a reader opens when they want it. -->
+  <details class="fold">
+    <summary>Why the later change wins when two devices disagree</summary>
+    <p>A conflict screen would ask the reader which change to keep, and the plan chose not to have one (D9).</p>
+  </details>
+</section>
+
+<section class="sec" id="items">
+  <h2 data-note="Ranked, strongest first">Two strong items and one optional</h2>
+  <!-- Ranked items: item k shows the rank k and has the id item-k, with one badge, strong or optional,
+       strong ones first. A mockup only where a screen changes. -->
+  <div class="items">
+    <article class="item strong" id="item-1">
+      <p class="rank">1</p>
+      <h3>Show a book's details as they arrive</h3>
+      <p class="tags"><span class="tag strong">strong</span></p>
+      <dl><dt>The problem</dt><dd>A book added offline shows only its ISBN.</dd><dt>The size</dt><dd>About 2 dev-days</dd></dl>
+      <figure class="mocks">
+        <div class="mock phone">
+          <div class="mk-bar"><span>To read</span><span class="mk-chip">3 books</span></div>
+          <div class="mk-line"></div>
+          <div class="mk-line short"></div>
+          <div class="mk-box">9780140328721 · looking up</div>
+          <div class="mk-row"><span class="mk-btn">Add</span><span class="mk-btn ghost">Scan</span></div>
+          <p class="mk-note">The title fills in here</p>
+        </div>
+        <figcaption>The shelf on a phone, with a book whose details are on their way.</figcaption>
+      </figure>
+    </article>
+    <article class="item strong" id="item-2">
+      <p class="rank">2</p>
+      <h3>Say the year in the finished count</h3>
+      <p class="tags"><span class="tag strong">strong</span></p>
+      <div class="pair">
+        <div class="side"><p class="label">Before</p><div class="mock desktop"><div class="mk-chrome"><i></i><i></i><i></i></div><div class="mk-bar"><span>Finished</span></div><div class="mk-box">12 books</div></div></div>
+        <div class="side after"><p class="label">After</p><div class="mock desktop"><div class="mk-chrome"><i></i><i></i><i></i></div><div class="mk-bar"><span>Finished</span></div><div class="mk-box">12 books finished in 2026</div><p class="mk-note">The year, said</p></div></div>
+      </div>
+    </article>
+    <article class="item optional" id="item-3">
+      <p class="rank">3</p>
+      <h3>Sort a shelf by date added</h3>
+      <p class="tags"><span class="tag optional">optional</span></p>
+      <p>A long shelf is easier to scan newest first. About 0.5 dev-day.</p>
+    </article>
+  </div>
+</section>
+
+<section class="log" id="change-log">
+  <h2>Change log</h2>
+  <div class="frame">
+    <table>
+      <thead><tr><th>Date</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td class="n">2026-12-02</td><td>Every part of the kit, filled once</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>The kit's parts, made on 2026-12-02 for <code>skills/method/assets/artifact.css</code>, with made-up content for Shelf.</p>
+</footer>
+
+</main>

@@ -1,8 +1,9 @@
 // Checks Gradatim artifacts, the HTML pages that ../references/artifacts.md describes: one file
-// that needs nothing from the network, runs no script, carries the kit's look unchanged, and
-// keeps its colours to the kit's tokens, so that it opens offline, in light and dark, and
-// publishes as it is. Which names an artifact may have comes from ../references/documents.md.
-// A review report's items are ranked 1, 2, 3 … with one badge each, strong ones first (REV-1).
+// that loads nothing from the network but the kit's own fonts, runs no script, carries the kit's
+// look unchanged, and keeps its colours to the kit's tokens, so that it opens offline, in light and
+// dark, and publishes as it is. Which names an artifact may have comes from
+// ../references/documents.md. A review report's items are ranked 1, 2, 3 … with one badge each,
+// strong ones first (REV-1). A bar's share stays within the whole (MTH-15).
 // It writes nothing, needs no git, and reads no network.
 //
 // Usage, from anywhere:
@@ -23,6 +24,18 @@ export const WARN_BYTES = 200 * 1024;
 // and the ends trimmed, so that a checkout's line endings don't change it.
 export const kitHash = (css) =>
   createHash('sha256').update(css.replace(/\r\n?/g, '\n').trim()).digest('hex').slice(0, 8);
+
+// The kit's fonts (MTH-15): the three families that its stacks name first, from Google Fonts. The
+// wrap puts these links in a page's head, and they are the only links a page may hold. Offline, or
+// where they don't load, the stacks fall back to the system's fonts.
+export const FONT_LINKS = [
+  '<link rel="preconnect" href="https://fonts.googleapis.com">',
+  '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">',
+];
+const tagKey = (tag) => tag.replace(/\s+/g, ' ').replace(/\s*\/?>$/, '>').trim();
+const FONT_LINK_KEYS = new Set(FONT_LINKS.map(tagKey));
+export const isFontLink = (tag) => FONT_LINK_KEYS.has(tagKey(tag));
 
 // The three kinds, by their names in documents.md. The living ones end with a change log.
 const KINDS = ['Overview', 'PR explainer', 'Review report'];
@@ -146,6 +159,35 @@ function cssFaults(css, line, fault, where) {
     if (!/^(?:data:|#)/i.test(m[2].trim())) fault(line, 'network', `${where} loads url(${m[2].trim()})`);
 }
 
+// A bar's share (MTH-15): a timeline's --from and --share and a bar's --v are percentages from 0% to
+// 100%, and --from and --share together reach no further than the whole; a strip's --w, its item's
+// size, is a number above 0.
+const BAR_PERCENTS = ['--from', '--share', '--v'];
+function barFaults(style, line, fault) {
+  const props = new Map();
+  for (const declaration of style.split(';')) {
+    const colon = declaration.indexOf(':');
+    const name = declaration.slice(0, colon).trim().toLowerCase();
+    if (colon !== -1 && (BAR_PERCENTS.includes(name) || name === '--w')) props.set(name, declaration.slice(colon + 1).trim());
+  }
+  const percent = (name) => {
+    if (!props.has(name)) return name === '--from' ? 0 : null;
+    const value = props.get(name);
+    const m = /^(-?\d+(?:\.\d+)?)%$/.exec(value);
+    if (!m) fault(line, 'bar', `${name}:${value}: a bar's share is a percentage, such as 40%`);
+    else if (Number(m[1]) < 0 || Number(m[1]) > 100) fault(line, 'bar', `${name}:${value}: a share runs from 0% to 100%`);
+    else return Number(m[1]);
+    return null;
+  };
+  const from = percent('--from');
+  const share = percent('--share');
+  percent('--v');
+  if (from !== null && share !== null && from + share > 100.5)
+    fault(line, 'bar', `--from:${props.get('--from') ?? '0%'} and --share:${props.get('--share')} reach past the whole, 100%`);
+  if (props.has('--w') && !(Number(props.get('--w')) > 0))
+    fault(line, 'bar', `--w:${props.get('--w')}: a strip's item is as wide as its size, a number above 0`);
+}
+
 // The faults and warnings of one artifact's text. Its file name says its kind.
 export function checkArtifactText(text, fileName, kinds = artifactKinds()) {
   const faults = [];
@@ -182,16 +224,18 @@ export function checkArtifactText(text, fileName, kinds = artifactKinds()) {
     if (around) fault(lineOf(body.start), 'shell', 'something in the body outside <main>: put it inside <main>');
   }
 
-  // No script, and nothing from the network.
+  // No script, and nothing from the network but the kit's fonts, whose links sit in the head.
   const ids = new Map();
+  const kitLink = (e) => e.name === 'link' && e.ancestors.some((a) => a.name === 'head') && isFontLink(text.slice(e.open, e.start));
   for (const e of elements) {
+    if (kitLink(e)) continue;
     if (FORBIDDEN.includes(e.name)) fault(e.line, e.name === 'script' ? 'script' : 'network', `a <${e.name}>, which ${e.name === 'script' ? 'no page runs' : 'loads or sends from outside the page'}`);
     if (e.name === 'meta' && (e.attrs.get('http-equiv') ?? '').toLowerCase() === 'refresh') fault(e.line, 'network', 'a meta refresh');
     for (const [name, value] of e.attrs) {
       if (/^on[a-z]+$/.test(name)) fault(e.line, 'script', `an ${name} attribute, which runs a script`);
       if (/^\s*(?:javascript|vbscript):/i.test(value)) fault(e.line, 'script', `a ${name} that runs a script`);
       if (DATA_ONLY.includes(name) && !/^\s*data:/i.test(value)) fault(e.line, 'network', `${name}="${value.slice(0, 60)}": only a data: address loads nothing`);
-      if ((name === 'href' || name === 'xlink:href') && e.name !== 'a' && !/^\s*(?:#|data:)/i.test(value))
+      if ((name === 'href' || name === 'xlink:href') && e.name !== 'a' && !FORBIDDEN.includes(e.name) && !/^\s*(?:#|data:)/i.test(value))
         fault(e.line, 'network', `<${e.name} ${name}="${value.slice(0, 60)}">: only #… or data: loads nothing`);
       if (name === 'style') {
         cssFaults(value, e.line, fault, 'a style attribute');
@@ -200,6 +244,7 @@ export function checkArtifactText(text, fileName, kinds = artifactKinds()) {
           if (colon !== -1 && rawColourIn(declaration.slice(colon + 1)))
             fault(e.line, 'colour', `a raw colour in style="${declaration.trim().slice(0, 60)}": use the kit's tokens, var(--…)`);
         }
+        barFaults(value, e.line, fault);
       }
       if (SVG_PAINT.includes(name) && e.ancestors.concat(e).some((a) => a.name === 'svg') && !PAINT_OK.test(value.trim()))
         fault(e.line, 'colour', `${name}="${value}" in an SVG: use var(--…), currentColor, none or a class of the kit`);

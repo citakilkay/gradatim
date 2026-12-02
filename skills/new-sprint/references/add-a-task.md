@@ -44,7 +44,7 @@ Nothing is written before the yes, since the sprint is final. Make a change, sho
 
 **At the yes**, write in this order:
 - each change, as the change says: its note or record, then [the sync](../../method/references/sync.md) where it reaches beyond this task;
-- a new story: its heading and line; in the roadmap, its id in its milestone's list after the stories it depends on, the milestone's sum and the plan's total; its id in its module's Stories cell in the architecture; a change-log row in each. Then the overview, where one exists, made again in place by [the kit](../../method/references/artifacts.md): the plan's total, the milestone's bar and dev-days, the story in its table, and a change-log row; then the wrap;
+- a new story: its heading and line; in the roadmap, its id in its milestone's list after the stories it depends on, the milestone's sum and the plan's total; its id in its module's Stories cell in the architecture; a change-log row in each. Then the overview, where one exists, made again in place by [the kit](../../method/references/artifacts.md): the plan's total, the milestone's bar and dev-days, the story in its milestone's track, and a change-log row; then the wrap;
 - the task file, its row on the sprint's board in its place, the new Capacity, and a log row in the sprint's README: "Add a task" wrote <ID>: <n> dev-days;
 - on each issue or deferred item it takes, `Status: addressed by <ID>` and a log row;
 - then run `node <this file's folder>/../../method/scripts/check-sprint.mjs <the project's folder>`, and after a new story or a change `check-plan.mjs` and `check-architecture.mjs` from the same folder, and fix each fault until each ends with "0 faults".

@@ -1,33 +1,51 @@
 <title>{{Project}} review, sprint {{n}}</title>
 <main class="kit" data-kind="review-report">
 
-<!-- A review report: one list of improvements to the architecture, the UX and the features,
-     ranked from the strongest down, each with a badge, strong or optional, and no categories.
-     Item k shows the rank k and has the id item-k; every strong item comes before every optional
-     one; the top recommendation links item 1. Fill each slot from the project as built and its
-     documents, and repeat an item as often as the list needs. Draw a mockup or a diagram only where
-     it helps: the three below, a phone, a before and after pair of desktop frames, and a diagram,
-     use only the kit's classes, so the kit's style needs no reading. Colours come only from the
-     kit's classes and tokens. Then run the wrap. The report is a draft until the sprint rules list
-     it, and sealed from then on, so it has no change log. -->
+<!-- A review report: one list of improvements to the architecture, the UX and the features, ranked from
+     the strongest down, each with a badge, strong or optional, and no categories. Item k shows the rank k
+     and has the id item-k; every strong item comes before every optional one; the top recommendation links
+     item 1, and the strip links every item. Fill each slot from the project as built and its documents, and
+     repeat an item as often as the list needs. Draw a mockup or a diagram only where it helps: the three
+     below, a phone, a before and after pair of desktop frames, and a diagram, use only the kit's classes.
+     Each heading says what its section shows. Colours come only from the kit's classes and tokens, and
+     parts.html, beside this template, holds any other part. Then run the wrap. The report is a draft until
+     the sprint rules list it, and sealed from then on, so it has no change log. -->
+
+<div class="topbar">
+  <span class="mark">{{Project}}</span>
+  <nav>
+    <a href="#top">The short version</a>
+    <a href="#items">The recommendations</a>
+    <a href="#how">How it was made</a>
+  </nav>
+</div>
 
 <header class="masthead">
   <p class="eyebrow">Review</p>
   <h1>{{Project}}, after sprint {{n}}</h1>
   <p class="standfirst">{{What the review found, in one or two sentences}}</p>
-  <p class="meta"><span><b>Made</b> {{YYYY-MM-DD}}</span> <span><b>Sprints</b> {{1 and 2}}</span> <span><b>Items</b> {{n}}</span></p>
+  <p class="meta"><span><b>Made</b> {{YYYY-MM-DD}}</span> <span><b>Sprints</b> {{1 and 2}}</span> <span><b>Items</b> <span class="num">{{n}}</span>, <span class="num">{{n}}</span> strong</span> <span><b>Their size</b> about <span class="num">{{n}}</span> dev-days</span></p>
 </header>
 
 <section class="sec" id="top">
-  <h2>The top recommendation</h2>
+  <h2 data-note="If nothing else gets read">{{The top recommendation, as a claim}}</h2>
   <div class="callout">
     <p class="label">1 · strong</p>
     <p><b>{{The first item's title}}.</b> {{Why it comes first, in one sentence}} <a href="#item-1">See item 1</a>.</p>
   </div>
+  <!-- Every item in rank order, each as wide as its size in dev-days, --w; strong items take class="strong". -->
+  <figure>
+    <ol class="strip">
+      <li class="strong" style="--w:{{n}}"><a href="#item-1">1</a></li>
+      <li class="strong" style="--w:{{n}}"><a href="#item-2">2</a></li>
+      <li style="--w:{{n}}"><a href="#item-3">3</a></li>
+    </ol>
+    <figcaption>Every item in rank order, each as wide as its size; the accented ones are strong. {{What to read from it}}</figcaption>
+  </figure>
 </section>
 
 <section class="sec" id="items">
-  <h2>The recommendations</h2>
+  <h2 data-note="Ranked, strongest first">{{The recommendations, as a claim, such as "Two strong items, both in the add flow"}}</h2>
   <div class="items">
     <article class="item strong" id="item-1">
       <p class="rank">1</p>
@@ -93,7 +111,8 @@
         <dt>What it wins</dt><dd>{{The gain}}</dd>
         <dt>The size</dt><dd>{{About n dev-days}}</dd>
       </dl>
-      <!-- A diagram, for a change to the code's structure: boxes, lines and labels in the kit's classes. -->
+      <!-- A diagram, for a change to the code's structure: lanes of the modules, from parts.html, or boxes,
+           lines and labels in the kit's classes, as here. -->
       <figure class="diagram">
         <div class="frame">
           <svg viewBox="0 0 560 120" role="img">
@@ -118,7 +137,7 @@
 </section>
 
 <section class="sec" id="how">
-  <h2>How it was made</h2>
+  <h2 data-note="The method">How it was made</h2>
   <p>{{What was read and tried: the code, the UI in a browser or from screenshots, and the documents}}</p>
 </section>
 
