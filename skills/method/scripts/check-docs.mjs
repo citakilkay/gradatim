@@ -450,6 +450,9 @@ function checkIds(files, roles, text, fault, counts) {
         if (m) decisions.add(m[1]);
       }
   }
+  // A D<n> below the first of Gradatim's decisions is the project's own: a quick start's records go on after
+  // the project's highest, so its index starts above them. An index with no decision gives no such range.
+  const firstDecision = decisions?.size ? Math.min(...[...decisions].map((id) => Number(id.slice(1)))) : 0;
 
   // Stories: an id that opens a heading or a table row's first cell, in the MVP or a phase.
   const plans = files.filter((f) => roles.mvp.test(f) || roles.phase.test(f));
@@ -475,7 +478,7 @@ function checkIds(files, roles, text, fault, counts) {
       if (decisions)
         for (const m of withoutCodeSpans(line).matchAll(DECISION_ID)) {
           counts.ids++;
-          if (!decisions.has(`D${m[1]}`)) fault(file, lineNo, 'stale id', `D${m[1]} names no decision in the index`);
+          if (!decisions.has(`D${m[1]}`) && Number(m[1]) >= firstDecision) fault(file, lineNo, 'stale id', `D${m[1]} names no decision in the index`);
         }
       // An issue or a deferred item names the task that took it, whatever its module.
       if (roles.issue.test(file) || roles.deferred.test(file))

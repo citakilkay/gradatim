@@ -1,5 +1,5 @@
-// Gradatim's demo runner, for the demo step (../SKILL.md). It records a paced video of a project's UI, a card at each beat,
-// from a walkthrough, docs/demos/YYYY-MM-DD-<topic>.mjs, with the project's own Playwright, 1.64 or later. It serves
+// Gradatim's demo runner, for the demo step (../SKILL.md). It records a paced video of a project's UI, a card at each beat
+// and captions near the top, from a walkthrough, docs/demos/YYYY-MM-DD-<topic>.mjs, with the project's own Playwright, 1.64 or later. It serves
 // the app by the walkthrough's `app.start`, unless `app.url` answers already, and stops it at the end.
 //
 // Usage, from anywhere:
@@ -20,22 +20,27 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { projectRootOf } from '../../method/scripts/check-docs.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DRAFT_MARK, FINAL_MARK, markOf, readWebm, slotsLeft } from './check-demo.mjs';
+import { CAPTION_LIMIT, DRAFT_MARK, FINAL_MARK, markOf, readWebm, slotsLeft } from './check-demo.mjs';
 
 // The pauses, in milliseconds, set at the owner's word on seeing demos side by side (DMO-1): after a navigation, after
 // a click, between beats, after the last action, a key typed, after typing, after a smooth scroll, after the cursor
-// points at a part of the page, and the cursor's rest on its target before it acts. A longer wait, such as after a
-// sign-in, is a walkthrough's own pause().
-export const PACE = { navigation: 2800, click: 1800, beat: 1600, final: 2800, key: 32, typed: 450, scroll: 1400, see: 550, aim: 380 };
-// How long a beat's card stays: long enough to read its title and its line, from 1.8 to 3.5 seconds.
-export const CARD = { base: 1000, perCharacter: 30, least: 1800, most: 3500 };
-export const cardTime = (title, line = '') => Math.min(CARD.most, Math.max(CARD.least, CARD.base + CARD.perCharacter * (String(title).length + String(line ?? '').length)));
+// points at a part of the page, and the cursor's rest on its target before it acts; and after a caption appears
+// (DMO-2). A longer wait, such as after a sign-in, is a walkthrough's own pause().
+export const PACE = { navigation: 2800, click: 1800, beat: 1600, final: 2800, key: 32, typed: 450, scroll: 1400, see: 550, aim: 380, said: 700 };
+// How long a beat's card stays: long enough to read its title, from 1.2 to 2 seconds. The words go in its captions.
+export const CARD = { base: 1000, perCharacter: 30, least: 1200, most: 2000 };
+export const cardTime = (title) => Math.min(CARD.most, Math.max(CARD.least, CARD.base + CARD.perCharacter * String(title).length));
+// How long a caption stays at the least: a second for each 15 characters, and 2 seconds at least.
+export const captionTime = (text) => Math.max(2000, (1000 * String(text).length) / 15);
+// The caption's look, at the owner's word on 2026-12-02 (DMO-2): over the video near its top, with a gap above it, as
+// wide as its words up to a share of the frame, in one or two lines; on a narrow frame, such as a phone's, closer to
+// the top, wider and smaller. The margin is how near a step's target may come before the caption steps aside.
+export const CAPTION = { top: 32, width: 62, font: 24, narrow: { below: 700, top: 24, width: 92, font: 16 }, margin: 6 };
 // The steps of the mouse's glide to a target: 10 before an action, 8 when it only points at a part of the page.
 const GLIDE = { act: 10, pan: 8 };
 export const MIN_PLAYWRIGHT = '1.64.0';
 export const PLAYWRIGHT_PACKAGES = ['playwright', '@playwright/test', 'playwright-core'];
 export const TITLE_LIMIT = 40;
-export const LINE_LIMIT = 60;
 export const DEFAULT_SIZE = { width: 1280, height: 720 };
 const VISIBLE_WITHIN = 5000;
 const SERVER_WAIT = 120_000;
@@ -229,9 +234,71 @@ export const CURSOR = `(() => {
   document.addEventListener('DOMContentLoaded', draw);
 })();`;
 
+// The caption: a box of light words on a dark ground, near the top of the video, drawn over each page the app loads,
+// in the top frame only. It sits in a closed shadow root, so that the page's locators never match its words and the
+// page's accessibility tree doesn't see it; its styles go through the CSSOM alone and its words in as text, so that
+// neither the page's CSS nor its content policy can break it. It takes no clicks, and lies under the cursor. Its words,
+// and whether it stands aside, are kept in sessionStorage, so that after a navigation it comes back as it stood. The
+// runner sets it by an event, whose detail the caption fills with its box while it shows.
+export const CAPTION_EVENT = 'gradatim-demo-caption';
+export const CAPTION_SCRIPT = `(() => {
+  if (window !== window.top) return;
+  const id = '${CAPTION_EVENT}';
+  const look = ${JSON.stringify(CAPTION)};
+  const remember = (state) => { try { sessionStorage.setItem(id, JSON.stringify(state)); } catch {} };
+  const recall = () => { try { return JSON.parse(sessionStorage.getItem(id)); } catch { return null; } };
+  let state = recall() || { text: '', hidden: true };
+  let host = null;
+  let box = null;
+  const set = (element, styles) => { for (const [name, value] of Object.entries(styles)) element.style.setProperty(name, String(value), 'important'); };
+  const build = () => {
+    const narrow = innerWidth < look.narrow.below;
+    const size = narrow ? look.narrow : look;
+    host = document.createElement(id);
+    host.setAttribute('aria-hidden', 'true');
+    set(host, { all: 'initial' });
+    set(host, { position: 'fixed', left: '0', right: '0', top: size.top + 'px', display: 'flex', 'justify-content': 'center', 'align-items': 'flex-start', 'z-index': '2147483646', 'pointer-events': 'none' });
+    const shadow = host.attachShadow({ mode: 'closed' });
+    box = document.createElement('div');
+    set(box, {
+      display: 'block', 'box-sizing': 'border-box', 'max-width': size.width + '%', margin: '0', padding: narrow ? '7px 12px' : '10px 20px',
+      'border-radius': '10px', background: 'rgba(14, 16, 20, 0.86)', color: '#f6f6f3', 'box-shadow': '0 6px 22px rgba(0, 0, 0, 0.35)',
+      font: '500 ' + size.font + 'px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+      'text-align': 'center', 'letter-spacing': '0', 'white-space': 'normal', 'overflow-wrap': 'break-word',
+      opacity: '0', transition: 'opacity 180ms ease', 'pointer-events': 'none',
+    });
+    shadow.appendChild(box);
+  };
+  const draw = () => {
+    const root = document.documentElement;
+    if (!root) return null;
+    if (!host) build();
+    if (!host.isConnected) root.appendChild(host);
+    if (box.textContent !== state.text) box.textContent = state.text;
+    const shown = Boolean(state.text) && !state.hidden;
+    set(box, { opacity: shown ? '1' : '0', visibility: state.text ? 'visible' : 'hidden' });
+    if (!shown) return null;
+    const r = box.getBoundingClientRect();
+    return { x: r.x, y: r.y, width: r.width, height: r.height };
+  };
+  addEventListener(id, (event) => {
+    const detail = event.detail;
+    if (!detail || typeof detail !== 'object') return;
+    state = { text: String(detail.text || ''), hidden: Boolean(detail.hidden) };
+    remember(state);
+    detail.box = draw();
+  });
+  if (state.text) draw();
+  document.addEventListener('DOMContentLoaded', () => { if (state.text) draw(); });
+})();`;
+
+// Whether a target's box meets the caption's, within the caption's margin.
+const meets = (a, b, margin = CAPTION.margin) => a.x < b.x + b.width + margin && b.x - margin < a.x + a.width && a.y < b.y + b.height + margin && b.y - margin < a.y + a.height;
+
 // The helpers a walkthrough calls, for one mode: in "rehearse" they act with no pause and no decoration, and fault on a
-// part of the page that isn't visible within 5 seconds, a card's title of 40 characters or more or its line of 60 or
-// more, or a new tab; in "record" they also glide the mouse to each target, hold the pauses, and show the cards. Each
+// part of the page that isn't visible within 5 seconds, a card's title of 40 characters or more, a caption or a card's
+// line of 120 or more, a beat that ends with no caption, or a new tab; in "record" they also glide the mouse to each
+// target, hold the pauses, show the cards and the captions, and send a caption aside while a step works under it. Each
 // adds an entry to the timeline.
 export function makeDemo(page, { mode, app, href = null, wait = null, now = () => Date.now(), opened = () => 0, firstUrl = null }) {
   const recording = mode === 'record';
@@ -243,9 +310,95 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
   const start = now();
   const timeline = [];
   const chapters = [];
+  const captions = [];
   const state = { ended: false, steps: 0, firstUrl };
   const where = () => lineIn(new Error().stack, href);
   const named = (locator) => String(locator);
+  // The caption on the page: its words, whether it stands aside, its box as the page drew it, when it appeared, how long
+  // it needs, and its entry in the timeline. And the beat under way: its card's title and line, and whether a caption
+  // has spoken in it.
+  const up = { text: '', hidden: true, box: null, at: 0, need: 0, entry: null };
+  let beat = null;
+  // What is left of the caption's reading time; none in rehearse, which waits for nothing.
+  const left = () => (recording && up.entry ? Math.max(0, up.need - (now() - up.at)) : 0);
+  // The caption's time on screen, once it goes or steps aside.
+  const settle = (aside = false) => {
+    if (up.entry && up.entry.shown === null) {
+      up.entry.shown = now() - up.at;
+      up.entry.aside = aside;
+    }
+  };
+  const urlOf = () => {
+    try {
+      return page.url();
+    } catch {
+      return null;
+    }
+  };
+  // Sends the caption's state to the page, and returns its box while it shows. In record only. A navigation may race
+  // it: it waits for the new document and tries once more.
+  async function send(next, line) {
+    if (!recording) return null;
+    const call = () =>
+      page.evaluate(
+        ({ name, detail }) => {
+          const sent = { ...detail };
+          window.dispatchEvent(new CustomEvent(name, { detail: sent }));
+          return sent.box ?? null;
+        },
+        { name: CAPTION_EVENT, detail: next },
+      );
+    try {
+      return await call();
+    } catch {
+      await page.waitForLoadState('domcontentloaded').catch(() => {});
+      try {
+        return await call();
+      } catch (error) {
+        throw new DemoFault({ line, helper: 'caption', target: JSON.stringify(next.text || up.text), reason: `the page didn't take it, as it navigated: ${firstLine(error)}` });
+      }
+    }
+  }
+  // Shows a caption, once the one before it has been read, and holds a moment for the viewer to start reading it.
+  async function say(text, line) {
+    await sleep(left());
+    settle();
+    const entry = { at: now() - start, helper: 'caption', step: `caption ${JSON.stringify(text)}`, held: hold('said'), shown: recording ? null : 0, aside: false, text };
+    Object.assign(up, { text, hidden: false, at: now(), need: captionTime(text), entry, box: null });
+    up.box = await send({ text, hidden: false }, line);
+    captions.push(entry);
+    timeline.push(entry);
+    if (beat) beat.captioned = true;
+    state.steps++;
+    await sleep(hold('said'));
+  }
+  // Takes the caption off the page, as before a card.
+  async function clear(line) {
+    settle();
+    const was = up.text;
+    Object.assign(up, { text: '', hidden: true, box: null, entry: null });
+    if (was) await send({ text: '', hidden: true }, line);
+  }
+  // A beat that ends with no caption is a fault at its card's line.
+  function closeBeat() {
+    if (beat && !beat.captioned) throw new DemoFault({ line: beat.line, helper: 'chapter', target: JSON.stringify(beat.title), reason: "its beat ends with no caption: add demo.caption('…') after its card, on what the viewer sees and why" });
+    beat = null;
+  }
+  // In record only: a target under the caption waits for what is left of it, then the caption steps aside; it comes
+  // back at the first later target that is clear of it. It never moves.
+  async function clearOf(box, line) {
+    if (!up.text || !up.box) return;
+    const under = meets(box, up.box);
+    if (under && !up.hidden) {
+      await sleep(left());
+      settle(true);
+      up.hidden = true;
+      await send({ text: up.text, hidden: true }, line);
+    } else if (!under && up.hidden) {
+      up.hidden = false;
+      up.box = (await send({ text: up.text, hidden: false }, line)) ?? up.box;
+    }
+  }
 
   async function visible(helper, locator, line) {
     try {
@@ -257,6 +410,7 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
   async function step(helper, target, held, line, act) {
     if (state.ended) throw new DemoFault({ line, helper, target, reason: 'it comes after demo.end(), which holds the last screen' });
     const at = now() - start;
+    const before = recording ? urlOf() : null;
     try {
       await act?.();
     } catch (error) {
@@ -264,48 +418,66 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
       throw new DemoFault({ line, helper, target, reason: firstLine(error) });
     }
     if (opened() > 0) throw new DemoFault({ line, helper, target, reason: 'a new tab opened: a demo keeps to one tab, since a pop-up makes a video of its own' });
+    // A new address may be a new page: the caption is sent to it again, as it stood.
+    if (recording && up.text && urlOf() !== before) up.box = (await send({ text: up.text, hidden: up.hidden }, line)) ?? up.box;
     if (held > 0) await sleep(held);
     timeline.push({ at, helper, step: target ? `${helper} ${target}` : helper, held });
     state.steps++;
   }
   // In record only: the target is brought into view and the mouse travels to its middle in a few steps, so that the
-  // cursor glides there; then a short rest, so that the viewer sees where it will act.
-  async function glide(locator, steps) {
+  // cursor glides there; then a short rest, so that the viewer sees where it will act. A caption over the target steps
+  // aside first.
+  async function glide(locator, steps, line) {
     if (!recording) return;
     await locator.scrollIntoViewIfNeeded();
     const box = await locator.boundingBox();
     if (!box) return;
+    await clearOf(box, line);
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps });
     await sleep(PACE.aim);
   }
 
   const helpers = {
-    // A beat's card: its title, and one line on what the viewer sees, in place of a caption.
-    async chapter(title, words = '') {
+    // A beat's card: its title alone. A line, from a walkthrough written before captions, is the beat's first caption.
+    // Before the card, the pause between beats, with the last caption still up, and what is left of its reading time.
+    async chapter(title, words) {
       const line = where();
       if (typeof title !== 'string' || !title.trim()) throw new DemoFault({ line, helper: 'chapter', reason: 'a card needs a title' });
       if (title.length >= TITLE_LIMIT) throw new DemoFault({ line, helper: 'chapter', target: JSON.stringify(title), reason: `${title.length} characters: a card's title stays under ${TITLE_LIMIT}` });
-      const said = String(words ?? '');
-      if (said.length >= LINE_LIMIT) throw new DemoFault({ line, helper: 'chapter', target: JSON.stringify(said), reason: `${said.length} characters: a card's line stays under ${LINE_LIMIT}` });
-      const shown = cardTime(title, said);
+      const said = words === undefined || words === null ? '' : String(words);
+      if (said.length >= CAPTION_LIMIT) throw new DemoFault({ line, helper: 'chapter', target: JSON.stringify(said), reason: `${said.length} characters: a card's line is its beat's first caption, which stays under ${CAPTION_LIMIT}` });
+      if (state.ended) throw new DemoFault({ line, helper: 'chapter', target: JSON.stringify(title), reason: 'it comes after demo.end(), which holds the last screen' });
+      closeBeat();
       if (timeline.length > 0) {
         const at = now() - start;
         await sleep(hold('beat'));
-        timeline.push({ at, helper: 'beat', step: 'a pause between beats', held: hold('beat') });
+        const rest = left();
+        await sleep(rest);
+        timeline.push({ at, helper: 'beat', step: 'a pause between beats', held: hold('beat') + rest });
       }
+      await clear(line);
       chapters.push({ at: now() - start, title });
-      await step('chapter', `"${title}"${said ? `: "${said}"` : ''}`, 0, line, async () => {
+      beat = { title, line, captioned: false };
+      const shown = cardTime(title);
+      let began = 0;
+      await step('chapter', JSON.stringify(title), 0, line, async () => {
         if (!recording) return;
-        const began = now();
-        await page.screencast.showChapter(title, { ...(said ? { description: said } : {}), duration: shown });
-        const left = shown - (now() - began);
-        if (left > 0) await sleep(left);
+        began = now();
+        await page.screencast.showChapter(title, { duration: shown });
+        const rest = shown - (now() - began);
+        if (rest > 0) await sleep(rest);
       });
-      timeline.at(-1).held = recording ? shown : 0;
+      timeline.at(-1).held = recording ? Math.max(shown, now() - began) : 0;
+      if (said.trim()) await say(said, line);
     },
-    // A demo has no caption bar: what a caption would say goes on its beat's card.
-    async caption(text = '') {
-      throw new DemoFault({ line: where(), helper: 'caption', target: JSON.stringify(String(text ?? '')), reason: "a demo shows no caption bar: give this line to the beat's card, as demo.chapter('<title>', '<line>')" });
+    // A caption near the top of the video: what the viewer sees, and why it matters.
+    async caption(text) {
+      const line = where();
+      const words = text === undefined || text === null ? '' : String(text);
+      if (!words.trim()) throw new DemoFault({ line, helper: 'caption', reason: 'a caption needs its words' });
+      if (words.length >= CAPTION_LIMIT) throw new DemoFault({ line, helper: 'caption', target: JSON.stringify(words), reason: `${words.length} characters: a caption stays under ${CAPTION_LIMIT}` });
+      if (state.ended) throw new DemoFault({ line, helper: 'caption', target: JSON.stringify(words), reason: 'it comes after demo.end(), which holds the last screen' });
+      await say(words, line);
     },
     async goto(path = '/') {
       const line = where();
@@ -323,7 +495,7 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
       const line = where();
       await step('click', named(locator), hold('click'), line, async () => {
         await visible('click', locator, line);
-        await glide(locator, GLIDE.act);
+        await glide(locator, GLIDE.act, line);
         await locator.click();
       });
     },
@@ -331,7 +503,7 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
       const line = where();
       await step('fill', `${named(locator)} "${text}"`, hold('typed'), line, async () => {
         await visible('fill', locator, line);
-        await glide(locator, GLIDE.act);
+        await glide(locator, GLIDE.act, line);
         await locator.click();
         await locator.clear();
         await locator.pressSequentially(String(text), { delay: hold('key') });
@@ -341,7 +513,7 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
       const line = where();
       await step('choose', `${named(locator)} "${label}"`, hold('click'), line, async () => {
         await visible('choose', locator, line);
-        await glide(locator, GLIDE.act);
+        await glide(locator, GLIDE.act, line);
         await locator.selectOption({ label: String(label) });
       });
     },
@@ -349,7 +521,7 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
       const line = where();
       await step('see', named(locator), hold('see'), line, async () => {
         await visible('see', locator, line);
-        if (recording) await glide(locator, GLIDE.pan);
+        if (recording) await glide(locator, GLIDE.pan, line);
         else await locator.hover();
       });
     },
@@ -365,13 +537,21 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
       if (!Number.isFinite(ms) || ms < 0 || ms > 30_000) throw new DemoFault({ line, helper: 'pause', target: String(ms), reason: 'a pause is from 0 to 30,000 milliseconds' });
       await step('pause', `${ms} ms`, recording ? ms : 0, line, null);
     },
+    // Holds the last screen, with its caption, and then what is left of the caption's reading time.
     async end() {
       const line = where();
+      if (!state.ended) closeBeat();
       await step('end', '', hold('final'), line, null);
+      const rest = left();
+      if (rest > 0) {
+        await sleep(rest);
+        timeline.at(-1).held += rest;
+      }
+      settle();
       state.ended = true;
     },
   };
-  return { helpers, timeline, chapters, state };
+  return { helpers, timeline, chapters, captions, state };
 }
 
 // Plays a walkthrough on a page: the helpers for the mode, a new tab watched, and an end it must reach.
@@ -596,8 +776,18 @@ const tenths = (ms) => {
 };
 const secondsOf = (ms) => `${(ms / 1000).toFixed(1)} s`;
 
-// What `record` prints: the video, its chapters, its timeline, its pace against the pauses it was set to, and the server.
-export function recordingLines({ rel, bytes, webm = {}, size, timeline, chapters, server, quiet = true }) {
+// The captions' line: how many, the shortest and the longest time one was shown, and how many stepped aside.
+export function captionsLine(captions = []) {
+  if (captions.length === 0) return 'captions: none';
+  const shown = captions.map((caption) => caption.shown ?? 0);
+  const aside = captions.filter((caption) => caption.aside).length;
+  const asideWords = aside ? `; ${aside} stepped aside for a step under ${aside === 1 ? 'it' : 'them'}` : '';
+  return `captions: ${captions.length}, shown ${(Math.min(...shown) / 1000).toFixed(1)} to ${secondsOf(Math.max(...shown))} each${asideWords}`;
+}
+
+// What `record` prints: the video, its chapters and captions, its timeline, its pace against the pauses it was set to,
+// and the server.
+export function recordingLines({ rel, bytes, webm = {}, size, timeline, chapters, captions = [], server, quiet = true }) {
   const length = webm.duration ?? webm.lastFrame ?? (timeline.length ? timeline.at(-1).at + timeline.at(-1).held : 0);
   const width = webm.width ?? size.width;
   const height = webm.height ?? size.height;
@@ -607,8 +797,12 @@ export function recordingLines({ rel, bytes, webm = {}, size, timeline, chapters
   };
   const lines = [`recorded ${rel}: ${clock(length)}, ${(bytes / 1024 / 1024).toFixed(1)} MB, ${width} by ${height}`];
   lines.push(`chapters: ${chapters.length ? chapters.map((chapter) => `${clock(chapter.at)} ${chapter.title}`).join(' · ') : 'none'}`);
+  lines.push(captionsLine(captions));
   lines.push('timeline:');
-  for (const entry of timeline) lines.push(`  ${tenths(entry.at)}  ${entry.step}${entry.held ? `  held ${secondsOf(entry.held)}` : ''}`);
+  for (const entry of timeline) {
+    const after = entry.helper === 'caption' ? `  shown ${secondsOf(entry.shown ?? 0)}${entry.aside ? ', then aside for the step under it' : ''}` : entry.held ? `  held ${secondsOf(entry.held)}` : '';
+    lines.push(`  ${tenths(entry.at)}  ${entry.step}${after}`);
+  }
   const set = (key) => secondsOf(PACE[key]);
   lines.push(`pace, against its setting: after a navigation ${mean('goto')} (${set('navigation')}) · after a click ${mean('click')} (${set('click')}) · between beats ${mean('beat')} (${set('beat')}) · after the last action ${mean('end')} (${set('final')})`);
   lines.push(serverLine(server, quiet));
@@ -755,6 +949,7 @@ async function record(walkthrough, say) {
     }
     const raw = join(tmp, 'demo.webm');
     await page.addInitScript(CURSOR);
+    await page.addInitScript(CAPTION_SCRIPT);
     await page.goto(walkthrough.app.url);
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     await page.mouse.move(walkthrough.size.width / 2, walkthrough.size.height / 2);
@@ -775,7 +970,7 @@ async function record(walkthrough, say) {
     copyFileSync(raw, target);
     const bytes = statSync(target).size;
     const rel = walkthrough.rel.replace(/\.mjs$/, '.webm');
-    const lines = recordingLines({ rel, bytes, webm: readWebm(readFileSync(target)), size: walkthrough.size, timeline: demo.timeline, chapters: demo.chapters, server });
+    const lines = recordingLines({ rel, bytes, webm: readWebm(readFileSync(target)), size: walkthrough.size, timeline: demo.timeline, chapters: demo.chapters, captions: demo.captions, server });
     // The server's line comes last, once the server is stopped.
     for (const line of lines.slice(0, -1)) say(line);
     return 0;

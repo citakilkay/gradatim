@@ -4,6 +4,23 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-03
+
+### Added
+
+- Research searches and reads pages through Exa, a hosted search service that comes with Gradatim in its free form, with no key or setup, on all five hosts. Exa gets the topics' words and the pages' addresses, nothing about you, and may use the queries to train its models: research says so once a run, with how to turn it off. Past Exa's free limit or an error, it goes on with Firecrawl where you added it, then with your host's web search, and says so. [The install guide](docs/guides/install.md#exa) gives each host's way to turn Exa off.
+- `record-demo` asks where a demo's data comes from before it records, when a page the demo is about would show none: seed data, another address that holds data, or the pages as they are.
+
+### Changed
+
+- A demo explains itself while it plays: captions near the top of the video say what the viewer sees and why, after each beat's card and at each action that matters. Each caption stays long enough to read, and steps aside while the cursor works under it. A beat's card now shows its title alone; a walkthrough written before still records, with its card's line as the beat's first caption.
+
+### Fixed
+
+- Research no longer reads GitHub through your signed-in GitHub CLI: it reads GitHub's public pages by search and fetch, as any site's.
+- `draft-pr`'s last message names a demo's video by its walkthrough's name on any machine, a clone included, and says that a draft for a task that isn't closed is merged after the task's close.
+- After Gradatim starts from a project in progress, the documents' check no longer reports your project's own decision ids, such as D2, as stale: an id below the first of Gradatim's decisions is your project's own.
+
 ## [1.2.0] - 2026-12-02
 
 ### Changed

@@ -5,7 +5,7 @@
 ````markdown
 # NN · <The topic, as a question>
 
-*Researched YYYY-MM-DD for <the choice it feeds>. It decides nothing. Depth: <n> sub-questions, <n> searches, <n> sources, <n> read in full. Tools: <the tools used>. Missing: <what Firecrawl or Exa would have added>, or nothing. Quotes: not checked yet.*
+*Researched YYYY-MM-DD for <the choice it feeds>. It decides nothing. Depth: <n> sub-questions, <n> searches, <n> sources, <n> read in full. Tools: <the tools used>. Missing: <Exa or Firecrawl, why it was missing, and what it would have added>, or nothing. Quotes: not checked yet.*
 
 ## TL;DR
 

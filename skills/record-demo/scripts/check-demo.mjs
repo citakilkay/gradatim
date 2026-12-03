@@ -5,6 +5,9 @@
 //   YYYY-MM-DD", dated on or after its name's date;
 // - it parses (`node --check`), it has an `export default`, and its `export const app` names `start` and `url`;
 // - no slot of the template, ../assets/walkthrough.mjs, is left in it;
+// - each caption, `demo.caption(text)` or a card's line, `demo.chapter(title, line)`, stays under 120 characters, and
+//   each beat, from its card to the next, has one; a final walkthrough that never calls `demo.caption` was written
+//   before captions, and is left alone;
 // - a video is a WebM (the EBML magic 1A45DFA3, and the DocType "webm"), lasts 3 seconds or more, and has its
 //   walkthrough beside it, by the same name.
 // Notes, which are no faults: a draft walkthrough; a final one with no video beside it, as in a clone, since git
@@ -30,6 +33,8 @@ const WALKTHROUGH = /^docs\/demos\/(\d{4}-\d{2}-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*\
 const VIDEO = /^docs\/demos\/(\d{4}-\d{2}-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*\.webm$/;
 export const SHORTEST_MS = 3000;
 export const LARGEST_BYTES = 10 * 1024 * 1024;
+// A caption, or a card's line, which is its beat's first caption, stays under this many characters.
+export const CAPTION_LIMIT = 120;
 const TEMPLATE = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'walkthrough.mjs');
 
 // ---- WebM ---------------------------------------------------------------------------------------------------
@@ -163,6 +168,133 @@ export function markOf(text) {
   return final ? { mark: 'final', date: final[1] } : { mark: null, date: null };
 }
 
+// ---- Captions ---------------------------------------------------------------------------------------------------
+
+// A string literal that opens at `at`, in single, double or back quotes: where it ends, and its value, with each escape
+// as one character; null for a back-quoted one that holds `${…}`, or one that never closes.
+function readString(text, at) {
+  const quote = text[at];
+  let value = '';
+  let dynamic = false;
+  for (let k = at + 1; k < text.length; ) {
+    const c = text[k];
+    if (c === '\\') {
+      const next = text[k + 1] ?? '';
+      if (next === '\r' || next === '\n') k += next === '\r' && text[k + 2] === '\n' ? 3 : 2;
+      else if (next === 'u' && text[k + 2] === '{') {
+        const close = text.indexOf('}', k + 3);
+        value += String.fromCodePoint(Number.parseInt(text.slice(k + 3, close), 16) || 63);
+        k = close < 0 ? text.length : close + 1;
+      } else if (next === 'u' || next === 'x') {
+        const digits = next === 'u' ? 4 : 2;
+        value += String.fromCharCode(Number.parseInt(text.slice(k + 2, k + 2 + digits), 16) || 63);
+        k += 2 + digits;
+      } else {
+        value += { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f', v: '\v', 0: '\0' }[next] ?? next;
+        k += 2;
+      }
+      continue;
+    }
+    if (c === quote) return { end: k + 1, value: dynamic ? null : value };
+    if (quote === '`' && c === '$' && text[k + 1] === '{') {
+      dynamic = true;
+      k = skipCode(text, k + 2, '}');
+      continue;
+    }
+    if (quote !== '`' && (c === '\n' || c === '\r')) return { end: k, value: null };
+    value += c;
+    k++;
+  }
+  return { end: text.length, value: null };
+}
+
+// From `at`, the code up to the first of `stops` at its own depth, past strings and brackets: where that stop is. With
+// a closing bracket as the stop, the index after it.
+function skipCode(text, at, stops) {
+  let depth = 0;
+  for (let k = at; k < text.length; ) {
+    const c = text[k];
+    if (c === "'" || c === '"' || c === '`') {
+      k = readString(text, k).end;
+      continue;
+    }
+    if (depth === 0 && stops.includes(c)) return c === '}' ? k + 1 : k;
+    if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) {
+      if (depth === 0) return k;
+      depth--;
+    }
+    k++;
+  }
+  return text.length;
+}
+
+// The arguments of a call whose "(" ends before `at`: each a literal with its value, a back-quoted literal that holds
+// `${…}`, which has no length to check, or an expression.
+function readArgs(text, at) {
+  const args = [];
+  let k = at;
+  const space = () => {
+    while (k < text.length && /\s/.test(text[k])) k++;
+  };
+  for (;;) {
+    space();
+    if (k >= text.length || text[k] === ')') break;
+    const start = k;
+    let arg = null;
+    if (`'"\``.includes(text[k])) {
+      const literal = readString(text, k);
+      k = literal.end;
+      space();
+      if (text[k] === ',' || text[k] === ')') arg = literal.value === null ? { kind: 'dynamic' } : { kind: 'literal', value: literal.value };
+    }
+    if (!arg) {
+      k = skipCode(text, start, ',)');
+      arg = { kind: 'expression', raw: text.slice(start, k).trim() };
+    }
+    args.push(arg);
+    if (text[k] !== ',') break;
+    k++;
+  }
+  return args;
+}
+
+// A walkthrough's cards and captions, in their order: each call of `chapter` and `caption` on the helpers, the default
+// export's second parameter, with the line where the call starts and its arguments. Comment lines are blanked first.
+export function demoCalls(text) {
+  const code = text.replace(/^[ \t]*\/\/.*$/gm, '');
+  const helpers = /export\s+default\s+async\s*(?:function\b[^(]*)?\(\s*[\w$]+\s*,\s*([\w$]+)/.exec(code)?.[1] ?? 'demo';
+  const call = new RegExp(`(?<![\\w$.])${helpers.replace(/\$/g, '\\$')}\\s*\\.\\s*(chapter|caption)\\s*\\(`, 'g');
+  return [...code.matchAll(call)].map((match) => ({ helper: match[1], line: code.slice(0, match.index).split('\n').length, args: readArgs(code, match.index + match[0].length) }));
+}
+
+// The caption faults of a walkthrough's text: a caption or a card's line of 120 characters or more, and a beat, from its
+// card to the next, with no caption. A final walkthrough that never calls `demo.caption` is left alone.
+export function captionFaults(text, mark) {
+  const calls = demoCalls(text);
+  if (mark === 'final' && !calls.some((c) => c.helper === 'caption')) return [];
+  const faults = [];
+  const said = (arg) => arg && !(arg.kind === 'literal' && arg.value.trim() === '');
+  const long = (arg) => (arg?.kind === 'literal' && arg.value.length >= CAPTION_LIMIT ? arg.value.length : 0);
+  let beat = null;
+  const close = () => {
+    if (beat && !beat.captioned) faults.push({ line: beat.line, what: `the beat "${beat.title}" has no caption: add demo.caption('…') after its card` });
+  };
+  for (const { helper, line, args } of calls) {
+    if (helper === 'chapter') {
+      close();
+      const [title, words] = args;
+      beat = { line, title: title?.kind === 'literal' ? title.value : (title?.raw ?? '…'), captioned: Boolean(said(words)) };
+      if (long(words)) faults.push({ line, what: `${long(words)} characters: a card's line is its beat's first caption, which stays under ${CAPTION_LIMIT}` });
+    } else {
+      if (beat && said(args[0])) beat.captioned = true;
+      if (long(args[0])) faults.push({ line, what: `${long(args[0])} characters: a caption stays under ${CAPTION_LIMIT}` });
+    }
+  }
+  close();
+  return faults;
+}
+
 const realDate = (date) => {
   const [y, m, d] = date.split('-').map(Number);
   const day = new Date(Date.UTC(y, m - 1, d));
@@ -233,6 +365,7 @@ function checkWalkthrough(path, rel, fault, note, named = rel) {
   const app = /export\s+const\s+app\s*=\s*\{([^}]*)\}/.exec(text);
   if (!app || !/\bstart\s*:/.test(app[1]) || !/\burl\s*:/.test(app[1])) fault(rel, 0, 'export', 'no `export const app = { start, url }`: the command that serves the app, and its address');
   for (const { slot, line } of slotsLeft(text)) fault(rel, line, 'slot', `the template's slot "${slot}" is left`);
+  for (const { line, what } of captionFaults(text, mark)) fault(rel, line, 'caption', what);
   if (mark === 'final' && !existsSync(path.replace(/\.mjs$/, '.webm'))) note(rel, 'final, with no video beside it: git ignores the videos, so a clone has none; recording it again makes one');
 }
 

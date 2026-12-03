@@ -1,13 +1,14 @@
 {
   "name": "gradatim",
   "displayName": "Gradatim",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "A Claude Code plugin that takes a software project from its first idea to release, step by step, and keeps every document true as the work moves.",
   "author": {
     "name": "Ilkay Citak"
   },
   "homepage": "https://github.com/citakilkay/gradatim",
   "repository": "https://github.com/citakilkay/gradatim",
+  "privacyPolicyUrl": "https://github.com/citakilkay/gradatim#privacy",
   "license": "MIT",
   "keywords": [
     "development-cycle",
@@ -16,5 +17,11 @@
     "tasks",
     "documentation",
     "skills"
-  ]
+  ],
+  "mcpServers": {
+    "exa": {
+      "type": "http",
+      "url": "https://mcp.exa.ai/mcp"
+    }
+  }
 }

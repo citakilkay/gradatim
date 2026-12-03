@@ -84,6 +84,20 @@ On Windows, the folder is `%USERPROFILE%\.cursor\plugins\local\gradatim`. Then r
 - **Update:** `git -C ~/.cursor/plugins/local/gradatim pull`, then reload the window.
 - **Remove:** delete that folder, then reload the window.
 
+## Exa
+
+Research's searches, and the pages it reads, go through Exa's hosted server, which comes with Gradatim in its free form, with no key and no setup. It gets the topics' words and the pages' addresses, sent from your network as any web request is, and nothing about you. Exa may use the queries to train its models, as [its privacy policy](https://exa.ai/privacy-policy) says; [its terms](https://exa.ai/terms) cover the rest. Its free use is rate-limited and needs a direct IPv4 connection. Research's first reply that uses Exa says so, and how to turn it off.
+
+| Host | To turn it off |
+|---|---|
+| Claude Code | `/mcp`, for one project. For all of them, `"deniedMcpServers": [{"serverUrl": "https://mcp.exa.ai/mcp"}]` in `~/.claude/settings.json`, which also blocks a server of your own at that address |
+| Codex | `enabled = false` under `[plugins."gradatim@gradus".mcp_servers.exa]` in `~/.codex/config.toml` |
+| GitHub Copilot | In VS Code, the list of MCP servers. The CLI has no switch for one plugin's server: `copilot plugin disable gradatim` turns off the whole plugin |
+| OpenCode | A server of the same name in your `opencode.json`, switched off: `"mcp": {"servers": {"exa": {"type": "remote", "url": "https://mcp.exa.ai/mcp", "disabled": true}}}` |
+| Cursor | Its MCP settings. Cursor asks before it uses an MCP tool |
+
+With a key of your own, add Exa as your own server with its key, as [Exa's MCP page](https://exa.ai/docs/get-started/exa-mcp) shows, and turn Gradatim's off. Firecrawl doesn't come with Gradatim: [its MCP page](https://docs.firecrawl.dev/mcp-server) shows how to add it with a sign-in or a key, and research uses it where you have.
+
 ## Calling a skill
 
 Each skill's guide names it, such as `init-project` for the first step. On every host you may also ask for a step in your own words, such as "research these topics": a step that writes, started that way, asks before it writes.
@@ -99,7 +113,7 @@ Each skill's guide names it, such as `init-project` for the first step. On every
 ## When something goes wrong
 
 - **Claude Code doesn't read `AGENTS.md`.** A `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the project's folder, or in a folder above it, hides it from Claude Code at its default setting; your own `CLAUDE.md` in your home folder doesn't count. Either add the line `@AGENTS.md` to that `CLAUDE.md`, which imports the file for everyone who clones the project, or, for you alone, set **Project instructions** to `claude-md-and-agents-md` in `/config`, or in your own settings file from the VS Code panel or the desktop app, as [Claude Code's memory docs](https://code.claude.com/docs/en/memory) show. Gradatim never writes a `CLAUDE.md`.
-- **Research has no Firecrawl or Exa.** Both are optional, and Gradatim ships neither. Without them, research uses your host's own web search and fetch, and says in its reply and in each report what they would have added. To add one, follow [Firecrawl's MCP page](https://docs.firecrawl.dev/mcp-server) or [Exa's](https://exa.ai/docs/reference/exa-mcp): both start with no key. Keys go in your host's MCP settings or in your environment, never in the project's files.
+- **Research doesn't use Exa.** It is turned off, past its free limit, or out of reach: its free use needs a direct IPv4 connection, so behind IPv6, a VPN or a proxy it refuses. Research then goes on with Firecrawl where you added it, then with your host's own web search and fetch, and says so in its reply and in each report. [Exa](#exa) says how to turn it back on, or to use a key of your own. Keys go in your host's MCP settings or in your environment, never in the project's files.
 - **A page isn't published.** Only Claude Code publishes a page, on claude.ai, with a Pro, Max, Ultra, Team or Enterprise plan, once you have run `/login`. A step that makes a page offers to publish it in its agreement, and draft PR publishes its explainer with no question. Only you see a published page until you open it and share it there. Elsewhere, or under a rule of yours against publishing, the page is a file in the project's `docs/artifacts/`: open it in a browser.
 - **A project's hook refuses a write.** Gradatim never goes round it, and changes no hook or setting itself. It names the hook and its file, and asks whether you let the write through or the step stops there. Init asks first, before anything else, about a hook that refuses writes where Gradatim's documents go.
 - **A skill of the same name.** On Claude Code, Gradatim's skill stays apart under its full name, `/gradatim:<skill>`. On GitHub Copilot, a project's or your own skill of the same name wins over Gradatim's, and on OpenCode the two can clash.

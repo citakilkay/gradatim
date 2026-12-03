@@ -66,6 +66,10 @@ git clone https://github.com/citakilkay/gradatim ~/.cursor/plugins/local/gradati
 
 See [the install guide](docs/guides/install.md) for updates, removal, [calling a skill on each host](docs/guides/install.md#calling-a-skill), subagent model routing, and [when something goes wrong](docs/guides/install.md#when-something-goes-wrong).
 
+## Privacy
+
+Gradatim collects nothing: its skills run on your machine, through your host's own tools. Research's searches and page reads go through Exa, a hosted search service that comes with Gradatim in its free form, with no key or setup. Exa gets the topics' words and the pages' addresses, nothing about you, and may use the queries to train its models, as [Exa's privacy policy](https://exa.ai/privacy-policy) says. On Claude Code, `/mcp` turns Exa off for a project; [the install guide](docs/guides/install.md#exa) gives each host's way.
+
 ## Quick start
 
 Run `/gradatim:hello` ([guide](docs/guides/hello.md)) to verify your install, or `/gradatim:method` ([guide](docs/guides/method.md)) at any point to see where your project stands and which step comes next.

@@ -1,6 +1,6 @@
 # OpenCode
 
-*The map from each capability in [capabilities.md](capabilities.md) to OpenCode's tools. Checked on 2026-10-28. OpenCode 2.x: the 2.0.32 CLI that OpenCode Desktop bundles, tried here, and [OpenCode's v2 docs](https://opencode.ai/v2/docs/permissions). OpenCode 1.x: from its docs, as FND-1's research found them, not tried here.*
+*The map from each capability in [capabilities.md](capabilities.md) to OpenCode's tools. Checked on 2026-10-28. OpenCode 2.x: the 2.0.32 CLI that OpenCode Desktop bundles, tried here, and [OpenCode's v2 docs](https://opencode.ai/v2/docs/permissions). OpenCode 1.x: from its docs, as FND-1's research found them, not tried here. MCP servers on 2026-12-02, on the 2.0.32 CLI.*
 
 | Capability | 2.x | 1.x | Notes |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | Hand work to a subagent | `subagent`, with the agents `general` and `explore` | `task`, with the same agents | In 2.x the General agent can't start a subagent of its own |
 | Search the web | `websearch` | `websearch` | 1.x has it only with the OpenCode or OpenCode Go provider, or with `OPENCODE_ENABLE_EXA` set. 2.x lists it with DeepSeek's models, and how it searches isn't tried here |
 | Fetch a page | `webfetch` | `webfetch` | |
-| Research tools | The MCP servers the user added | The same | |
+| Research tools | Exa, which Gradatim's entry adds, and the MCP servers the user added | The same | In 2.x an MCP server's tools aren't in the tool list: they sit behind Code Mode's tool that runs code, under the server's name, found with its search |
 | Drive a browser | An MCP server, such as Playwright MCP | The same | OpenCode has no browser of its own |
 | Run a command | `shell` | `bash` | Most actions are allowed by default |
 | Show an artifact | None | None | Give the file's path |
@@ -31,9 +31,11 @@ Gradatim's entry registers its skills under their own names. The user asks for o
 
 OpenCode reads `AGENTS.md`, and reads `CLAUDE.md` only when there is no `AGENTS.md`. The `instructions` list in `opencode.json` adds other files. Nothing needs to be added.
 
-## Adding an MCP server
+## MCP servers
 
-In 2.x, under `mcp.servers` in `opencode.json`: a name, a `type` and a `command` list, such as `"playwright": {"type": "local", "command": ["npx", "@playwright/mcp@latest"]}`. In 1.x, under `mcp`, as a `local` or `remote` server.
+Gradatim's entry adds Exa, as `exa`, with OAuth off. A server of the same name in the user's `opencode.json` wins, so the user turns it off there: in 2.x, `"mcp": {"servers": {"exa": {"type": "remote", "url": "https://mcp.exa.ai/mcp", "disabled": true}}}`; in 1.x, `"mcp": {"exa": {"type": "remote", "url": "https://mcp.exa.ai/mcp", "enabled": false}}`. A policy that denies it still lets it connect (2.0.32, tried here). In 2.x, Code Mode's tool `execute` runs code whose search finds its tools, as `tools.exa.web_search_exa` and `tools.exa.web_fetch_exa`.
+
+To add a server: in 2.x, under `mcp.servers` in `opencode.json`: a name, a `type` and a `command` list, such as `"playwright": {"type": "local", "command": ["npx", "@playwright/mcp@latest"]}`. In 1.x, under `mcp`, as a `local` or `remote` server.
 
 ## When nobody can answer
 

@@ -36,6 +36,7 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
 ## Good to know
 
 - **It needs the project's own Playwright,** 1.64 or later, and installs nothing. Where Playwright isn't ready, it gives the commands to set it up, or numbered steps for your own screen recorder.
-- **Each beat opens with a card:** a title, and one line on what the viewer sees, with no caption bar.
+- **Each beat opens with a card,** its title alone. Captions near the top of the video then say what the viewer sees and why, each held long enough to read, and step aside while the cursor works under one. A walkthrough written before still records: its card's line becomes the beat's first caption.
+- **Where a page the demo is about would show no data,** it asks first where the data comes from: seed data, another address that holds data, or the pages as they are.
 - **The video stays on your machine, out of git:** drag it into a pull request's description on GitHub, where it plays, up to 10 MB on a free plan. The walkthrough beside it is committed.
 - **After a change of the UI,** a later demo records a new dated pair, and the old pair stays as it is.

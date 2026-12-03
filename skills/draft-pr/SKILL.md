@@ -121,10 +121,10 @@ It also reads the task's commits, or those between the two branches, and their d
    **Draft PR: done.**
    **Opened:** <the link>, a draft from `<head>` into `<base>`, for <the task or tasks, or the head's change>.
    **Explainer:** <the page's address, or the file's path>, or none: <why>.
-   <Where the branch holds a demo: **Demo:** `docs/demos/<file>.webm`, on your machine only: drag it into the pull request's description on GitHub, where it plays.>
+   <Where the branch holds a demo: **Demo:** `docs/demos/<its walkthrough's name>.webm`, which git ignores: where you have it, drag it into the pull request's description on GitHub, where it plays.>
    **Written:** the row in <the sprint's README, linked>. No commit holds it yet: the next step's takes it. <Or nothing in the project, and why; with no Gradatim project, also that the step read only git, GitHub and your rules.>
    **Git:** `<head>` pushed, with the commit "<its message>" where there is one; or, under the user's rule, the commands to run.
-   **Open:** to look the draft over, mark it ready, and merge it as the development cycle's Pull requests line says, before the next task's build where you can, since later branches stand on it. <On a team's project, with a published page: to open the page and share it with the team, since only you see it until then.> <Where no row was due: that they can say here what to change in the draft.>
+   **Open:** to look the draft over, mark it ready, and merge it as the development cycle's Pull requests line says, <for a task that isn't closed: after its close, whose review may still change the branch, and> before the next task's build where you can, since later branches stand on it. <On a team's project, with a published page: to open the page and share it with the team, since only you see it until then.> <Where no row was due: that they can say here what to change in the draft.>
    **Next:** <the step>, with `<its skill>`, for <its task or the sprint>: <why>.
    1. Start `<its skill>` now (Recommended)
    2. Stop here

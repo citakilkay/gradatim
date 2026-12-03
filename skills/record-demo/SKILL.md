@@ -6,7 +6,7 @@ license: MIT
 
 # Demo
 
-The fourteenth step of Gradatim's cycle, any time the project has a UI. It records a paced video of the project's UI, a card at each beat, with the project's own Playwright, from a walkthrough it keeps beside the video, so that a later demo records it again after the UI changes. The video stays on the user's machine. Checking that a page works is the project's tests', and a pull request is draft PR's.
+The fourteenth step of Gradatim's cycle, any time the project has a UI. It records a paced video of the project's UI, a card at each beat and captions near the top, with the project's own Playwright, from a walkthrough it keeps beside the video, so that a later demo records it again after the UI changes. The video stays on the user's machine. Checking that a page works is the project's tests', and a pull request is draft PR's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
@@ -44,8 +44,8 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
      ```
 
      On 1, stop, as "Stop" says. On 2, write nothing: give numbered steps, each with what to show and how long to hold it, then go to Next step.
-   - **Its drafts:** a walkthrough in `docs/demos/` whose first line is `// Gradatim demo: draft` is a stopped run's. Ask, with its name, whether to go on from it (Recommended), since its beats are written, or start over, and end your reply.
-   - **What it shows:** the criteria of the task the user names, or of the one draft PR started this step for; else of the task closed last, by its sprint's log; else the stories the closed sprints delivered. The user's own words win. Ask nothing else before the recording.
+   - **Its drafts:** a walkthrough in `docs/demos/` whose first line is `// Gradatim demo: draft` is a stopped run's. Ask, with its name, whether to go on from it (Recommended), since its beats are written, or start over, and end your reply. Going on, rehearse and record it as it is, with no question on its data: a card's line plays as its beat's first caption.
+   - **What it shows:** the criteria of the task the user names, or of the one draft PR started this step for; else of the task closed last, by its sprint's log; else the stories the closed sprints delivered. The user's own words win. Ask nothing else before the recording but the data's question in Write.
    - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs that bars git writes makes the commit theirs.
 
    [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when Playwright is ready, and what the demo shows is known.
@@ -54,7 +54,17 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
    - Name it `docs/demos/YYYY-MM-DD-<topic>.mjs`: today's date, and a topic of one to three lower-case words that no demo holds. To record a topic again after a change, copy its final walkthrough under today's date, with the draft mark, and fix what moved: the old pair stays as it is.
    - Fill `app` from the commands doc, or from the browser tests' own server: the command that serves the production build first, else the dev server, and its address. `size` stays 1280 by 720, or a phone's, such as 390 by 844, where the user asks.
    - Run `node <this skill's folder>/scripts/demo.mjs discover <the walkthrough> [<path> …]`, each path without its leading slash, such as `add`, and `.` for the home page. It serves the app and prints each page's tree.
-   - Write the beats in this order: entry, context, action, variation, result, each opening with its card: a title under 40 characters, and one line under 60 on what the viewer sees, with no caption besides; in about 90 seconds at most. Use only locators that discover printed, a select by its label, one tab, and a sign-in only with an account the user gave for the demo.
+   - **Its data:** where the pages the demo is about show data that its beats won't add, such as a list or a chart, and discover shows it empty or nearly so, ask once, before you write the beats, and end your reply:
+
+     ```
+     <The page> shows no <what is missing> yet, so the video would show it empty. Where does the data for this demo come from?
+     1. Seed data first (Recommended): a demo on real-looking data reads better; <the project's seed command, which you run and then say go, or a first beat that adds it on screen>
+     2. Another address that already holds data, such as a staging site: you give it
+     3. The pages as they are
+     ```
+
+     On 2, `app.url` takes that address, which the script uses as it finds it and never stops.
+   - Write the beats in this order: entry, context, action, variation, result, each opening with its card, a title under 40 characters. Then captions, each under 120 characters, on what the viewer sees and why it matters: the first right after the card, and one at each action that matters. In about 90 seconds at most. Use only locators that discover printed, a select by its label, one tab, and a sign-in only with an account the user gave for the demo.
 
    Done when the walkthrough holds no slot of the template.
 3. **Rehearse.** Run `node <this skill's folder>/scripts/demo.mjs rehearse <the walkthrough>`. A fault names the walkthrough's line and prints what the page shows: fix the walkthrough, never the app, and run it again. Done when it prints "rehearsed: no fault".

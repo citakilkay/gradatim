@@ -18,6 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { HOST_READ_NAMES, parseSample } from './sample.mjs';
 import { linkPattern, linkTarget, relativeLinks, targetFault, unfencedLines, withoutCodeSpans } from '../skills/method/scripts/check-docs.mjs';
 import { handOffProblems, kindsIn, mapModelProblems, mapModels, modelWordsIn } from './models.mjs';
+import { RESEARCH_SERVERS, opencodeServerProblems, researchServerProblems } from './mcp.mjs';
 import { parseFrontmatter } from './frontmatter.mjs';
 import { GUIDES_DIR, guideProblems } from './guides.mjs';
 
@@ -63,6 +64,9 @@ const agentPlugin = readJson('plugin.json');
 const claudePlugin = readJson('.claude-plugin/plugin.json');
 const claudeMarket = readJson('.claude-plugin/marketplace.json');
 const codexMarket = readJson('.agents/plugins/marketplace.json');
+// mcp.json, beside plugin.json, which declares the research server for the Agent Plugins hosts (RES-3); undefined where
+// it doesn't exist, which its own check reports.
+const agentMcp = existsSync(join(root, 'mcp.json')) ? readJson('mcp.json') : undefined;
 const { name, version } = pkg;
 
 if (!KEBAB.test(name ?? '') || name.length > 64)
@@ -151,6 +155,15 @@ if (codexMarket) {
     if (!category) error(at, `no category`);
   }
 }
+
+// The research server that comes with Gradatim, declared alike in Claude Code's manifest, mcp.json and OpenCode's
+// entry, against the one list in scripts/mcp.mjs (RES-3). npm ships mcp.json, and the outside tools' page names it.
+for (const { where, what } of researchServerProblems({ claudePlugin, agentPlugin, agentMcp })) error(where, what);
+if (!(pkg.files ?? []).includes('mcp.json')) error('package.json', `the files list lacks mcp.json, so an npm install gives Codex, Cursor and GitHub Copilot no research server`);
+const outsideToolsPath = 'skills/method/references/optional-tools.md';
+const outsideTools = existsSync(join(root, outsideToolsPath)) ? readFileSync(join(root, outsideToolsPath), 'utf8') : '';
+for (const [server, address] of Object.entries(RESEARCH_SERVERS))
+  if (!outsideTools.includes(address)) error(outsideToolsPath, `doesn't give the address of "${server}", ${address}, which Gradatim declares`);
 
 if (pkg.main && !existsSync(join(root, pkg.main))) error('package.json', `main "${pkg.main}" doesn't exist`);
 for (const entry of pkg.files ?? []) if (!existsSync(join(root, entry))) error('package.json', `the files entry "${entry}" doesn't exist`);
@@ -884,6 +897,8 @@ try {
       warn(entryPath, `OpenCode 2.x reads the description of "${skill.id}" differently from YAML: ${JSON.stringify(skill.description)}`);
   }
   await entry.default?.setup?.({}); // OpenCode 1.x calls setup() too, with no skill domain
+  // The research server: added on 1.x and 2.x, with OAuth off, and never over the user's own of the same name (RES-3).
+  for (const problem of await opencodeServerProblems(entry)) error(entryPath, problem);
   const index = await import(pathToFileURL(join(root, 'index.js')).href);
   if (index.default !== entry.default) error('index.js', `doesn't re-export the OpenCode entry's default export`);
 } catch (e) {
@@ -918,7 +933,7 @@ for (const target of claudeFound ? ['.', '.claude-plugin/plugin.json'] : []) {
 for (const line of errors) console.log(`error    ${line}`);
 for (const line of warnings) console.log(`warning  ${line}`);
 console.log(
-  `checked 5 manifests, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, ${mapNames.length} host maps, ` +
+  `checked 6 manifests, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, ${mapNames.length} host maps, ` +
     `${steps.length} steps and ${documentCount} documents in the method, ` +
     `${runner ? `${scenarioCount} scenarios` : `no scenarios, since the runner isn't in this tree`}, ` +
     `${linkCount} links in ${markdownFiles.length} Markdown files, ` +

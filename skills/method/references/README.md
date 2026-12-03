@@ -12,8 +12,8 @@
 | [The change](change.md): how design task, build task, close task and new sprint's "add a task" take a change that comes up while they run, and which change goes to decide | MTH-12, SPR-3 |
 | [The quick start](quick-start.md): how init starts Gradatim in a project in progress, with one agreement before the first task's design | MTH-11 |
 | [The artifacts](artifacts.md): how a step makes, shows and keeps current the HTML page it presents, with the kit's look and templates in `../assets/` and its scripts in `../scripts/` | MTH-4, PRQ-1 |
-| [The capabilities](capabilities.md) a skill may use, and the way without each, with the kinds of a subagent's job | FND-4, TSK-2, PRQ-1, MTH-7, MTH-13, TSK-6 |
-| A map of each host's tools, `host-<host>.md`, listed in [the capabilities](capabilities.md#the-maps), with the model each kind of a subagent's job runs on | FND-4, MTH-7, MTH-13 |
-| [The writing rules](writing-rules.md) for a skill: portability, the skill file, style, and how much initiative each step leaves the model | FND-4, MTH-2, MTH-5, TSK-2, MTH-7, MTH-13 |
-| [The optional tools](optional-tools.md): what each adds, and how to set it up | FND-4 |
+| [The capabilities](capabilities.md) a skill may use, and the way without each, with the kinds of a subagent's job | FND-4, TSK-2, PRQ-1, MTH-7, MTH-13, TSK-6, RES-3 |
+| A map of each host's tools, `host-<host>.md`, listed in [the capabilities](capabilities.md#the-maps), with the model each kind of a subagent's job runs on, and the MCP servers that come with Gradatim | FND-4, MTH-7, MTH-13, RES-3 |
+| [The writing rules](writing-rules.md) for a skill: portability, the skill file, style, and how much initiative each step leaves the model | FND-4, MTH-2, MTH-5, TSK-2, MTH-7, MTH-13, RES-3 |
+| [The outside tools](optional-tools.md): what each adds and gets, and how to turn it off or set it up | FND-4, RES-3 |
 | The templates, in `../assets/`: [the skill template](../assets/skill-template.md), which every skill starts from; and the artifact kit, with its look, [artifact.css](../assets/artifact.css), the templates of [the overview](../assets/overview.html), [a PR's explainer](../assets/pr-explainer.html) and [a review report](../assets/review-report.html), and [the catalogue of its parts](../assets/parts.html) | MTH-2, MTH-4, MTH-7, MTH-15 |
