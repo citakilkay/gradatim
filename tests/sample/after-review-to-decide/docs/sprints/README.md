@@ -36,7 +36,7 @@
 
 | Date | After | Report | Picks |
 |---|---|---|---|
-| 2026-11-13 | sprint-2 | [02-review-sprint-2.html](../artifacts/02-review-sprint-2.html) | item 4: to decide · item 5: to architecture |
+| 2026-12-03 | sprint-2 | [02-review-sprint-2.html](../artifacts/02-review-sprint-2.html) | item 1: M10 · item 7: to decide |
 
 ## Change log
 
@@ -48,4 +48,4 @@
 | 2026-11-11 | The size: about 10 to 15 senior dev-days, stretching to 20, becomes about 5 to 8 senior dev-days, stretching to 10, from sprint 1's close, at the user's word |
 | 2026-11-11 | Sprint 2 opened: STO-2 to BOK-3, 4.5 dev-days |
 | 2026-11-12 | Sprint 2 closed |
-| 2026-11-13 | The review after sprint 2: item 4 to decide, item 5 to architecture |
+| 2026-12-03 | The review after sprint 2: M10 to add a book offline, and shared household shelves to decide |

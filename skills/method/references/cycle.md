@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|---|
 | 1 | init | `init-project` | Sets up the project's folder: git, and `AGENTS.md` with the idea, who works on it and the order of the documents. Presents the cycle, or runs the quick start | Once, first | research | 1 |
 | 2 | research | `research-topics` | Researches the idea's risks, trade-offs, market and more, in cited reports. Decides nothing | After init, and any time | decide | 2 |
-| 3 | decide | `decide-direction` | Asks the user about the project's direction until both agree, then records the decisions | After research, and whenever the direction changes | concept on its first run; later, the step the change affects | 3 |
-| 4 | concept | `write-concept` | Writes the concept, the MVP, the roadmap and the phases, and the overview artifact | Once the decisions are final; again for a changed plan | architecture | 4 |
+| 3 | decide | `decide-direction` | Asks the user about the project's direction until both agree, then records the decisions | After research, and whenever the direction changes | concept on its first run, or to cut the MVP again; architecture for a new stack; else new sprint | 3 |
+| 4 | concept | `write-concept` | Writes the concept, the MVP, the roadmap and the phases, and the overview artifact | Once the decisions are final; again for a changed plan | architecture; on a later run, new sprint | 4 |
 | 5 | architecture | `write-architecture` | Writes the architecture, the runbook and the agent docs from the user's choices of stack and structure. It designs nothing on its own | After the concept; again for a changed stack | new sprint | 5 |
 | 6 | new sprint | `new-sprint` | Plans the next sprint's tasks, or adds a task to the open sprint | When no sprint is open; "add a task" any time | design task | 6 |
 | 7 | design task | `design-task` | Brainstorms a task with the user and writes its design | For each task, in the board's order | build task | 7 |
@@ -16,7 +16,7 @@
 | 10 | draft PR | `draft-pr` | Opens a draft pull request, with an explainer when it is large | After a task's close, where a pull request is due; any time for two branches | design task for the next task; close sprint when no task is left to do | 9a |
 | 11 | close sprint | `close-sprint` | Checks the sprint's critical changes, defers what is left, brings the main documents in line, and seals the sprint | When the sprint's work is done | release when there is something to ship; else review when it is due; else new sprint | 9b |
 | 12 | release | `ship-release` | Ships by the runbook, checks the release and records it. Rolls back a release that fails its check | After a sprint's close, and any time | review when it is due; else new sprint | — |
-| 13 | review | `review-project` | Ranks improvements to the architecture, the UX and the features in an artifact, with badges. The user's picks become stories | Suggested after two or three sprint closes | new sprint; decide for a pick that changes the direction, architecture for one that changes the stack or the modules | 10 |
+| 13 | review | `review-project` | Ranks improvements to the architecture, the UX and the features in an artifact, with badges. The user's picks become stories | Suggested after two or three sprint closes | new sprint; decide or architecture for a pick that changes the direction | 10 |
 | 14 | demo | `record-demo` | Records a walkthrough of the feature the user asks for, or the whole UI | Any time the project has a UI | the step the user was on | Bonus |
 
 The last column is the step's number in the idea, which has two steps 8 and two steps 9.
@@ -39,7 +39,7 @@ At most one sprint is open at a time.
 
 | What happens | Where it enters | Then |
 |---|---|---|
-| The user wants a change | A task's step takes it, as [the change](change.md) says; decide, a change of direction | The sync carries it down, and new sprint takes new work |
+| The user wants a change | The step under way takes it, as [the change](change.md) says; decide, a change of direction | The sync carries it down, and new sprint takes new work |
 | The stack or the structure must change, or an agent doc is missing | architecture | The sync carries the change down |
 | A question needs facts | research | decide, if the facts change a choice |
 | A build meets a problem that needs thought, not a quick fix | build task writes an issue and goes on with what doesn't depend on it | new sprint offers the issue |
@@ -47,7 +47,7 @@ At most one sprint is open at a time.
 | An urgent bug, or a task the user asks for | new sprint's "add a task", with its story where none holds it | The task loop |
 | A release fails its check | release rolls it back by the runbook and records that | new sprint opens the next sprint with the fix first |
 | Any of the last three while no sprint is open | new sprint opens the next sprint with that work first | The task loop |
-| The user picks a review's recommendation | review adds it as a story | new sprint takes it. A pick that changes the direction goes to decide, and one that changes the stack to architecture |
+| The user picks a review's recommendation | review adds it as a story, with the change it brings | new sprint takes it first; a change of direction goes to decide or architecture |
 | The project already has code or documents when init runs | init, which keeps every file and names the documents it found | Design task after the [quick start](quick-start.md), or the first step whose documents don't exist yet |
 
 ## Where the project stands

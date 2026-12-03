@@ -15,7 +15,7 @@
 
 - The user asks for Gradatim's architecture step, or to choose the stack and the structure of the project.
 - The user wants to change the stack or the structure, or to add an agent doc for a topic the project now has.
-- Not for a change to what the project does, or to a decision that holds other than the stack: that is [`decide-direction`](decide-direction.md). Not for the plan's stories, cut, order or estimates: that is [`write-concept`](write-concept.md). Not for facts a choice needs: that is [`research-topics`](research-topics.md). Not for sprints: that is [`new-sprint`](new-sprint.md). Not for a folder with no Gradatim project: that is [`init-project`](init-project.md).
+- Not for a change of the project's direction: that is [`decide-direction`](decide-direction.md). Not for the plan's stories, cut, order or estimates: that is [`write-concept`](write-concept.md). Not for facts a choice needs: that is [`research-topics`](research-topics.md). Not for sprints: that is [`new-sprint`](new-sprint.md). Not for a folder with no Gradatim project: that is [`init-project`](init-project.md).
 
 ## What it reads and writes
 
@@ -41,5 +41,5 @@ It also reads the project's own code and files, and changes none of them. It cha
 ## Good to know
 
 - **The testing bar:** on a new project, or where existing code has no clear testing practice yet, architecture asks you to choose `Light` (recommended) or `Strict` and records the choice in `docs/ARCHITECTURE.md` and `docs/decisions/architecture.md`. Existing code that already has tests keeps the practice it shows with no extra question.
-- **`Light` vs `Strict`:** `Light` tests logic that can break unseen (calculations, edge-case rules, money, kept data, security and shared seams) and skips tests for UI layout, copy, wiring, configuration and glue, leaving UI to a browser or your look; UI can regress unseen in later tasks, while `Strict` tests every change at the cost of slower builds.
+- **`Light` vs `Strict`:** `Light` tests logic that can break unseen (calculations, edge-case rules, money, kept data, security and shared seams) and skips tests for UI layout, copy, wiring, configuration and glue, leaving UI to a look in a browser; UI can regress unseen in later tasks, while `Strict` tests every change at the cost of slower builds.
 - **Your own rule wins:** add a testing rule in `AGENTS.md`, whether stricter (such as testing every change) or looser, and later steps follow it over `docs/ARCHITECTURE.md`. If a rule leaves money, security or kept data unchecked, a step warns once and obeys.

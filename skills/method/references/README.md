@@ -9,10 +9,11 @@
 | [The contract](contract.md): the hard lines every skill keeps when it starts, asks, agrees with the user, ends with the next step, and uses git | MTH-2, MTH-5, TSK-2 |
 | [The checklist](checklist.md) each skill passes before its task closes | MTH-2, MTH-7 |
 | [The sync](sync.md): how a change reaches every document it made stale, run in the session by decide, architecture, close task and close sprint, and by design task, build task and new sprint's "add a task" for a change, with its check of a project's links, ids, statuses, seals and slots in `../scripts/check-docs.mjs` | MTH-3, TSK-3, MTH-7, MTH-12, MTH-13, SPR-3 |
-| [The change](change.md): how design task, build task, close task and new sprint's "add a task" take a change that comes up while they run, and which change goes to decide | MTH-12, SPR-3 |
+| [The change](change.md): how design task, build task, close task, new sprint's "add a task", review, concept and architecture take a change that comes up while they run, and which change goes to decide | MTH-12, SPR-3, MTH-16 |
 | [The quick start](quick-start.md): how init starts Gradatim in a project in progress, with one agreement before the first task's design | MTH-11 |
 | [The artifacts](artifacts.md): how a step makes, shows and keeps current the HTML page it presents, with the kit's look and templates in `../assets/` and its scripts in `../scripts/` | MTH-4, PRQ-1 |
-| [The capabilities](capabilities.md) a skill may use, and the way without each, with the kinds of a subagent's job | FND-4, TSK-2, PRQ-1, MTH-7, MTH-13, TSK-6, RES-3 |
+| [The capabilities](capabilities.md) a skill may use, and the way without each, with the kinds of a subagent's job | FND-4, TSK-2, PRQ-1, MTH-7, MTH-13, TSK-6, RES-3, TSK-7 |
+| The app runner, `../scripts/app.mjs`: how build task and close task start a project's app on a free port, use one already up, and stop only what they started; the demo's runner takes its server code from it | TSK-7 |
 | A map of each host's tools, `host-<host>.md`, listed in [the capabilities](capabilities.md#the-maps), with the model each kind of a subagent's job runs on, and the MCP servers that come with Gradatim | FND-4, MTH-7, MTH-13, RES-3 |
 | [The writing rules](writing-rules.md) for a skill: portability, the skill file, style, and how much initiative each step leaves the model | FND-4, MTH-2, MTH-5, TSK-2, MTH-7, MTH-13, RES-3 |
 | [The outside tools](optional-tools.md): what each adds and gets, and how to turn it off or set it up | FND-4, RES-3 |

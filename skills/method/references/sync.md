@@ -1,12 +1,12 @@
 # The sync
 
-*How a change reaches every document it made stale. Written by MTH-3 on 2026-11-05, and moved into the session by MTH-13 on 2026-11-29. Decide, architecture, close task and close sprint run it after their user's yes, and design task, build task and new sprint's "add a task" for a change they took: close task before it seals its task, design task, build task and "add a task" before their own final marks, the others after theirs. [documents.md](documents.md) holds the documents, their kinds and the hierarchy it follows.*
+*How a change reaches every document it made stale. Written by MTH-3 on 2026-11-05, and moved into the session by MTH-13 on 2026-11-29. Decide, architecture, close task and close sprint run it after their user's yes, and the steps that take a change, as [the change](change.md) says, for a change they took: close task before it seals its task, a step that takes a change before its own final marks, the others after theirs. [documents.md](documents.md) holds the documents, their kinds and the hierarchy it follows.*
 
 **A usual sync:** one search for the change's ids and terms, the hits read, one edit per document, and the check. Fewer for a small change, more when it reaches many tasks.
 
 ## Who runs it, and how
 
-- **Its callers:** decide, for its decisions; architecture, for a changed stack or structure; design task, build task, close task and new sprint's "add a task", for a change they took, as [the change](change.md) says; close task, for what the task made stale; close sprint, for what the sprint built.
+- **Its callers:** decide, for its decisions; architecture, for a changed stack or structure; the steps that take a change, as [the change](change.md) says, for a change they took; close task, for what the task made stale; close sprint, for what the sprint built.
 - **Here, in the session,** at the point your caller names. Keep its report apart from the rest of the reply.
 - **From your caller:**
   - the source, with its record's path: the decisions and what they replace, a change and its note or record, the closed task and the facts it added, or the closed sprint;
@@ -36,7 +36,7 @@ These documents only, and only while they are living. It creates and deletes non
 
 ## The hard lines
 
-- **It makes no choice.** It carries down what the source settled. Where a stale spot needs a choice the source didn't make, leave it, and report it for decide, or for architecture when it is the stack.
+- **It makes no choice.** It carries down what the source settled. Where a stale spot needs a choice the source didn't make, leave it, and report it for the step that settles it: the design of the task that takes it, or decide for a change of direction.
 - **It changes no status, except one:** a story the source drops becomes `dropped`, and keeps its id. A task the source made obsolete stays `to-do`, with a log row that says so.
 - **It never touches a sealed document,** not even with a row. Report each one the change made untrue: the record above it holds the change.
 - **It leaves headings as they are,** since other documents link to them, and a sealed document's link can't be fixed. Change the text under a heading. A story the source moves keeps its heading, with one line that links its new place, and goes whole under the same heading there, with its status.

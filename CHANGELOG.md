@@ -4,6 +4,20 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-03
+
+### Added
+
+- A script that starts a project's app on a free port, uses one that is already up, and stops only what it started. `build-task`, `close-task` and `record-demo` use it.
+
+### Changed
+
+- `build-task` and `close-task` check each acceptance criterion themselves: they run the app, look at it in a browser they drive, with a phone's screen and touch emulated where a criterion names a phone, and read back what they wrote. A check goes to you only where nothing on your machine can make it, such as your own account, production or a payment: once, as numbered steps under "Yours to check" in the summary, and no reply waits for it. Your word with the yes is its evidence; without it, the criterion is left to you, and the task closes `completed-as-partial`.
+- `design-task` no longer names your own look in a browser or on a phone as a criterion's proof.
+- `review-project` writes each pick as a story at its yes, with a dated note under each decision it changes and what it leaves open for its task's design. A strong pick goes before the first planned story it can, so the next sprint takes it first. Only a pick that changes the project's direction goes to `decide-direction`, or to `write-architecture` for the stack and the modules, and new sprint is the next step.
+- `decide-direction` writes its change through the plan itself: the stories, the roadmap, the overview and the modules' rows, then the sync. It names `write-concept` only to cut the MVP again, and `write-architecture` only for a new stack or redrawn modules.
+- `write-concept` and `write-architecture` take a change to a decision's detail in the same run, with a dated note under it, and stop only on a change of the project's direction. `write-concept` also writes a new MVP story's id into its module's row in the architecture.
+
 ## [1.3.0] - 2026-12-03
 
 ### Added

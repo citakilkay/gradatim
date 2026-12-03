@@ -42,12 +42,13 @@ It also reads the project's code and the task's diff. It writes the project's ow
 2. **Read.** Read the task file, with its evidence row, which opens "What shows each criterion, for the close:", and its "Built by" row; its design's criteria table, its "At the close" and its Watch for; each issue its log names; and the commands doc and the development cycle. Then find what changed since the build: take the commit that holds the "Built by" row, `git log -1 --format=%H -S "Built by the build task step" -- <the task file>`, then run `git diff --stat <that commit>` and `git status --short`. With no such commit, the build's work is all in the working tree, and the build's evidence covers it. A change the user asks for, or gives as an answer, against a decision, the design or the plan, is yours: follow [the change](../method/references/change.md), and stop, as "Stop" says, only on a change of direction. Done when each criterion's evidence, and what changed since the build, are known.
 3. **Criteria.** Show each acceptance criterion by its evidence:
    - the build's evidence stands where nothing it rests on has changed since, the user's word included;
-   - a criterion whose code or files changed since is shown again, by what runs and what it printed;
+   - a criterion whose code or files changed since is shown again by what runs: the app through `node <this skill's folder>/../method/scripts/app.mjs`, and a browser you drive, a phone's screen and touch emulated where it names one, said so, keeping no screenshot;
    - one that rests on the sync, such as a fact the task added to an agent doc, is shown at the yes;
-   - one that needs a browser: existing browser tests run in the gate, and write a new one only where the project's testing bar asks for one; else use a live browser apart from the user's (the host's or an MCP server's), the user's own browser only for a signed-in session at their yes, or numbered steps, keeping no screenshot in the project;
-   - one that only the user can show, such as one in their own accounts, gets numbered steps, each with what they should see, in a reply of its own, before the review, even where the check needs a push or a test pull request: the user may set that up first. End it on options such as "1. It went as the steps say" and "2. Something differs: say what". Their word is its evidence.
+   - one that nothing on the machine can show, such as their own account, production or a payment, never a look it or its design names, is the user's: give it once, as numbered steps, each with what they should see, under `**Yours to check:**` in the summary, and wait for nothing; their word with the yes is its evidence, else it is left to them.
 
-   **A criterion that fails, or stays open:** fix it now, as build task would: test first where its proof is a test, else the fix, then show it and run the project's gate. Where it can't be met now, ask, as a question of its own, whether to move it to a new task, through new sprint's ["add a task"](../new-sprint/references/add-a-task.md), followed on its own and then back here; to move it into a `to-do` task of the open sprint that has no design yet; or to keep this task open, which stops. A moved criterion closes the task `completed-as-partial`. In the task that takes it, it reads `- [ ] <criterion> *Moved from <ID> at its close.*`: "add a task" writes it so in a new task, and the yes in a `to-do` one. Done when each criterion is shown, or moved at the user's word, or the task stays open.
+   Never read a secret into the chat, sign in as the user, deploy, push, use production or a paid service, or stop a process you didn't start.
+
+   **A criterion that fails:** fix it now, as build task would: test first where its proof is a test, else the fix, then show it and run the project's gate. Where it can't be met now, ask, as a question of its own, whether to move it to a new task, through new sprint's ["add a task"](../new-sprint/references/add-a-task.md), followed on its own and then back here; to move it into a `to-do` task of the open sprint that has no design yet; or to keep this task open, which stops. A criterion moved, or left to the user, closes the task `completed-as-partial`. In the task that takes it, it reads `- [ ] <criterion> *Moved from <ID> at its close.*`: "add a task" writes it so in a new task, and the yes in a `to-do` one. Done when each criterion is shown, or moved at the user's word, or the task stays open.
 4. **Review.** One code review, the check the idea asks for at a task's close, in a subagent of its own, since the build shouldn't colour it.
    - **The base** is the commit before the build started: take the first line of `git log --reverse --format=%H -S "Build started by the build task step" -- <the task file>`, and write it `<sha>~1`. With no such commit, the base is HEAD, and the untracked files count too.
    - **The reviewer:** hand the review to one fresh subagent, on the model your host's map gives a code review. Its brief says to read [the review's brief](assets/review.md) by its absolute path and follow it, and gives it the absolute paths of the project, the task file, the design, the commands doc and `docs/ARCHITECTURE.md`, the project's testing bar, the base, and today's date. A host with no subagents runs the review here, from the same brief, and keeps its findings apart.
@@ -68,10 +69,10 @@ It also reads the project's code and the task's diff. It writes the project's ow
      *Changed in the close, YYYY-MM-DD:* <what, and why>.
      ```
 
-   One round only: the fixes aren't reviewed again. Done when each pick is applied or pushed back, and the gate passes.
+   One round only: the fixes aren't reviewed again. Done when each pick is applied or pushed back, the gate passes, and what a pick touched is shown again.
 5. **Documents.** Bring in line the project's own docs that the task made stale, such as its README, a changelog where it keeps one, and docs outside the map: search them once for the task's terms, such as each command, page or setting it built, and edit each now, as the task's work. Leave the map's documents to the sync, and make its list for the yes: the task's "Documents to check on close", the design's "At the close", the facts the task added, such as each command it built, and the Watch for lines aimed at the close. Then run `node <this skill's folder>/../method/scripts/check-design.mjs <the project's folder>`, which runs the sprints' and the documents' checks too, and fix each fault it names in a file you may change. Done when the docs are edited, the list is ready, and the check ends with "0 faults".
 6. **Agree.** Show the summary in one reply, in four parts:
-   - **Criteria:** each with its evidence, and whether it is reused, checked again, on the user's word, moved, or resting on the sync at the yes;
+   - **Criteria:** each with its evidence, and whether it is reused, checked again, moved, or resting on the sync at the yes;
    - **Review:** each finding by its id: applied, left at the user's word, or pushed back with its reason; and the gate after the picks;
    - **Documents:** each of the project's own docs that changed, with what changed, each change with what the yes writes for it, and the sync's list;
    - **What the yes writes:** each change's marks, the sync, the ticks and the closing row, the status, which seals the task file and its design, the sprint's row, and the commit, with its branch, or under a rule of the user's the commands they run.
@@ -91,6 +92,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
       ```
       - [x] <criterion> **Shown YYYY-MM-DD:** <its evidence>.
       - [ ] <criterion> **Moved to <ID>** at the user's word: <why>.
+      - [ ] <criterion> **Left to the user** at the close: <why>.
       ```
 
       A `to-do` task that takes a moved criterion gets it, so marked, and the log row `| YYYY-MM-DD | A criterion moved in from <ID>, closed as `completed-as-partial`. |`. Then the closing row, at the end of the task's log; a partial close reads "`completed-as-partial`, criterion <k> moved to <ID> at the user's word" after its colon:
@@ -125,7 +127,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
    **Written:** <the project's own files that changed, and any task added, linked>, or nothing.
    <the sync's drift report, word for word as the sync wrote it, from "**Drift report**" on>
    **Git:** <the commit's message, on `<branch>`>, or, under the user's rule, the commands to run.
-   **Open:** <the findings left; what the report left for another step; what only the user can do, such as requiring a CI job in branch protection>, or nothing.
+   **Open:** <the findings left; what the report left for another step; each criterion and setting left to the user>, or nothing.
    **Next:** <draft PR, design task or close sprint>, with `<its skill>`, for <its task or the sprint>: <why>.
    1. Start `<its skill>` now (Recommended)
    2. Stop here

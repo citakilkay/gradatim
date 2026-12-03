@@ -11,13 +11,11 @@
 // 2 for a wrong call. It installs nothing, and writes only the video, beside the walkthrough; its own files, the
 // server's log and the raw video, go in a temporary folder that it deletes.
 
-import { spawn, spawnSync } from 'node:child_process';
-import { closeSync, copyFileSync, existsSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, statSync } from 'node:fs';
-import { request as httpRequest } from 'node:http';
-import { request as httpsRequest } from 'node:https';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
+import { AppError as DemoError, answers, GUARDIAN, serve, stopLiveNow, stopServer } from '../../method/scripts/app.mjs';
 import { projectRootOf } from '../../method/scripts/check-docs.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CAPTION_LIMIT, DRAFT_MARK, FINAL_MARK, markOf, readWebm, slotsLeft } from './check-demo.mjs';
@@ -43,11 +41,6 @@ export const PLAYWRIGHT_PACKAGES = ['playwright', '@playwright/test', 'playwrigh
 export const TITLE_LIMIT = 40;
 export const DEFAULT_SIZE = { width: 1280, height: 720 };
 const VISIBLE_WITHIN = 5000;
-const SERVER_WAIT = 120_000;
-const POLL = 500;
-const PROBE = 2000;
-const QUIET_WAIT = 5000;
-const KILL_GRACE = 3000;
 const WATCHDOG = 10 * 60_000;
 const DISCOVER_LINES = 200;
 const FAULT_LINES = 120;
@@ -60,7 +53,6 @@ export const USAGE = [
   '  node demo.mjs record <walkthrough>',
 ].join('\n');
 
-const delay = (ms) => new Promise((done) => setTimeout(done, ms));
 const firstLine = (error) => String(error?.message ?? error).split(/\r?\n/).find((line) => line.trim()) ?? 'it failed';
 const slashed = (path) => path.split('\\').join('/');
 
@@ -155,8 +147,6 @@ export function loadPlaywright(found) {
 }
 
 // ---- The walkthrough -------------------------------------------------------------------------------------------
-
-export class DemoError extends Error {}
 
 // A walkthrough, loaded: its mark, its app, its size and the function that plays it. Discover runs before the beats
 // are written, so it needs only `app` without a slot; the other modes need the whole file without one.
@@ -576,152 +566,13 @@ export async function play(walkthrough, page, options) {
 
 // ---- The app's server ------------------------------------------------------------------------------------------
 
-// Whether an address answers with any HTTP response, within a time.
-export function answers(url, timeout = PROBE) {
-  return new Promise((done) => {
-    let settled = false;
-    const finish = (value) => {
-      if (!settled) {
-        settled = true;
-        done(value);
-      }
-    };
-    try {
-      const target = new URL(url);
-      const call = target.protocol === 'https:' ? httpsRequest : httpRequest;
-      const req = call(target, { method: 'GET', agent: false, timeout, rejectUnauthorized: false }, (res) => {
-        res.resume();
-        finish(true);
-      });
-      req.on('timeout', () => {
-        req.destroy();
-        finish(false);
-      });
-      req.on('error', () => finish(false));
-      req.end();
-    } catch {
-      finish(false);
-    }
-  });
-}
-
-const live = new Set();
+// The server's code is the method's (../../method/scripts/app.mjs), which build task and close task run too:
+// serve() starts the app or reuses it, and stopServer() stops only what serve() started.
 const temporary = new Set();
-
-function killTree(pid, signal) {
-  if (!pid) return;
-  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
-  else
-    try {
-      process.kill(-pid, signal);
-    } catch {
-      try {
-        process.kill(pid, signal);
-      } catch {
-        // Gone already.
-      }
-    }
-}
-
-// A process that outlives this one, for the case where nothing of this one runs at its end: a host that kills it
-// outright, as a forced end on Windows does, runs no handler, and the server would hold its port. It watches this
-// process; once it is gone, it stops the server's processes and deletes the temporary folder. It ends with the server.
-// On Windows, node puts the shell it starts in a job that dies with this process, while what the shell started lives
-// on outside it; so the guardian reads the server's tree once, while it stands, and kills each process of it.
-export const GUARDIAN = `
-const [parent, server, folder] = process.argv.slice(1);
-const { spawnSync } = require('node:child_process');
-const { rmSync } = require('node:fs');
-const alive = (pid) => { try { process.kill(Number(pid), 0); return true; } catch (error) { return error.code === 'EPERM'; } };
-const tree = [server];
-if (process.platform === 'win32') {
-  const out = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', 'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId)" }'], { encoding: 'utf8', windowsHide: true });
-  const children = new Map();
-  for (const line of String(out.stdout || '').split(/\\r?\\n/)) {
-    const [pid, ppid] = line.trim().split(/\\s+/);
-    if (pid && ppid && pid !== ppid) children.set(ppid, [...(children.get(ppid) || []), pid]);
-  }
-  for (let k = 0; k < tree.length; k++) tree.push(...(children.get(tree[k]) || []).filter((pid) => !tree.includes(pid)));
-}
-setInterval(() => {
-  const standing = tree.filter(alive);
-  if (standing.length === 0) process.exit(0);
-  if (alive(parent)) return;
-  if (process.platform === 'win32') for (const pid of standing) spawnSync('taskkill', ['/pid', pid, '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
-  else try { process.kill(-Number(server), 'SIGKILL'); } catch {}
-  try { rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
-  process.exit(0);
-}, 500);
-`;
-
-const tail = (file, lines = 15) => {
-  try {
-    return readFileSync(file, 'utf8').split(/\r?\n/).filter((line) => line.trim()).slice(-lines).map((line) => `  ${line}`).join('\n');
-  } catch {
-    return '  (no log)';
-  }
-};
-
-// Serves the app: reuses a server that answers at its address already, or starts one with its command, its output in
-// a log in the temporary folder, never in this process's pipe, and waits for the address to answer.
-export async function serve(app, { cwd, logDir }) {
-  if (await answers(app.url)) return { reused: true, url: app.url, start: app.start };
-  const log = join(logDir, 'server.log');
-  const fd = openSync(log, 'a');
-  let child;
-  try {
-    child = spawn(app.start, { cwd, shell: true, stdio: ['ignore', fd, fd], detached: process.platform !== 'win32', windowsHide: true, env: { ...process.env, BROWSER: 'none', FORCE_COLOR: '0' } });
-  } finally {
-    closeSync(fd);
-  }
-  const server = { reused: false, url: app.url, start: app.start, pid: child.pid, log, exited: null, stopped: false };
-  child.on('exit', (code, signal) => (server.exited = { code, signal }));
-  child.on('error', (error) => (server.exited = { code: null, signal: null, error }));
-  live.add(server);
-  const deadline = Date.now() + SERVER_WAIT;
-  while (Date.now() < deadline) {
-    if (server.exited) {
-      live.delete(server);
-      throw new DemoError(`"${app.start}" ended${server.exited.code !== null ? ` with code ${server.exited.code}` : ''} before ${app.url} answered. Its last lines:\n${tail(log)}`);
-    }
-    if (await answers(app.url, 1000)) {
-      // Once the address answers, the server's tree stands, for the guardian to read.
-      const guardian = spawn(process.execPath, ['-e', GUARDIAN, String(process.pid), String(child.pid), logDir], { detached: true, stdio: 'ignore', windowsHide: true });
-      guardian.unref();
-      server.guardian = guardian.pid;
-      return server;
-    }
-    await delay(POLL);
-  }
-  await stopServer(server);
-  throw new DemoError(`${app.url} didn't answer within ${SERVER_WAIT / 1000} s of "${app.start}". Its last lines:\n${tail(log)}`);
-}
-
-// Stops a server this run started, with the processes below it, and waits for its address to go quiet. True when it did.
-export async function stopServer(server) {
-  if (!server || server.reused) return true;
-  if (!server.stopped) {
-    server.stopped = true;
-    killTree(server.pid, 'SIGTERM');
-    if (process.platform !== 'win32') {
-      const until = Date.now() + KILL_GRACE;
-      while (!server.exited && Date.now() < until) await delay(100);
-      if (!server.exited) killTree(server.pid, 'SIGKILL');
-    }
-  }
-  live.delete(server);
-  const until = Date.now() + QUIET_WAIT;
-  while (Date.now() < until) {
-    if (!(await answers(server.url, 500))) return true;
-    await delay(250);
-  }
-  return false;
-}
 
 // At the process's end, however it ends: each server still up is killed, and each temporary folder deleted.
 function stopEverythingNow() {
-  for (const server of live) if (!server.stopped) killTree(server.pid, 'SIGKILL');
-  live.clear();
+  stopLiveNow();
   for (const dir of temporary) rmSync(dir, { recursive: true, force: true });
   temporary.clear();
 }
@@ -1027,4 +878,4 @@ if (startedHere()) {
   process.exit(await main(process.argv.slice(2)));
 }
 
-export { DRAFT_MARK, FINAL_MARK };
+export { answers, DemoError, DRAFT_MARK, FINAL_MARK, GUARDIAN, serve, stopServer };

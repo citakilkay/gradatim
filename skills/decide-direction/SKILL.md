@@ -6,7 +6,7 @@ license: MIT
 
 # Decide direction
 
-The third step of Gradatim's cycle, and the one that runs again whenever the direction changes. It grills the user on the choices the idea and the research leave open, until nothing is blurry, records each decision under `docs/decisions/`, and, after the yes, has the sync bring the documents in line. Finding facts is the research step's job; the stack and the structure are the architecture step's.
+The third step of Gradatim's cycle, and the one that runs again whenever the direction changes. It grills the user on the choices the idea and the research leave open, until nothing is blurry, records each decision under `docs/decisions/`, and, after the yes, writes the change through the documents. Finding facts is the research step's job; a new stack and new modules are the architecture step's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
@@ -24,6 +24,11 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 |---|---|---|
 | Agent file | `AGENTS.md` | reads |
 | Concept | `docs/MAIN_CONCEPT.md` | reads |
+| MVP | `docs/MVP.md` | reads, changes |
+| Roadmap | `docs/ROADMAP.md` | reads, changes |
+| Phase | `docs/PHASE-<k>.md` | reads, changes |
+| Overview | `docs/artifacts/NN-overview.html` | reads, changes |
+| Architecture | `docs/ARCHITECTURE.md` | reads, changes |
 | Research index | `docs/research/README.md` | reads |
 | Research report | `docs/research/NN-<topic>.md` | reads |
 | Decisions index | `docs/decisions/README.md` | reads, creates, changes |
@@ -31,7 +36,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Architecture's records | `docs/decisions/architecture.md` | reads, changes |
 | Review report | `docs/artifacts/NN-review-sprint-<n>.html` | reads |
 
-On a change, it also reads what its search for the change's reach finds. In the architecture's records it adds only a forward note. [The sync](../method/references/sync.md) changes what its own table lists. It writes nothing to git.
+In the architecture's records it adds only a forward note. [The sync](../method/references/sync.md) changes what its own table lists. It writes nothing to git.
 
 ## Steps
 
@@ -42,9 +47,9 @@ On a change, it also reads what its search for the change's reach finds. In the 
    - a quote marked unverified, or a finding on one source, where a choice would rest on it;
    - the report on the code, `NN-the-code.md`: each thing it finds half built, to finish, change or drop. What the code does is settled by the report, and asked about only where the idea goes against it;
    - on a later run, the decisions the user's new direction touches, the deferrals whose time has come, and the reports newer than the last session;
-   - for a review's pick, its item in the last review report, with the decision it reopens.
+   - for a review's pick, its item in the last review report.
 
-   Leave out what a record that holds settles, unless the new direction touches it. The stack and the structure are the architecture step's: name them for it, and don't ask. Name the areas in one line above the first round, with no recommendations, so the user can add one the documents missed. Done when each area has its source.
+   Leave out what a record that holds settles, unless the new direction touches it. A new stack and new modules are the architecture step's: name them for it, and don't ask. Name the areas in one line above the first round, with no recommendations, so the user can add one the documents missed. Done when each area has its source.
 3. **Grill.** Ask in rounds. A round holds the open questions whose answers don't wait on another open answer, at most four, the most consequential first; one that hangs on an open answer waits for the next round. Each question opens with `**Q<k> · <title>**`, never as an item of a numbered list. Then two to five lines on what the documents say, citing findings as `NN Fk` and decisions as `D<n>`, and what the answer changes. Then its two to four options, numbered from 1, the recommended one first, with its reason. Where your question tool takes several questions, ask the round in one call, each question standing alone; without one, or when it comes back without an answer, ask in plain text, and end your reply after the last question's options, with nothing after them. Then:
    - "take your recommendations" takes them for each question asked or still to come, as the user's choice;
    - "not now" is a deferral: propose when the area is decided and what the plan assumes until then, and record it as a decision once the user agrees;
@@ -56,9 +61,8 @@ On a change, it also reads what its search for the change's reach finds. In the 
    - a document the yes will change;
    - a task the change makes obsolete;
    - a sealed document it makes untrue;
-   - a product or scope choice it leaves open, which goes into the next round;
-   - a stack or structure choice, named for architecture;
-   - a plan's estimate or the overview, named for concept.
+   - a choice it leaves open: into the next round, or to a story's line, for its task's design;
+   - a stack replaced or modules redrawn, for architecture, or an MVP to cut again, for concept.
 
    Done when each hit is sorted.
 5. **Record.** Write the decisions as drafts while you grill, in one session file from [its template](assets/session.md):
@@ -71,8 +75,8 @@ On a change, it also reads what its search for the change's reach finds. In the 
 6. **Agree.** Show the summary in parts:
    - **The decisions:** each id, title and decision, with what it replaces, saying which ones you chose for the user;
    - **The deferrals:** each with when it is decided and what the plan assumes until then;
-   - **What the yes changes**, on a run where `AGENTS.md` links the concept: the decisions it replaces, the documents the sync will change, the tasks it makes obsolete, the sealed documents it makes untrue, and what is left for another step;
-   - **What the yes writes:** the index's rows and statuses, the forward notes, and the sync, or no sync while there is no concept.
+   - **What the yes changes**, on a run where `AGENTS.md` links the concept: the decisions it replaces, each story it writes, the documents the sync will change, the tasks it makes obsolete, the sealed documents it makes untrue, and what is left for another step;
+   - **What the yes writes:** the index's rows and statuses, the forward notes, the plan and the sync, or neither while there is no concept.
 
    Then ask in plain text, since a dialog would cover the summary, and end your reply:
 
@@ -90,8 +94,8 @@ On a change, it also reads what its search for the change's reach finds. In the 
    - log the session in the index's change log.
 
    Where the index has another form, keep its rows and its form, and add yours to it. Other steps take a decision as final only by its row in the index, so write no row before the yes. Done when the marks are written.
-7. **Sync.** Where `AGENTS.md` links the concept, run [the sync](../method/references/sync.md) here for the session's decisions, with the impact's documents as its list. Otherwise skip it: the concept step writes its documents from the decisions. Done when its report is written, or you skipped it.
-8. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: concept while `AGENTS.md` links no concept; else the step the change affects, such as concept for the plan or architecture for the stack. End with:
+7. **Write through.** Where `AGENTS.md` links the concept, follow [the part](references/write-through.md): the plan's part of the change, the sync and the checks. Otherwise skip it: the concept step writes its documents from the decisions. Done when the sync's report is written, or you skipped it.
+8. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: concept while `AGENTS.md` links no concept, or to cut the MVP again; architecture only for a stack replaced or modules redrawn, not a choice a design settles; else new sprint, or the open sprint's next step. End with:
 
    ```
    **Decide: done.**

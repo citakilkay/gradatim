@@ -8,7 +8,7 @@
 | Skill | `review-project`, [its file](../../skills/review-project/SKILL.md) |
 | Step | 13 of 14: review |
 | Runs | Suggested after two or three sprint closes |
-| Next | new sprint; decide for a pick that changes the direction, architecture for one that changes the stack or the modules |
+| Next | new sprint; decide or architecture for a pick that changes the direction |
 | Call it | `/gradatim:review-project` on Claude Code; [the other hosts](install.md#calling-a-skill) |
 
 ## When to use it
@@ -40,6 +40,6 @@
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads |
 | Review report | `docs/artifacts/NN-review-sprint-<n>.html` | reads, creates |
 
-It reads the code, and runs the project's own commands to see the app. It writes none of the project's own files and no `CLAUDE.md`, makes no git write, and runs no sync: in the architecture it changes only the modules' Stories cells. It never changes a sealed document.
+It reads the code, and runs the project's own commands to see the app. It writes none of the project's own files and no `CLAUDE.md`, and makes no git write. A pick's change to a decision goes through [the change](../../skills/method/references/change.md). It never changes a sealed document.
 
 <!-- end of the generated block -->

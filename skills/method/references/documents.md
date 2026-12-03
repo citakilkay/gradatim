@@ -12,11 +12,11 @@
 | Decision session | `docs/decisions/NN-<topic>.md` | append-only | decide | decide: a dated correction, or a forward note under a decision that a later one replaces · architecture: a forward note under a decision that its records replace · the change | concept, architecture, design task, review, the sync |
 | Architecture's records | `docs/decisions/architecture.md` | append-only | architecture | architecture: a dated section for each run · decide: a forward note under a record that a later decision replaces · the change | design task, review, the sync |
 | Concept | `docs/MAIN_CONCEPT.md` | living | concept | concept: a changed plan · the sync | decide, and every step from architecture on |
-| MVP | `docs/MVP.md` | living | concept | concept: a changed plan · close sprint: the stories the sprint delivered · review and new sprint: a new story · the sync | architecture, new sprint, design task, review, demo |
-| Roadmap | `docs/ROADMAP.md` | living | concept | concept: a changed plan · close sprint: the progress · review and new sprint: a new story, placed in the order · the sync | new sprint, review |
-| Phase | `docs/PHASE-<k>.md` | living | concept | concept: a changed plan · close sprint: the stories the sprint delivered · review and new sprint: a new story · the sync | architecture, new sprint, design task, review, demo |
-| Overview | `docs/artifacts/NN-overview.html` | living | concept | concept, review and new sprint: made again when the plan changes | the user |
-| Architecture | `docs/ARCHITECTURE.md` | living | architecture | architecture: a changed stack or structure · review and new sprint: a new story, in its module's row · the sync: what a decision or a task made stale, such as a module's interface | new sprint, design task, build task, close task, draft PR, close sprint, release, review |
+| MVP | `docs/MVP.md` | living | concept | concept and decide: a changed plan · close sprint: the stories the sprint delivered · review and new sprint: a new story · the sync | architecture, new sprint, design task, review, demo |
+| Roadmap | `docs/ROADMAP.md` | living | concept | concept and decide: a changed plan · close sprint: the progress · review and new sprint: a new story, placed in the order · the sync | new sprint, review |
+| Phase | `docs/PHASE-<k>.md` | living | concept | concept and decide: a changed plan · close sprint: the stories the sprint delivered · review and new sprint: a new story · the sync | architecture, new sprint, design task, review, demo |
+| Overview | `docs/artifacts/NN-overview.html` | living | concept | concept, decide, review and new sprint: made again when the plan changes | the user |
+| Architecture | `docs/ARCHITECTURE.md` | living | architecture | architecture: a changed stack or structure · concept, decide, review and new sprint: a new story, in its module's row · the sync: what a decision or a task made stale, such as a module's interface | new sprint, design task, build task, close task, draft PR, close sprint, release, review |
 | Runbook | `docs/RUNBOOK.md` | living | architecture | architecture: a changed deployment · release: what a release taught · the sync: a decision or a task that changed how a release goes out | release |
 | Release record | `docs/RELEASES.md` | append-only | release | release: an entry for each release, and a dated note such as a rollback | new sprint, design task, close sprint, review |
 | Sprint rules and index | `docs/sprints/README.md` | living | new sprint | new sprint: a sprint's row, a new module code, a rule the user changes · close sprint: the sprint's closing date, and a rule the user changes · review: a row for each run | every step from new sprint on |
@@ -35,7 +35,7 @@
 1. **One step creates each document**, the one in its "Created by" cell. A folder may hold several kinds of document, each with its own creator.
 2. **A step writes only what the map gives it.** For a document another step owns, go through that step, as close task does through new sprint's "add a task", or its templates and checks, as init's [quick start](quick-start.md) does.
 3. **The sync updates what a change made stale,** as [sync.md](sync.md) says.
-   - It never makes a choice. Decide takes a change of direction, and architecture one of the stack or the modules; [the change](change.md) says who takes the rest.
+   - It never makes a choice: [the change](change.md) says whose each change is.
    - A fact that a task added, such as a new command or a module's interface, is recorded where facts of that kind live.
 4. **Outside the map** are the project's own files, such as its code, its README, its CI and its changelog. Build task and close task write them, as the task's work, and release the version, as its runbook says. Demo writes only `.gitignore`. Gradatim never writes a `CLAUDE.md`.
 5. **"Read by"** names the steps that read a document besides its creator. A step that changes a document reads it too.
@@ -102,7 +102,7 @@ The tiers, top first:
 |---|---|---|---|
 | Task | The module's code, a hyphen, and the next number in that module, across all sprints, after the project's own | `SIG-2` | new sprint |
 | Module code | Three capital letters, listed in `docs/sprints/README.md` before its first task | `SIG` | architecture |
-| Story | `M<n>` in the MVP; `P<k>.<n>` in phase k | `M4`, `P2.3` | concept, review and new sprint |
+| Story | `M<n>` in the MVP; `P<k>.<n>` in phase k | `M4`, `P2.3` | concept, decide, review and new sprint |
 | Decision | `D<n>`, one sequence across the project | `D17` | decide; architecture, for its records |
 | Sprint | `sprint-<n>`, from 1 | `sprint-3` | new sprint |
 | Research report, artifact | `NN-` at the start of the file name: the next number in its folder | `03-payments.md` | the step that creates it |
@@ -120,14 +120,14 @@ The tiers, top first:
 | `to-do` | Written, and not yet built | new sprint |
 | `in-progress` | Its build has started | build task |
 | `completed` | Closed, with every criterion met, or dropped by a change | close task |
-| `completed-as-partial` | Closed, with at least one criterion moved to another task at the user's word, as its log says | close task |
+| `completed-as-partial` | Closed, with at least one criterion moved to another task at the user's word, or left to the user, as its log says | close task |
 | `deferred` | Left unfinished at its sprint's close. A deferred item carries what it still needs, or nothing when the user dropped it | close sprint |
 
 - The step that changes a task's status changes it in the task's header and on the board together.
 - A task that a decision made obsolete stays `to-do`, with a log row saying so. Its sprint's close then defers it with nothing carried.
 - **Sprints:** `open`, set by new sprint; `closed YYYY-MM-DD`, set by close sprint.
 - **Stories:**
-  - `planned`, set by concept, review or new sprint;
+  - `planned`, set by concept, decide, review or new sprint;
   - `existing`, set by concept, for a story the code meets whole when the plan is written;
   - `delivered`, set by close sprint;
   - `dropped`, set by concept, or by the sync when a decision drops the story.

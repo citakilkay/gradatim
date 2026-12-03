@@ -1,6 +1,6 @@
 # The change
 
-*How design task, build task, close task and new sprint's "add a task" take a change that comes up while they run, and which change goes to decide instead. Written by MTH-12 on 2026-11-24. Read it when a change comes up. [documents.md](documents.md) holds the records and their marks, and [the sync](sync.md) carries a change down.*
+*How design task, build task, close task, new sprint's "add a task", review, concept and architecture take a change that comes up while they run, and which change goes to decide instead. Written by MTH-12 on 2026-11-24. Read it when a change comes up. [documents.md](documents.md) holds the records and their marks, and [the sync](sync.md) carries a change down.*
 
 **A usual change:** one search, a few lines in the reply, a mark, and the step goes on; at its yes, a note, the sync where it reaches further, and the checks.
 
@@ -14,7 +14,7 @@
 
 1. **Search** `docs/` and `AGENTS.md` once for the ids and the terms it touches, as the sync's way does.
 2. **Say it** at the top of the same reply, in two to five lines: what changes; each record it touches, by its id, and the documents and open tasks; and each sealed document it makes untrue, which stays as it is. Where a record's Over or Why argues against the change, say so once, with its id. Ask only where two readings of the user's words would lead to different work.
-3. **Mark it:** in a design, as one of the user's decisions; in a build, at once, as a departure under the step it changes, with a row in the task's log; in a close, as a departure, which its closing row names; in an added task, in its agreement alone, since nothing is written before its yes.
+3. **Mark it:** in a design, as one of the user's decisions; in a build, at once, as a departure under the step it changes, with a row in the task's log; in a close, as a departure, which its closing row names; elsewhere, in its agreement alone, since nothing is written before its yes.
 4. **Go on** from where you were. Your agreement shows each change again, with what the yes writes for it. A build that stops before its yes keeps the change in its log and its mark, for the next run's agreement.
 
 ## At the yes

@@ -24,13 +24,13 @@
 
 - <A behaviour the step adds, at the level of the modules.>
 
-**Done when:** <what proves it, by the project's testing bar: a test that fails first, a reusable script, a browser look, the user's look or a command's output>.
+**Done when:** <what proves it, by the project's testing bar: a test that fails first, a reusable script, a browser look or a command's output>.
 
 ## Acceptance criteria
 
 | # | Criterion | Step | Shown by |
 |---|---|---|---|
-| 1 | <A criterion of the task, as its file words it> | <the steps that deliver it> | <by the project's testing bar: a test that fails first, a reusable script, a browser look, the user's look or a command's output> |
+| 1 | <A criterion of the task, as its file words it> | <the steps that deliver it> | <by the project's testing bar: a test that fails first, a reusable script, a browser look or a command's output> |
 
 ## The estimate
 

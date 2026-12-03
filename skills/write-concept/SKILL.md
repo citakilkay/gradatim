@@ -16,7 +16,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 
 - The user asks for Gradatim's concept step, or to plan the MVP and what comes after it from the decisions.
 - The user wants to change the plan: a story's milestone, the order, an estimate, a split, a phase.
-- Not for a change to what the project does, or to a decision that holds: that is `decide-direction`. Not for the stack or the structure: that is `write-architecture`. Not for sprints: that is `new-sprint`. Not for a folder with no Gradatim project: that is `init-project`.
+- Not for a change of direction: that is `decide-direction`. Not for the stack or the structure: that is `write-architecture`. Not for sprints: that is `new-sprint`. Not for a folder with no Gradatim project: that is `init-project`.
 
 ## Reads and writes
 
@@ -32,6 +32,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Roadmap | `docs/ROADMAP.md` | reads, creates, changes |
 | Phase | `docs/PHASE-<k>.md` | reads, creates, changes |
 | Overview | `docs/artifacts/NN-overview.html` | reads, creates, changes |
+| Architecture | `docs/ARCHITECTURE.md` | reads, changes |
 
 It also reads the project's own files that say what the project is, such as a README, and its code only through the report on it. It changes `AGENTS.md` only at the yes, and writes nothing to git.
 
@@ -39,8 +40,8 @@ It also reads the project's own files that say what the project is, such as a RE
 
 1. **Start.** Open each reply with the line `**Gradatim · concept**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If `AGENTS.md` has no line "The documents flow top-down: …", this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on the plan, answer what they did say, then say in a line that it would write the concept, the MVP, the roadmap and the phases, and wait for the yes. A first run is one where `AGENTS.md` holds `### The idea`; on a later run, the idea is the concept's. If plan documents exist while `AGENTS.md` still holds the idea, a stopped run left them as drafts: ask first, as a question of its own, whether to go on from them or to start over. A file at a plan document's path whose opening line isn't the concept step's, "*The concept step's …", is the project's own, not a draft: ask instead, as a question of its own, "Take it in (Recommended)", read as an input and written over, since git's last commit keeps it, or "Stop here"; where git's last commit doesn't hold it, stop, as "Stop" says. If there is no decisions index, name decide as the step that makes the decisions, and offer `decide-direction` (recommended) or going on from the idea alone, which you do only at the user's word. On a first run in a folder with code whose research index lists no `NN-the-code.md`, offer `research-topics` first in the same way: it reads what the code already does. [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the inputs are there, or the user chose to go on without one.
 2. **Stories.** Read the idea; the decisions index and the records whose row says `holds`, taking a deferral's assumption until its time; the project's own files that say what it is; and the report on the code, `NN-the-code.md`, where the index lists one, in place of the code: where it exists, open no file of the code itself, since the report says what the code does. Read another research report only where a decision cites a finding the plan needs. Sort them into stories, each with its estimate in senior dev-days, in quarter-day steps, and the stories it depends on. A story the code meets whole, by that report's findings, is `existing`, with no estimate and an `Exists:` line; one it meets in part stays `planned`, with the days left and an "Exists in part:" line, as [the MVP's template](assets/mvp.md) says. On a later run, sort the user's change instead.
-   - **Yours to change:** the cut, the order, an estimate, a split, a story from the idea or from a decision that holds, a proposal kept or dropped, and a story dropped.
-   - **Not yours:** whatever a decision that holds settles otherwise; the idea's scope or its users; and a story that a task of the open sprint names, since only decide's sync carries a change to the task. Stop on these, as "Stop" says.
+   - **Yours to change:** the cut, the order, an estimate, a split, a story from the idea or from a decision that holds, a proposal kept or dropped, and a story dropped; on a later run, any change but one of direction, as [the change](../method/references/change.md) says.
+   - **Not yours:** who the project is for, or what it is. Stop, as "Stop" says.
 
    Done when a sprint could take each story as a task's parent without asking what it means, and the idea and each decision that holds sit in a story, a trait or a limit.
 3. **The cut.** On a first run, and on a later one that moves the MVP's end without saying where, ask where the MVP ends, in plain text, since a dialog would cover the stories. Open with the line `**Where the MVP ends**`. List the stories, each with its title, its dev-days, or "exists" for one the code meets whole, and what it needs first, with no id yet, since the cut decides M or P. Then two to five lines on what the decisions leave open. Then two to four options, numbered from 1, each on one line: first the cut you propose, marked (Recommended), the smallest usable version that shows whether the idea works, with its dev-days and its reason; then a smaller and a larger cut, where there are such, each with its dev-days. End your reply after the options, with nothing after them. Done when the user chose.
@@ -56,7 +57,7 @@ It also reads the project's own files that say what the project is, such as a RE
 
    Where your tool list has the tool that your host's map names for publishing, add "2. Yes, and publish it: <what the map says publishing makes>" before "Not yet", as the kit says. Make a change in the drafts, or in the change you show; on a first run, wrap and check again. Show what changed, and ask again. On the yes, and only then, write the final marks:
    - on a first run, in `AGENTS.md`: take out `### The idea` and the text under it, up to the next heading, keep every other line as it is, and add `The idea and the plan are in [the concept](docs/MAIN_CONCEPT.md).` to the end of the paragraph above it;
-   - on a later run: the change, a row in the change log of each document it touches, then the overview made again, the wrap and the check. A fault that needs a choice goes back to the user before you finish.
+   - on a later run: what the change writes at the yes, for a change you took; the plan's change, with a new MVP story's id in its module's Stories cell, and a change-log row in each document it touches; then the overview made again, the wrap and the checks, the architecture's too where one exists. A fault that needs a choice goes back to the user before you finish.
 
    Then publish the page, if the user chose that, with the file as it is. Done when the marks are written.
 7. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state, and end with:
@@ -84,13 +85,13 @@ It also reads the project's own files that say what the project is, such as a RE
   1. Start `init-project` now (Recommended)
   2. Stop here
   ```
-- If the user asks for what a decision that holds settles otherwise, for a change to the idea's scope or its users, or for a story that a task of the open sprint names, write nothing, and reply:
+- If the user asks to change who the project is for or what it is, write nothing, and reply:
 
   ```
   **Gradatim · concept**
 
-  **Concept: stopped.** <The ask> goes against D<n>, which settles <what>, or changes what the project does. Nothing was written.
-  **Next:** decide, with `decide-direction`: it records the change, and its sync carries it into the plan.
+  **Concept: stopped.** <The ask> changes the project's direction: <why, in a line>. Nothing was written.
+  **Next:** decide, with `decide-direction`: it records the change, and writes it through the plan.
   1. Start `decide-direction` now (Recommended)
   2. Stop here
   ```

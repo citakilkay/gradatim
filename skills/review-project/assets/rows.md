@@ -11,7 +11,7 @@ In the MVP, or in the phase it joins, after the last story there and before the 
 
 Status: `planned` · Estimate: <n> dev-days · Depends on: <ids, or —> · Decisions: <ids, or none, the user's word>
 
-<What a user gets, in one or two sentences, from the item's change and what it wins.> Done when <what a user can see once it is built>.
+<What a user gets, in one or two sentences, from the item's change and what it wins.> Done when <what a user can see once it is built>.< Open for its task's design: <each choice it leaves open>.>
 ```
 
 - **Its id:** the next in its milestone, after the highest there, a moved or dropped story's too, since no id is reused: `M<n>` in the MVP, `P<k>.<n>` in phase k.
@@ -21,7 +21,7 @@ Status: `planned` · Estimate: <n> dev-days · Depends on: <ids, or —> · Deci
 
 ## The roadmap
 
-- Each story joins its milestone's list, after the stories it depends on and before any that depend on it, else at the list's end: `<k>. <id> · <Title>`, renumbered.
+- Each story joins its milestone's list: a strong pick's before the first `planned` story that its dependencies allow, an optional pick's after the stories it depends on, else at the list's end: `<k>. <id> · <Title>`, renumbered.
 - Its milestone's row: the new sum of its stories.
 - The plan's line: `about <the rows' new total> dev-days`, its range moved by the same days.
 - The change log: `| YYYY-MM-DD | <ids> added: the picks of the review after sprint <n> |`.

@@ -6,7 +6,7 @@ license: MIT
 
 # Review
 
-The thirteenth step of Gradatim's cycle, every two or three sprints. It looks at the project as built: the code's structure, the UI as a user meets it, and the features against the plan. What it finds comes as one list, ranked from the strongest down, each item badged strong or optional, in a report the user opens in a browser. The user's picks become stories in the plan. A pick that changes the direction is decide's, one that changes the stack or the modules architecture's, and building a story the sprints'.
+The thirteenth step of Gradatim's cycle, every two or three sprints. It looks at the project as built: the code's structure, the UI as a user meets it, and the features against the plan. What it finds comes as one list, ranked from the strongest down, each item badged strong or optional, in a report the user opens in a browser. The user's picks become stories in the plan. A pick that changes the direction is decide's, or architecture's for the stack and the modules, and building a story the sprints'.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
@@ -41,7 +41,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads |
 | Review report | `docs/artifacts/NN-review-sprint-<n>.html` | reads, creates |
 
-It reads the code, and runs the project's own commands to see the app. It writes none of the project's own files and no `CLAUDE.md`, makes no git write, and runs no sync: in the architecture it changes only the modules' Stories cells. It never changes a sealed document.
+It reads the code, and runs the project's own commands to see the app. It writes none of the project's own files and no `CLAUDE.md`, and makes no git write. A pick's change to a decision goes through [the change](../method/references/change.md). It never changes a sealed document.
 
 ## Steps
 
@@ -70,7 +70,7 @@ It reads the code, and runs the project's own commands to see the app. It writes
 3. **Report.** Make one list from the candidates:
    - merge those with one root, and drop one with no evidence you can open: a file and line, a screen, or a story's id;
    - drop one that a `planned` story, an open issue or a deferred item already holds;
-   - give each its route, in this order: **decide**, where a decision of a session in `docs/decisions/` that holds stands against it, so that it "reopens D<n>", or it changes the concept's or the MVP's scope; **architecture**, where it changes the stack or the structure: a technology that a record of `docs/decisions/architecture.md` names, or a module that the architecture's table lacks; else **a story**;
+   - give each its route: **decide**, or **architecture** for the stack and the modules, only for a change of the project's direction, as [the change](../method/references/change.md) says; else **a story**, which names each decision it changes and each choice it leaves open;
    - badge each: `strong` where it costs something now and the change is clear, `optional` for a gain that can wait;
    - rank the strong ones first, then the optional ones, each by what it wins for its size, and give each its size in dev-days;
    - draw a mockup for an item that changes a screen, and a diagram where one shows a change to the code's structure.
@@ -80,7 +80,7 @@ It reads the code, and runs the project's own commands to see the app. It writes
 
    ```
    **The picks**
-   - <rank> · <badge> · <title>: about <n> dev-days<; through decide: it reopens D<n>><; through architecture: <what changes>>
+   - <rank> · <badge> · <title>: about <n> dev-days<; it changes D<n>><; through <decide or architecture>: <why>>
    The report: `docs/artifacts/NN-review-sprint-<n>.html`, to open in a browser.
 
    Which items should I plan?
@@ -91,10 +91,10 @@ It reads the code, and runs the project's own commands to see the app. It writes
    ```
 
    With no strong item, leave out the first option, and recommend "None". Done when the user chose.
-5. **Agree.** Each pick takes the route its item shows. A strong pick's story joins the milestone under way, the first with a `planned` story, after the stories it depends on, so that the next sprint can take it. An optional pick's joins the next phase, or the last milestone where none follows. Show the summary in one reply, in four parts:
+5. **Agree.** Each pick takes the route its item shows. A strong pick's story joins the milestone under way, the first with a `planned` story, before the first `planned` story its dependencies allow, so that the next sprint takes it first. An optional pick's joins the next phase, or the last milestone where none follows. Show the summary in one reply, in four parts:
    - **The report:** its path, its items, and what each look read and ran;
-   - **The stories:** each with its id, title, milestone, module, size, "Depends on" and "Decisions", and its place in the roadmap's list; then each milestone's new sum and the plan's new total;
-   - **Through decide and architecture:** each such pick, with the question it brings or the change it makes. It gets no story;
+   - **The stories:** each with its id, title, milestone, module, size, "Depends on", "Decisions" and what it leaves open, and its place in the roadmap's list; then each milestone's new sum and the plan's new total;
+   - **The changes:** each decision a pick changes, with its note, and each pick through decide or architecture, with no story;
    - **What the yes writes:** each file and its change, and the review's row, which makes the report final.
 
    Then ask in plain text, since a dialog would cover the summary, and end your reply:
@@ -105,7 +105,7 @@ It reads the code, and runs the project's own commands to see the app. It writes
    2. Not yet: say what to change
    ```
 
-   Where your tool list has the tool that your host's map names for publishing, add "2. Yes, and publish it: <what the map says publishing makes>" before "Not yet", as the kit says. "Not yet" may move a pick, change a story, change the picks, or change the report, which you write and wrap again. Show what changed, and ask again. On the yes, and only then, read [the rows](assets/rows.md), and write in this order:
+   Where your tool list has the tool that your host's map names for publishing, add "2. Yes, and publish it: <what the map says publishing makes>" before "Not yet", as the kit says. "Not yet" may move a pick, change a story, change the picks, or change the report, which you write and wrap again. Show what changed, and ask again. On the yes, and only then, read [the rows](assets/rows.md), write what the change writes at the yes for each pick's change, then in this order:
    1. **The stories,** each in its milestone's document, with a change-log row.
    2. **The roadmap:** each story in its list, the rows' sums and the plan's total, with a row.
    3. **The modules:** each story's id in its module's Stories cell of the architecture, with a row.
@@ -114,12 +114,12 @@ It reads the code, and runs the project's own commands to see the app. It writes
    6. **The checks:** `node <this skill's folder>/../method/scripts/check-plan.mjs <the project's folder>`, then `check-architecture.mjs` and `check-design.mjs` from the same folder. Fix each fault in what this step wrote; a fault that needs a choice goes back to the user.
 
    Then publish the report, where the user chose it. Done when the marks are written, and the checks end with "0 faults".
-6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column: decide where a pick goes there, then architecture, else new sprint for the stories. Name each that applies, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End with:
+6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column: decide or architecture where a pick goes there, then new sprint; with a sprint open, its "add a task" for a strong pick. Name each that applies, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End with:
 
    ```
    **Review: done.**
    **Report:** `docs/artifacts/NN-review-sprint-<n>.html`, <n> items, final.
-   **Picks:** <each pick by its rank: a story <id> in <milestone>, or decide's or architecture's, with its question>, or none.
+   **Picks:** <each pick by its rank: a story <id> in <milestone>, or decide's or architecture's>, or none.
    **Written:** <each file the yes changed>.
    **Left:** <the items not picked, by rank>, or nothing.
    **Next:** <decide, architecture or new sprint>, with `<its skill>`: <why>.

@@ -269,7 +269,7 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);margin-to
   <p class="eyebrow">Review</p>
   <h1>Shelf, after sprint 2</h1>
   <p class="standfirst">Sprint 2 left Shelf a store, an offline shell, the reader's shelves and adding a book by its ISBN. Three things cost something now: a book can't be added offline, an empty shelf says nothing, and the home page reads the books past <code>books.ts</code>.</p>
-  <p class="meta"><span><b>Made</b> 2026-11-13</span> <span><b>Sprints</b> 1 and 2</span> <span><b>Items</b> 5</span></p>
+  <p class="meta"><span><b>Made</b> 2026-11-13</span> <span><b>Sprints</b> 1 and 2</span> <span><b>Items</b> 7</span></p>
 </header>
 
 <section class="sec" id="top">
@@ -369,8 +369,8 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);margin-to
       <h3>Let a book sit on two shelves</h3>
       <p class="tags"><span class="tag optional">optional</span></p>
       <dl>
-        <dt>The problem</dt><dd>A book has one <code>shelfId</code> (<code>src/lib/store/db.ts:17</code>), so a reader can't keep a book on To read and on a shelf of their own, such as Gifts. This reopens D5, which chose one shelf per book.</dd>
-        <dt>The change</dt><dd>Let a book sit on several shelves, with Finished still one of them, through decide first.</dd>
+        <dt>The problem</dt><dd>A book has one <code>shelfId</code> (<code>src/lib/store/db.ts:17</code>), so a reader can't keep a book on To read and on a shelf of their own, such as Gifts. This changes D5, which chose one shelf per book.</dd>
+        <dt>The change</dt><dd>Let a book sit on several shelves, with Finished still one of them.</dd>
         <dt>What it wins</dt><dd>Shelves that work as a reader's own lists.</dd>
         <dt>The size</dt><dd>About 1.5 dev-days</dd>
       </dl>
@@ -381,9 +381,31 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);margin-to
       <p class="tags"><span class="tag optional">optional</span></p>
       <dl>
         <dt>The problem</dt><dd>The hand-written worker (<code>src/service-worker.ts:22</code>) takes over as soon as a release installs, with no word to a reader in the middle of adding a book. D10 names SvelteKit's own service worker.</dd>
-        <dt>The change</dt><dd>Build the worker with Workbox, and show "A new version is ready" with a reload, through architecture first.</dd>
+        <dt>The change</dt><dd>Build the worker with Workbox, and show "A new version is ready" with a reload.</dd>
         <dt>What it wins</dt><dd>Releases that never change the app under a reader's hands.</dd>
         <dt>The size</dt><dd>About 1 dev-day</dd>
+      </dl>
+    </article>
+    <article class="item optional" id="item-6">
+      <p class="rank">6</p>
+      <h3>Close an account, with its books exported first</h3>
+      <p class="tags"><span class="tag optional">optional</span></p>
+      <dl>
+        <dt>The problem</dt><dd>Phase 1 brings accounts and sync (P1.2, P1.3), but no story lets a reader close their account, so a reader who leaves can't take their books along, and the server keeps them.</dd>
+        <dt>The change</dt><dd>Let a reader close their account from its settings: Shelf first offers their books as a file, then closes the account, and the server erases its books after a wait. How long the books wait is still to choose.</dd>
+        <dt>What it wins</dt><dd>A reader who can leave with their books, and a server that keeps no books of a reader who left.</dd>
+        <dt>The size</dt><dd>About 1 dev-day</dd>
+      </dl>
+    </article>
+    <article class="item optional" id="item-7">
+      <p class="rank">7</p>
+      <h3>Shelves a household shares</h3>
+      <p class="tags"><span class="tag optional">optional</span></p>
+      <dl>
+        <dt>The problem</dt><dd>Shelf is one reader's private list, with one account per reader (D3), so a family that reads from one bookcase keeps a list each, and a book one of them moves stays where it was on the others' shelves.</dd>
+        <dt>The change</dt><dd>Let the readers of one household share their shelves, with each book in the same place for all of them. This changes who Shelf is for: a household, not only one reader.</dd>
+        <dt>What it wins</dt><dd>One list of a household's books, kept by all of them.</dd>
+        <dt>The size</dt><dd>About 3 dev-days</dd>
       </dl>
     </article>
   </div>

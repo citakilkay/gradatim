@@ -8,7 +8,7 @@
 | Skill | `decide-direction`, [its file](../../skills/decide-direction/SKILL.md) |
 | Step | 3 of 14: decide |
 | Runs | After research, and whenever the direction changes |
-| Next | concept on its first run; later, the step the change affects |
+| Next | concept on its first run, or to cut the MVP again; architecture for a new stack; else new sprint |
 | Call it | `/gradatim:decide-direction` on Claude Code; [the other hosts](install.md#calling-a-skill) |
 
 ## When to use it
@@ -23,6 +23,11 @@
 |---|---|---|
 | Agent file | `AGENTS.md` | reads |
 | Concept | `docs/MAIN_CONCEPT.md` | reads |
+| MVP | `docs/MVP.md` | reads, changes |
+| Roadmap | `docs/ROADMAP.md` | reads, changes |
+| Phase | `docs/PHASE-<k>.md` | reads, changes |
+| Overview | `docs/artifacts/NN-overview.html` | reads, changes |
+| Architecture | `docs/ARCHITECTURE.md` | reads, changes |
 | Research index | `docs/research/README.md` | reads |
 | Research report | `docs/research/NN-<topic>.md` | reads |
 | Decisions index | `docs/decisions/README.md` | reads, creates, changes |
@@ -30,6 +35,6 @@
 | Architecture's records | `docs/decisions/architecture.md` | reads, changes |
 | Review report | `docs/artifacts/NN-review-sprint-<n>.html` | reads |
 
-On a change, it also reads what its search for the change's reach finds. In the architecture's records it adds only a forward note. [The sync](../../skills/method/references/sync.md) changes what its own table lists. It writes nothing to git.
+In the architecture's records it adds only a forward note. [The sync](../../skills/method/references/sync.md) changes what its own table lists. It writes nothing to git.
 
 <!-- end of the generated block -->

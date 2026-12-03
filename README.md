@@ -162,7 +162,7 @@ Each skill's guide says when to use it, how to call it, what it reads and writes
 
 - **Names the next step, never jumps ahead:** Every step reads your project's documents to propose the next step and skill, and starts it only at your word.
 - **Nothing finalizes without your yes:** Every writing step (`init` aside) shows its draft and asks for your agreement before marking anything final.
-- **Handles mid-task changes in stride:** A change that comes up during task design, build, or close is taken in the same run with a dated note under the record it changes. A direction pivot goes to `decide`, and a stack or module change goes to `architecture`.
+- **Handles changes in stride:** A change that comes up during task design, build, or close, in a review, or in a later concept or architecture run is taken in the same run with a dated note under the record it changes. A review ends with its picks in the plan, ready for the next sprint, and `decide` writes its own change through the plan. Only a direction pivot goes to `decide`, and a new stack or redrawn modules to `architecture`.
 - **Your rules win:** Any rule you set in `AGENTS.md` or state in chat (git writes, artifact publishing, subagent models) overrides Gradatim's defaults. Gradatim never writes a `CLAUDE.md` and never bypasses a project hook.
 
 ### Top-down document hierarchy

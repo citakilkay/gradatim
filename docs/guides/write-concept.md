@@ -8,14 +8,14 @@
 | Skill | `write-concept`, [its file](../../skills/write-concept/SKILL.md) |
 | Step | 4 of 14: concept |
 | Runs | Once the decisions are final; again for a changed plan |
-| Next | architecture |
+| Next | architecture; on a later run, new sprint |
 | Call it | `/gradatim:write-concept` on Claude Code; [the other hosts](install.md#calling-a-skill) |
 
 ## When to use it
 
 - The user asks for Gradatim's concept step, or to plan the MVP and what comes after it from the decisions.
 - The user wants to change the plan: a story's milestone, the order, an estimate, a split, a phase.
-- Not for a change to what the project does, or to a decision that holds: that is [`decide-direction`](decide-direction.md). Not for the stack or the structure: that is [`write-architecture`](write-architecture.md). Not for sprints: that is [`new-sprint`](new-sprint.md). Not for a folder with no Gradatim project: that is [`init-project`](init-project.md).
+- Not for a change of direction: that is [`decide-direction`](decide-direction.md). Not for the stack or the structure: that is [`write-architecture`](write-architecture.md). Not for sprints: that is [`new-sprint`](new-sprint.md). Not for a folder with no Gradatim project: that is [`init-project`](init-project.md).
 
 ## What it reads and writes
 
@@ -31,6 +31,7 @@
 | Roadmap | `docs/ROADMAP.md` | reads, creates, changes |
 | Phase | `docs/PHASE-<k>.md` | reads, creates, changes |
 | Overview | `docs/artifacts/NN-overview.html` | reads, creates, changes |
+| Architecture | `docs/ARCHITECTURE.md` | reads, changes |
 
 It also reads the project's own files that say what the project is, such as a README, and its code only through the report on it. It changes `AGENTS.md` only at the yes, and writes nothing to git.
 
