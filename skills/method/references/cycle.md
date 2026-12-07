@@ -1,6 +1,6 @@
 # The cycle
 
-*The steps of Gradatim's method in order, their loops, where unplanned work enters, and how a step tells where a project stands. Written by MTH-1 on 2026-10-28. [documents.md](documents.md) says what each step writes. The Skill column, added by MTH-2 on 2026-10-29, names the skill that runs each step.*
+*The steps of Gradatim's method in order, their loops, where unplanned work enters, and how a step tells where a project stands. Written by MTH-1 on 2026-10-28. [documents.md](documents.md) says what each step writes.*
 
 | # | Step | Skill | What it does | Runs | Next | Idea |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@
 | 4 | concept | `write-concept` | Writes the concept, the MVP, the roadmap and the phases, and the overview artifact | Once the decisions are final; again for a changed plan | architecture; on a later run, new sprint | 4 |
 | 5 | architecture | `write-architecture` | Writes the architecture, the runbook and the agent docs from the user's choices of stack and structure. It designs nothing on its own | After the concept; again for a changed stack | new sprint | 5 |
 | 6 | new sprint | `new-sprint` | Plans the next sprint's tasks, or adds a task to the open sprint | When no sprint is open; "add a task" any time | design task | 6 |
-| 7 | design task | `design-task` | Brainstorms a task with the user and writes its design | For each task, in the board's order | build task | 7 |
+| 7 | design task | `design-task` | Brainstorms a task with the user and writes its design | For each task, in the board's order; any time for new work | build task | 7 |
 | 8 | build task | `build-task` | Builds the task and makes sure it works. A problem that needs thought becomes an issue | After the task's design | close task | 8a |
 | 9 | close task | `close-task` | Checks the criteria, reviews the code, updates what the task made stale, and seals the task | After the task's build | draft PR where a pull request is due; else design task for the next task, or close sprint when no task is left to do | 8b |
 | 10 | draft PR | `draft-pr` | Opens a draft pull request, with an explainer when it is large | After a task's close, where a pull request is due; any time for two branches | design task for the next task; close sprint when no task is left to do | 9a |
@@ -39,12 +39,12 @@ At most one sprint is open at a time.
 
 | What happens | Where it enters | Then |
 |---|---|---|
-| The user wants a change | The step under way takes it, as [the change](change.md) says; decide, a change of direction | The sync carries it down, and new sprint takes new work |
+| The user wants a change | The step under way takes it, or adds another task's at once, as [the change](change.md) says; decide, a change of direction | The sync carries it down |
 | The stack or the structure must change, or an agent doc is missing | architecture | The sync carries the change down |
 | A question needs facts | research | decide, if the facts change a choice |
 | A build meets a problem that needs thought, not a quick fix | build task writes an issue and goes on with what doesn't depend on it | new sprint offers the issue |
 | A task's close finds work that has to wait | close task, through new sprint's "add a task" | The task loop, or deferral at the sprint's close |
-| An urgent bug, or a task the user asks for | new sprint's "add a task", with its story where none holds it | The task loop |
+| An urgent bug, or new work, asked between steps | design task, which adds its task with its design; new sprint's "add a task" to queue one | build task |
 | A release fails its check | release rolls it back by the runbook and records that | new sprint opens the next sprint with the fix first |
 | Any of the last three while no sprint is open | new sprint opens the next sprint with that work first | The task loop |
 | The user picks a review's recommendation | review adds it as a story, with the change it brings | new sprint takes it first; a change of direction goes to decide or architecture |

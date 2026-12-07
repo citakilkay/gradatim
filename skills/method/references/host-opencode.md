@@ -21,7 +21,7 @@ On this host, keep these lines of every skill, whatever the model. DeepSeek Flas
 - Open each reply with the heading line the skill's Start gives, such as `**Gradatim · hello**`, on a line of its own: nothing above it, and nothing after it on that line. It is the same on every reply, whatever step or tool you are on.
 - Ask one question at a time, or the round the skill's step gives. After the last question's numbered options, end the reply, with nothing after them. Take the answers from the user's next message, then go on with the skill's steps in their order.
 - When `question` comes back cancelled, the user is still there. Ask in plain text and end the reply. Never take an option for the user, the recommended one included.
-- Put the reason for the recommended option on that option's own line, as `1. <option> (Recommended): <why>`, not in the lines above the options. A fixed text, such as the agreement's question, keeps its own words.
+- Put the reason for the recommended option on that option's own line, as `1. <option> (Recommended): <why>`, not in the lines above the options. A fixed text, such as the closing question, keeps its own words.
 
 ## Calling Gradatim's skills
 

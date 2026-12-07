@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf</title>
+<h1>Shelf</h1>
+<ul id="books"></ul>
+<script type="module">
+  import { listItems } from './src/list.js';
+  const server = new URLSearchParams(location.search).get('server') ?? 'http://localhost:3000';
+  const books = await fetch(`${server}/books`).then((response) => response.json());
+  document.getElementById('books').innerHTML = listItems(books);
+</script>

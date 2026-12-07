@@ -23,13 +23,15 @@
 |---|---|---|
 | Agent file | `AGENTS.md` | reads, creates, changes |
 
-It also runs `git init` where no repository holds the folder. It reads the folder's other files, and changes none of them. At the user's yes, it turns on Claude Code's auto-update for Gradatim's marketplace with this skill's `scripts/auto-update.mjs`, which changes that switch alone. Its quick start also writes, on their steps' behalf, what [the quick start](../../skills/method/references/quick-start.md)'s table lists.
+It also runs `git init` where no repository holds the folder or a folder just below it. Its look opens only what Look names, and changes no other file. In a folder that holds several repositories of one project, it writes the main one's `AGENTS.md`, and a short `AGENTS.md` in each other one that points to it. At the user's yes, it turns on Claude Code's auto-update for Gradatim's marketplace with this skill's `scripts/auto-update.mjs`, which changes that switch alone. Its quick start also writes, on their steps' behalf, what [the quick start](../../skills/method/references/quick-start.md)'s table lists.
 
 <!-- end of the generated block -->
 
 ## Good to know
 
-- **In a folder that already has code,** init keeps every file, and asks whether to start from what is there or by the full cycle. From what is there, one read of the code and one agreement reach the sprint's first task, and the next step is design task.
+- **In a folder that already has code,** init keeps every file, and asks whether to start from what is there or by the full cycle. From what is there, one read of the code and one question, at its end, reach the sprint's first task, and the next step is design task.
 - **Where the project's own files hold Gradatim's paths,** such as a `docs/sprints/` of its own, Gradatim's documents go in `docs/gradatim/`, which one line in `AGENTS.md` names. The project's own files and rules stay as they are.
 - **By the full cycle,** research's first topic is what the code already does: it reads the code once, into a report that the later steps read in place of the code.
 - **Run again where a quick start stopped,** init offers to go on from its drafts, or to start `method`.
+- **In a folder that holds several repositories of one project,** such as a backend and a frontend, init asks which is the main one. It holds every Gradatim document, and each other repository gets a short `AGENTS.md` that points to it. Start each later step in the folder above them, which holds them all.
+- **Init's look opens only** the agent files, the READMEs, the manifests, the documents under `docs/` and the host's own files, such as its hooks. Any other file it names by its path, and opens only when you say so.

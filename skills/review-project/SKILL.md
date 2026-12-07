@@ -10,7 +10,7 @@ The thirteenth step of Gradatim's cycle, every two or three sprints. It looks at
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the plan, the sprints and the code read; three looks in subagents at once; one report; the picks; the agreement; and at the yes the stories, the roadmap, the modules' cells, the overview and the review's row. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the plan, the sprints and the code read; three looks in subagents at once; one report; the picks; the stories, the roadmap, the modules' cells, the overview and the review's row; the closing question. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -45,7 +45,7 @@ It reads the code, and runs the project's own commands to see the app. It writes
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · review**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If `AGENTS.md` has no line "The documents flow top-down: …", this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on the code or a screen, answer what they did say, then say in a line that it would review the project and write a report in `docs/artifacts/`, and wait for the yes. With no sprint `closed` in `docs/sprints/README.md`, stop, since a report is named after the last closed sprint. Then, each in a reply of its own:
+1. **Start.** Open each reply with the line `**Gradatim · review**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on the code or a screen, answer what they did say, then say in a line that it would review the project and write a report in `docs/artifacts/`, and wait for the yes. With no sprint `closed` in `docs/sprints/README.md`, stop, since a report is named after the last closed sprint. Then, each in a reply of its own:
    - **A draft:** a `docs/artifacts/NN-review-sprint-<n>.html` that no row of the rules' `## Reviews` links is a stopped run's. Ask first:
 
      ```
@@ -91,21 +91,7 @@ It reads the code, and runs the project's own commands to see the app. It writes
    ```
 
    With no strong item, leave out the first option, and recommend "None". Done when the user chose.
-5. **Agree.** Each pick takes the route its item shows. A strong pick's story joins the milestone under way, the first with a `planned` story, before the first `planned` story its dependencies allow, so that the next sprint takes it first. An optional pick's joins the next phase, or the last milestone where none follows. Show the summary in one reply, in four parts:
-   - **The report:** its path, its items, and what each look read and ran;
-   - **The stories:** each with its id, title, milestone, module, size, "Depends on", "Decisions" and what it leaves open, and its place in the roadmap's list; then each milestone's new sum and the plan's new total;
-   - **The changes:** each decision a pick changes, with its note, and each pick through decide or architecture, with no story;
-   - **What the yes writes:** each file and its change, and the review's row, which makes the report final.
-
-   Then ask in plain text, since a dialog would cover the summary, and end your reply:
-
-   ```
-   Are you satisfied with this, and do we agree on it?
-   1. Yes, it's final
-   2. Not yet: say what to change
-   ```
-
-   Where your tool list has the tool that your host's map names for publishing, add "2. Yes, and publish it: <what the map says publishing makes>" before "Not yet", as the kit says. "Not yet" may move a pick, change a story, change the picks, or change the report, which you write and wrap again. Show what changed, and ask again. On the yes, and only then, read [the rows](assets/rows.md), write what the change writes at the yes for each pick's change, then in this order:
+5. **Write.** Each pick takes the route its item shows. A strong pick's story joins the milestone under way, the first with a `planned` story, before the first `planned` story its dependencies allow, so that the next sprint takes it first. An optional pick's joins the next phase, or the last milestone where none follows. With no question before them, read [the rows](assets/rows.md), write what [the change](../method/references/change.md) writes with the output for each pick's change, then in this order:
    1. **The stories,** each in its milestone's document, with a change-log row.
    2. **The roadmap:** each story in its list, the rows' sums and the plan's total, with a row.
    3. **The modules:** each story's id in its module's Stories cell of the architecture, with a row.
@@ -113,21 +99,25 @@ It reads the code, and runs the project's own commands to see the app. It writes
    5. **The review's row** in the rules' `## Reviews`, with its change-log row: the report is final from here.
    6. **The checks:** `node <this skill's folder>/../method/scripts/check-plan.mjs <the project's folder>`, then `check-architecture.mjs` and `check-design.mjs` from the same folder. Fix each fault in what this step wrote; a fault that needs a choice goes back to the user.
 
-   Then publish the report, where the user chose it. Done when the marks are written, and the checks end with "0 faults".
-6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column: decide or architecture where a pick goes there, then new sprint; with a sprint open, its "add a task" for a strong pick. Name each that applies, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End with:
+   Done when the marks are written, and the checks end with "0 faults".
+6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column: decide or architecture where a pick goes there, then new sprint; with a sprint open, its "add a task" for a strong pick. Name each that applies, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. End in plain text, since a dialog would cover the summary: first what each look read and ran; each story, with its id, title, milestone, module, size, "Depends on", "Decisions" and what it leaves open; each milestone's new sum and the plan's new total; each decision a pick changed, with its note; and each pick through decide or architecture. Then:
 
    ```
    **Review: done.**
-   **Report:** `docs/artifacts/NN-review-sprint-<n>.html`, <n> items, final.
+   **Report:** `docs/artifacts/NN-review-sprint-<n>.html`, <n> items, final, to open in a browser.
    **Picks:** <each pick by its rank: a story <id> in <milestone>, or decide's or architecture's>, or none.
-   **Written:** <each file the yes changed>.
+   **Written:** <each file this step changed>.
+   **Chosen for you:** <each call the user didn't make, such as a story's place, with its reason>, or nothing.
    **Left:** <the items not picked, by rank>, or nothing.
    **Next:** <decide, architecture or new sprint>, with `<its skill>`: <why>.
-   1. Start `<the first that is installed>` now (Recommended)
-   2. Stop here
+
+   Are you satisfied with this, and do we agree on it?
+   1. Yes: go on in a new session with `<the first that is installed>` (Recommended)
+   2. Yes: start it here
+   3. Not yet: say what to change
    ```
 
-   Start it only at the user's word. Done when the user chose.
+   With none installed, keep only "Yes" and "Not yet". Where your tool list has the tool that your host's map names for publishing, add the line "**To publish it,** say so: <what the map says publishing makes>" above the question, and publish the report as it is only at the user's word. "Not yet" may move a pick, change a story, change the picks, or change the report, which you write and wrap again; run the checks, and end with this reply again, saying what changed. Start the skill here only at "2". Done when the reply ends.
 
 ## Stop
 

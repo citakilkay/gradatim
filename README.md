@@ -19,9 +19,9 @@ Building with AI coding agents usually breaks down in two places: you stitch tog
 - **One method from idea to release:** Fourteen focused skills take a project through research, decisions, concept and MVP, architecture, sprints, task design and build, code review, draft PRs, runbook-driven releases with rollback, periodic reviews, and UI demos.
 - **Anti-drift enforced by scripts:** Closing a task or sprint updates stale documents from the concept down to the tasks, and zero-dependency Node checks verify links, IDs, task statuses, and sealed files. No `npm install` required.
 - **Sealed history that stays true:** Once a task or sprint closes, its task file and design are sealed. Later decisions move forward in new records instead of rewriting why past code was built.
-- **Built for existing codebases too:** Start on a repo that already has code without moving a single file. Gradatim scans the code once into a cited report, isolates its own docs in `docs/gradatim/` when paths collide, and reaches your first task design in one agreement.
+- **Built for existing codebases too:** Start on a repo that already has code without moving a single file. Gradatim scans the code once into a cited report, isolates its own docs in `docs/gradatim/` when paths collide, and reaches your first task design with one question, at its end.
 - **Visual HTML artifacts and UI demos:** Generate standalone HTML pages for project overviews, large PR explainers, and ranked review reports with badges, plus paced Playwright walkthrough videos of the feature you ask for, ready to drag into a pull request.
-- **You stay in control:** Every writing step drafts first and waits for your explicit agreement. Solo or team workflow, git writes, artifact publishing, and subagent models all defer to your own rules in `AGENTS.md`.
+- **You stay in control:** Every writing step writes its work, then asks whether you are satisfied, and "Not yet" changes it. A push, a release or a published page waits for your yes. Solo or team workflow, git writes, artifact publishing, and subagent models all defer to your own rules in `AGENTS.md`.
 
 ## Install
 
@@ -94,7 +94,8 @@ Both start with the same command: `/gradatim:init-project`.
 | Starting from | What Gradatim does | Path to your first build |
 |---|---|---|
 | **A new idea** | Sets up git and `AGENTS.md` with your idea, solo or team workflow, and the document order, then proposes topics to research. | Full cycle: `research-topics` → `decide-direction` → `write-concept` → `write-architecture` → `new-sprint` → `design-task` → `build-task` → `close-task`. |
-| **An existing codebase** | Keeps every existing file untouched. Where your files hold Gradatim's paths, Gradatim stores its documents in `docs/gradatim/`. Choose the quick start or the full cycle. | Quick start: `init-project` runs it when you pick "From what's here", with one read-only scan of your code (runs nothing, opens no secret files) and one agreement. Then `design-task` → `build-task` → `close-task`. |
+| **An existing codebase** | Keeps every existing file untouched. Where your files hold Gradatim's paths, Gradatim stores its documents in `docs/gradatim/`. Choose the quick start or the full cycle. | Quick start: `init-project` runs it when you pick "From what's here", with one read-only scan of your code (runs nothing, opens no secret files) and one question at its end. Then `design-task` → `build-task` → `close-task`. |
+| **Several repositories in one folder** | Asks which repository is the main one. It holds every Gradatim document, and each other repository gets a short `AGENTS.md` that points to it. Nothing is written in the folder above. | As an existing codebase, with every step started in the folder above the repositories. A build commits in each repository it changed. |
 
 ## The cycle
 
@@ -161,8 +162,8 @@ Each skill's guide says when to use it, how to call it, what it reads and writes
 ### What every step shares
 
 - **Names the next step, never jumps ahead:** Every step reads your project's documents to propose the next step and skill, and starts it only at your word.
-- **Nothing finalizes without your yes:** Every writing step (`init` aside) shows its draft and asks for your agreement before marking anything final.
-- **Handles changes in stride:** A change that comes up during task design, build, or close, in a review, or in a later concept or architecture run is taken in the same run with a dated note under the record it changes. A review ends with its picks in the plan, ready for the next sprint, and `decide` writes its own change through the plan. Only a direction pivot goes to `decide`, and a new stack or redrawn modules to `architecture`.
+- **You have the last word:** Every writing step (`init` aside) writes its output, then asks whether you are satisfied, and "Not yet" changes what it wrote. A push, a release or a published page waits for your yes.
+- **Handles changes in stride:** A change that comes up during task design, build, or close, in a review, or in a later concept or architecture run is taken in the same run with a dated note under the record it changes. A change asked in a fresh session starts at `design-task`, which adds its task to the open sprint as it writes the design. A review ends with its picks in the plan, ready for the next sprint, and `decide` writes its own change through the plan. Only a direction pivot goes to `decide`, and a new stack or redrawn modules to `architecture`.
 - **Your rules win:** Any rule you set in `AGENTS.md` or state in chat (git writes, artifact publishing, subagent models) overrides Gradatim's defaults. Gradatim never writes a `CLAUDE.md` and never bypasses a project hook.
 
 ### Top-down document hierarchy

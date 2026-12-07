@@ -1,8 +1,8 @@
 # Write through
 
-*A part of decide (`../SKILL.md`), read at the yes of a later run, where `AGENTS.md` links the concept. It writes the plan's part of what the session decided, so that no other step has to, and only the files "Reads and writes" lists in `../SKILL.md`.*
+*A part of decide (`../SKILL.md`), read after the marks of a later run, where `AGENTS.md` links the concept. It writes the plan's part of what the session decided, so that no other step has to, and only the files "Reads and writes" lists in `../SKILL.md`.*
 
-**The plan's part,** as the agreement showed it, each document with a change-log row that names the session's decisions:
+**The plan's part,** as the session decided it, each document with a change-log row that names the session's decisions:
 - **A new story,** from [the MVP's template](../../write-concept/assets/mvp.md), under the next id: its line, its text and its "Done when". A detail that the decisions leave open ends its text as `Open for its task's design: <each choice>.`, for design task to ask.
 - **A story moved, dropped or estimated again,** as that template says: a moved one keeps its heading, with its pointer line, and sits whole in its new file.
 - **The roadmap:** each milestone's list, its sum, and the plan's line.

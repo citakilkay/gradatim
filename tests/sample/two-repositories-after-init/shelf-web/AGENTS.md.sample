@@ -1,0 +1,9 @@
+# AGENTS.md
+
+The instruction file for every coding agent working on this project: Claude Code, Codex, GitHub Copilot, OpenCode, Cursor and others. Claude Code reads it only while no `CLAUDE.md` sits in this folder or above it.
+
+## The project
+
+This repository holds Shelf's phone page: one page that lists a reader's books, each with its shelf, read from the Shelf server's `/books`.
+
+The project's main repository is `shelf-server`, beside this one: its `AGENTS.md` and `docs/` hold every Gradatim document, and a step started here reads and writes them there.

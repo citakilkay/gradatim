@@ -10,7 +10,7 @@ The sixth step of Gradatim's cycle, and the first of the delivery loop. From the
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the plan, the architecture and the work left open read; on first use one question on the size; one on the scope; the rules, the README and one file per task drafted and checked; the agreement; and at the yes the sprint's row and the `addressed by` marks. Adding a task shows the task, with any story or change it brings, then writes them at the yes. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the plan, the architecture and the work left open read; on first use one question on the size; one on the scope; the rules, the README and one file per task written and checked; the sprint's row and the `addressed by` marks; the closing question. Adding a task writes the task, with any story or change it brings, then asks. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -37,12 +37,12 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, changes |
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads, changes |
 
-It changes the plan, the overview and a module's Stories cell only for an added task's new story, and these, the rules, the items and the issues only at the yes. A change that an added task brings goes through [the change](../method/references/change.md), with its sync. It writes nothing to git.
+It changes the plan, the overview and a module's Stories cell only for an added task's new story, and these, the rules, the items and the issues only as its marks. A change that an added task brings goes through [the change](../method/references/change.md), with its sync. It writes nothing to git.
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · new sprint**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If `AGENTS.md` has no line "The documents flow top-down: …", this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on a sprint's length, answer what they did say, then say in a line what it would write, and wait for the yes. If `docs/sprints/README.md` lists a sprint `open`, an ask to add a task goes to step 2, and anything else stops, as "Stop" says. The plan must be final, which means `AGENTS.md` links the concept, and so must the architecture: the decisions index lists a record of `docs/decisions/architecture.md`, and `docs/ARCHITECTURE.md` has its modules table. Else stop, as "Stop" says. Rules that list no sprint, or a sprint folder that they don't list, are a stopped run's drafts: ask first, as a question of its own, whether to go on from them or to start over. Going on takes them as the scope the user chose: run the check, and go to Agree. Starting over rewrites them. First use means there is no `docs/sprints/README.md`. [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the inputs are there, or the user chose.
-2. **Add a task.** Only when the user asks for a task. Follow [the part](references/add-a-task.md), which holds its own agreement and its marks. With a sprint open, go to Next step after it. With none open, take the task as the first work of step 5 and go on to step 3. Done when its marks are written, or the user stopped.
+1. **Start.** Open each reply with the line `**Gradatim · new sprint**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on a sprint's length, answer what they did say, then say in a line what it would write, and wait for the yes. If `docs/sprints/README.md` lists a sprint `open`, an ask to add a task goes to step 2, and anything else stops, as "Stop" says. The plan must be final, which means `AGENTS.md` links the concept, and so must the architecture: the decisions index lists a record of `docs/decisions/architecture.md`, and `docs/ARCHITECTURE.md` has its modules table. Else stop, as "Stop" says. Rules that list no sprint, or a sprint folder that they don't list, are a stopped run's drafts: ask first, as a question of its own, whether to go on from them or to start over. Going on takes them as the scope the user chose: run the check, and go to Write. Starting over rewrites them. First use means there is no `docs/sprints/README.md`. [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the inputs are there, or the user chose.
+2. **Add a task.** Only when the user asks for a task. Follow [the part](references/add-a-task.md), which holds its marks. With a sprint open, go to Next step after it. With none open, take the task as the first work of step 5 and go on to step 3. Done when its marks are written.
 3. **Size.** On first use only, ask the size of a sprint, in plain text or with your question tool. Open with the line `**The size of a sprint**`. Then two to five lines from the roadmap's milestones: what each milestone's stories add up to. Then two to four options, each a band of senior dev-days with its stretch, such as "10 to 15, stretching to 20": the recommended band first, with its reason. A band in the user's own words is taken as said. The rules record it as a guide, not a limit. Done when the user chose.
 4. **Read.** Read the architecture's modules and open choices; the roadmap's order; the stories with their statuses; earlier task files, for their numbers; the release record; the last closed sprint's closing row, for what it taught; the open deferred items and issues; and the agent docs, which hold the commands a setup task builds. Stories, the cut, the roadmap's order and a story's estimate are concept's. Modules, the stack, and a module's code once the rules list it, are architecture's. Stop on a change to them, as "Stop" says. Done when each piece of open work and each next story is found.
 5. **Scope.** In plain text, since a dialog would cover it, open with the line `**The scope of the sprint**`. Then the paragraph: the modules with their codes, the scope, what the last closed sprint taught, where its closing row says so, and the total in senior dev-days against the size, saying by how much and why where it passes the band or falls under it. Then the work, in the order it is taken: the fix for a rolled-back release, from `docs/RELEASES.md`; the deferred items; the open issues, as a list of their own, each taken or left with its reason; then the next `planned` stories whose dependencies are delivered or `existing`, or come earlier on the board. Show each task with its id, title, story, days and dependencies. Then, under a line of their own, such as "Past the MVP's end, for the larger scope:", the tasks that only the larger scope adds, shown the same way. Then two to four options, numbered from 1, each on one line: this scope (Recommended), a smaller one and a larger one, each with its days. End your reply after the options. The route is yours, with these defaults:
@@ -52,33 +52,29 @@ It changes the plan, the overview and a module's Stories cell only for an added 
    - the sprint stops at a milestone's end, unless the user asks to go past it.
 
    Done when the user chose.
-6. **Draft.** On first use, write the rules from [their template](assets/sprint-rules.md): the size, the codes copied from the architecture's modules table, and a sprints table with no row. Then the sprint's README from [its template](assets/sprint.md), with its first log row, and one file per task from [the task template](assets/task.md). A task's id is its module's code and the next number in that module across the sprints, drafts counted. The board is in the order of work. A Takes cell holds file names in backticks, never links. No prose names an id that has no task file, since the check would read it as stale. On a later sprint, leave the rules as they are until the yes. Done when the drafts are written.
-7. **Check.** Run `node <this skill's folder>/../method/scripts/check-sprint.mjs <the project's folder>`, and fix each fault it names, before the agreement and again at the yes. Done when it ends with "0 faults".
-8. **Agree.** Show the summary in five parts: the rules, with the size and the codes, or what changes in them; the sprint, with its paragraph, its board and its capacity; the tasks, each with its goal; what it takes, each item or issue with its task, and what it leaves; and what the yes writes. Each says what you wrote, what you chose for the user, what is open, and what the yes will write. Then ask in plain text, since a dialog would cover the summary, and end your reply:
-
-   ```
-   Are you satisfied with this, and do we agree on it?
-   1. Yes, it's final
-   2. Not yet: say what to change
-   ```
-
-   Make a change in the drafts, show what changed, and ask again. On the yes, and only then, write the final marks:
+6. **The sprint.** On first use, write the rules from [their template](assets/sprint-rules.md): the size, the codes copied from the architecture's modules table, and a sprints table with no row. Then the sprint's README from [its template](assets/sprint.md), with its first log row, and one file per task from [the task template](assets/task.md). A task's id is its module's code and the next number in that module across the sprints, drafts counted. The board is in the order of work. A Takes cell holds file names in backticks, never links. No prose names an id that has no task file, since the check would read it as stale. On a later sprint, the rules change only by the marks. Done when the files are written.
+7. **Check.** Run `node <this skill's folder>/../method/scripts/check-sprint.mjs <the project's folder>`, and fix each fault it names; a fault that needs a choice goes to the user. Done when it ends with "0 faults".
+8. **Write.** The marks, last, with no question before them:
    - in the rules, the sprint's row `open` as [their template](assets/sprint-rules.md) shows, with any new code or changed rule, and a row in the change log;
    - on each item or issue a task takes, `Status: addressed by <ID>` and a log row.
 
-   Then run the check again; a fault that needs a choice goes back to the user before you finish. Done when the marks are written and the check ends with "0 faults".
-9. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: design task, for the board's first task. End with:
+   Then run the check again. Done when the marks are written and the check ends with "0 faults".
+9. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: design task, for the board's first task. End in plain text, since a dialog would cover the summary: first the board, each task with its id, title, story and days, in the order of work, and the capacity; what the sprint takes, each item or issue with its task; or what "add a task" wrote, as it says. Then:
 
    ```
    **New sprint: done.**
    **Written:** <each file, linked>.
+   **Chosen for you:** <each call the user didn't make, such as a story merged or split, with its reason>, or nothing.
    **Open:** <each item or issue left, and why>, or nothing.
    **Next:** design task, with `design-task`, for <the board's first task>: <why>.
-   1. Start `design-task` now (Recommended)
-   2. Stop here
+
+   Are you satisfied with this, and do we agree on it?
+   1. Yes: go on in a new session with `design-task` (Recommended)
+   2. Yes: start it here
+   3. Not yet: say what to change
    ```
 
-   Offer only a skill whose `../<skill>/SKILL.md` exists, or say it isn't installed, with no option. Start it only at the user's word. Done when the user chose, or you said it isn't installed.
+   Offer only a skill whose `../<skill>/SKILL.md` exists; else say it isn't installed, and keep only "Yes" and "Not yet". "Not yet": make the change in what you wrote, with its marks, run the checks again, and end with this reply again, saying what changed. Start `design-task` here only at "2". Done when the reply ends.
 
 ## Stop
 

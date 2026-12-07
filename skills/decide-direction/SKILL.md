@@ -6,11 +6,11 @@ license: MIT
 
 # Decide direction
 
-The third step of Gradatim's cycle, and the one that runs again whenever the direction changes. It grills the user on the choices the idea and the research leave open, until nothing is blurry, records each decision under `docs/decisions/`, and, after the yes, writes the change through the documents. Finding facts is the research step's job; a new stack and new modules are the architecture step's.
+The third step of Gradatim's cycle, and the one that runs again whenever the direction changes. It grills the user on the choices the idea and the research leave open, until nothing is blurry, records each decision under `docs/decisions/`, and writes the change through the documents. Finding facts is the research step's job; a new stack and new modules are the architecture step's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the idea and the research read; two to five rounds of up to four questions, drafted as you go; the agreement; on a change, one search for what it reaches, and the sync. Fewer rounds for a small change. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the idea and the research read; two to five rounds of up to four questions, drafted as you go; the index's rows; on a change, one search for what it reaches, and the sync; the closing question. Fewer rounds for a small change. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -40,7 +40,7 @@ In the architecture's records it adds only a forward note. [The sync](../method/
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · decide**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If `AGENTS.md` has no line "The documents flow top-down: …", this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on one of the choices, answer what they did say, then say in a line that it would grill them on the open choices and record the decisions under `docs/decisions/`, and wait for the yes. If there is no research index, name research as the step that makes it, and offer `research-topics` (recommended) or going on from the idea alone, which you do only at the user's word. A session file in `docs/decisions/` that the index doesn't list is a draft that a stopped run left: ask first, as a question of its own, whether to go on from it or to start over. [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the inputs are there, or the user chose to go on without one.
+1. **Start.** Open each reply with the line `**Gradatim · decide**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on one of the choices, answer what they did say, then say in a line that it would grill them on the open choices and record the decisions under `docs/decisions/`, and wait for the yes. If there is no research index, name research as the step that makes it, and offer `research-topics` (recommended) or going on from the idea alone, which you do only at the user's word. A session file in `docs/decisions/` that the index doesn't list is a draft that a stopped run left: ask first, as a question of its own, whether to go on from it or to start over. [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the inputs are there, or the user chose to go on without one.
 2. **Open areas.** Read the idea, in `docs/MAIN_CONCEPT.md` once `AGENTS.md` links it, else in `AGENTS.md`; the reports the research index lists, none whose row says "Replaced by"; and the decisions index, with the records that hold. A concept that `AGENTS.md` doesn't link is a draft that a stopped run left: say so in a line, and take it as no concept yet. Then list the choices still open, each with where it comes from:
    - the idea, and what it leaves blank;
    - each report's `## The options`, its `## Risks, watch-outs and trade-offs` and its `## Gaps`, and a comparison's table of the ideas side by side;
@@ -57,14 +57,14 @@ In the architecture's records it adds only a forward note. [The sync](../method/
    - a question that needs facts nobody has: write the drafts, and offer `research-topics` with the question, a decision without the facts, or a deferral.
 
    After each round, write the drafts, as "Record" says, and ask the next round. Done when every area is decided, deferrals included: the concept step could write the concept, the MVP and the phases from the idea and the decisions without asking anything.
-4. **Impact.** Only where `AGENTS.md` links the concept, since only then does the yes reach other documents. As soon as you know what the change replaces, from the user's words or a round's answers, and before the agreement, search `docs/` and `AGENTS.md` once for the ids it replaces, the ids that cite them and the change's terms, as [the sync](../method/references/sync.md)'s second step does, and read each hit in its context. Sort each hit:
-   - a document the yes will change;
+4. **Impact.** Only where `AGENTS.md` links the concept, since only then does the write reach other documents. As soon as you know what the change replaces, from the user's words or a round's answers, and before the write, search `docs/` and `AGENTS.md` once for the ids it replaces, the ids that cite them and the change's terms, as [the sync](../method/references/sync.md)'s second step does, and read each hit in its context. Sort each hit:
+   - a document the write will change;
    - a task the change makes obsolete;
    - a sealed document it makes untrue;
    - a choice it leaves open: into the next round, or to a story's line, for its task's design;
    - a stack replaced or modules redrawn, for architecture, or an MVP to cut again, for concept.
 
-   Done when each hit is sorted.
+   Say the sort in a few lines, before the round's questions, or before the write where no round is left: the sync, its drift report and the closing reply keep to it. Done when each hit is sorted and said.
 5. **Record.** Write the decisions as drafts while you grill, in one session file from [its template](assets/session.md):
    - its number, `NN-`, is the next free one in `docs/decisions/`, drafts counted; `README.md` and `architecture.md` aren't numbered;
    - each id, `D<n>`, comes after the highest in the index, in every session file and in `architecture.md`, drafts counted;
@@ -72,42 +72,32 @@ In the architecture's records it adds only a forward note. [The sync](../method/
    - a record names a story or a task by the id it has, and gives no id but its own: a story that moves keeps its id.
 
    Done when each decided area has its record.
-6. **Agree.** Show the summary in parts:
-   - **The decisions:** each id, title and decision, with what it replaces, saying which ones you chose for the user;
-   - **The deferrals:** each with when it is decided and what the plan assumes until then;
-   - **What the yes changes**, on a run where `AGENTS.md` links the concept: the decisions it replaces, each story it writes, the documents the sync will change, the tasks it makes obsolete, the sealed documents it makes untrue, and what is left for another step;
-   - **What the yes writes:** the index's rows and statuses, the forward notes, the plan and the sync, or neither while there is no concept.
-
-   Then ask in plain text, since a dialog would cover the summary, and end your reply:
-
-   ```
-   Are you satisfied with this, and do we agree on it?
-   1. Yes, it's final
-   2. Not yet: say what to change
-   ```
-
-   Make a change in the drafts, show what changed, and ask again. On the yes, and only then, write the final marks:
+6. **Write.** The marks, last, with no question before them:
    - create the index from [its template](assets/index.md), if there is none;
    - add a row for each new decision, `holds`;
    - write `replaced by D<n>` in the Status cell of each decision a new one replaces;
    - add a dated forward note under each replaced record, in its session file or in `docs/decisions/architecture.md`, as the session's template shows;
    - log the session in the index's change log.
 
-   Where the index has another form, keep its rows and its form, and add yours to it. Other steps take a decision as final only by its row in the index, so write no row before the yes. Done when the marks are written.
+   Where the index has another form, keep its rows and its form, and add yours to it. Other steps take a decision as final only by its row in the index. Done when the marks are written.
 7. **Write through.** Where `AGENTS.md` links the concept, follow [the part](references/write-through.md): the plan's part of the change, the sync and the checks. Otherwise skip it: the concept step writes its documents from the decisions. Done when the sync's report is written, or you skipped it.
-8. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: concept while `AGENTS.md` links no concept, or to cut the MVP again; architecture only for a stack replaced or modules redrawn, not a choice a design settles; else new sprint, or the open sprint's next step. End with:
+8. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: concept while `AGENTS.md` links no concept, or to cut the MVP again; architecture only for a stack replaced or modules redrawn, not a choice a design settles; else new sprint, or the open sprint's next step. End in plain text, since a dialog would cover the summary: first each decision's id, title and decision, with what it replaces; each deferral, with when it is decided and what the plan assumes until then; and, where `AGENTS.md` links the concept, each story the change wrote, the tasks it makes obsolete, the sealed documents it makes untrue, and what is left for another step. Then:
 
    ```
    **Decide: done.**
    **Written:** <the session file and the index, linked, and each record that gained a forward note>.
    <the sync's drift report, word for word as the sync wrote it, or "No sync: there is no concept yet.", or "No sync: the concept is still a draft.">
+   **Chosen for you:** <each decision you chose for the user>, or nothing.
    **Open:** <the deferrals, each with its time, and the choices left for another step>, or nothing.
-   **Next:** <step>, with <skill>: <why, from the project's state>.
-   1. Start <skill> now (Recommended)
-   2. Stop here
+   **Next:** <step>, with `<skill>`: <why, from the project's state>.
+
+   Are you satisfied with this, and do we agree on it?
+   1. Yes: go on in a new session with `<skill>` (Recommended)
+   2. Yes: start it here
+   3. Not yet: say what to change
    ```
 
-   Offer only a skill whose `../<skill>/SKILL.md` exists, or say it isn't installed, with no option. Start it only at the user's word. Done when the user chose, or you said it isn't installed.
+   Offer only a skill whose `../<skill>/SKILL.md` exists; else say it isn't installed, and keep only "Yes" and "Not yet". "Not yet": change the records and their rows, write the change through as step 7 does, and end with this reply again, saying what changed. Start `<skill>` here only at "2". Done when the reply ends.
 
 ## Stop
 

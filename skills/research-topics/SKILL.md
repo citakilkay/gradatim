@@ -10,7 +10,7 @@ The second step of Gradatim's cycle, and one that runs any time. It researches t
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** one question on the topics; per topic, in a subagent of its own, three to five sub-questions, two or three searches each, 15 to 30 sources, three to five read in full, and a report; a comparison for ideas of one choice; the agreement. Fewer for a narrow fact, more for a wide field. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** one question on the topics; per topic, in a subagent of its own, three to five sub-questions, two or three searches each, 15 to 30 sources, three to five read in full, and a report; a comparison for ideas of one choice; the index's rows; the closing question. Fewer for a narrow fact, more for a wide field. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -33,7 +33,7 @@ It changes a report only by a dated note at its end. It reads the project's code
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · research**`, the reply to the user's last choice too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If `AGENTS.md` has no line "The documents flow top-down: …", this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, answer what they did ask, then say in a line that it would write a cited report under `docs/research/`, and wait for the yes. A report in `docs/research/` that the index doesn't list is a draft that a stopped run left: ask first, as a question of its own before the topics, whether to finish it, its question being the topic, or to start over. [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the folder holds a Gradatim project, and the user asked for research or said yes.
+1. **Start.** Open each reply with the line `**Gradatim · research**`, the reply to the user's last choice too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, answer what they did ask, then say in a line that it would write a cited report under `docs/research/`, and wait for the yes. A report in `docs/research/` that the index doesn't list is a draft that a stopped run left: ask first, as a question of its own before the topics, whether to finish it, its question being the topic, or to start over. [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the folder holds a Gradatim project, and the user asked for research or said yes.
 2. **Topics.** Find two to six topics, and show each as its question, then the choice it feeds. A topic is a question that facts can answer, such as what exists, what it costs or what limits it. Take them from the user's ask; else from init's list, when it is in this conversation, the idea in `AGENTS.md`, the Gaps of the reports the index lists, and a question the decide step handed over. In a folder with code, while `AGENTS.md` still holds `### The idea` and the index lists no `NN-the-code.md`, the first topic is "What does the code already do?", which feeds what the plan and the decisions start from. Leave out a question that an indexed report answers, unless the user asks to check it again. Then the run adds a dated note to that report, or, when the question or its options have moved, writes a new report that replaces it. Ideas the user wants to choose between are one topic each, on the same sub-questions, and get a comparison.
 
    Where your tool list has Exa's tools, say this line once in the run, word for word, with the way off from your host's map: in this step's reply, where you ask for the topics; where the user named them, in the reply that shows the summary, just under its heading.
@@ -70,38 +70,14 @@ It changes a report only by a dated note at its end. It reads the project's code
 
    Done when each topic's report passes the script.
 4. **Compare.** Only for ideas of one choice: write the comparison from [its template](assets/comparison.md), at its number. Write it from the ideas' reports alone. Each cell cites a finding, as `NN Fk`, and no idea is picked. Run the script on it. Done when it passes.
-5. **Agree.** Show the summary in one part per report, the comparison last. Each part gives:
-   - its question;
-   - its TL;DR, as the report has it;
-   - what is unverified, or rests on one source;
-   - what a missing tool would have added.
-
-   For the report on the code, the part gives its TL;DR and what the read didn't read.
-
-   Where step 2 asked which topics to research, end the summary with your own read of the idea, from the whole research: whether to go on with it, unless the user took only the code's read. Research decides nothing, so the read binds nothing, picks no option as the one to take, and no file holds it:
-
-   ```
-   **My own read, which binds nothing:** <go, no-go, or go if …>, from <NN Fk>, <NN Fk> and <NN Fk>. It would change if <…>.
-   ```
-
-   Then ask in plain text, since a dialog would cover the summary, and end your reply:
-
-   ```
-   Are you satisfied with this, and do we agree on it?
-   1. Yes, it's final
-   2. Not yet: say what to change
-   ```
-
-   Make a change in the drafts, or research further what the user names. Show what changed, and ask again.
-
-   On the yes, and only then, write the final marks in `docs/research/README.md`:
+5. **Write.** The marks, last, in `docs/research/README.md`:
    - create the index from the block below, if there is none;
    - add a row for each new report;
    - write "checked again YYYY-MM-DD" in the Date cell of a report that gained a note;
    - link the newer report in the "Replaced by" cell of the one it replaces;
    - log each change in the index's change log.
 
-   Where the index has another form, keep its rows and its form, and add yours to it. Other steps take a report as final only by its row in the index, so write no row before the yes. Done when the marks are written.
+   Where the index has another form, keep its rows and its form, and add yours to it. Other steps take a report as final only by its row in the index. Done when the marks are written.
 
    ```markdown
    # Research
@@ -118,18 +94,26 @@ It changes a report only by a dated note at its end. It reads the project's code
    |---|---|
    | YYYY-MM-DD | <what changed, such as "Added 01 to 03"> |
    ```
-6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: decide, or the step that asked for this research. End with:
+6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: decide, or the step that asked for this research. End in plain text, since a dialog would cover the summary: first a part per report, the comparison last, with its question, its TL;DR as the report has it, what is unverified or rests on one source, and what a missing tool would have added; for the report on the code, its TL;DR and what the read didn't read.
+
+   Then the block below. Where step 2 asked which topics to research, unless the user took only the code's read, its first line is your own read of the idea, from the whole research: whether to go on with it; else leave that line out. Research decides nothing, so the read binds nothing, picks no option, and no file holds it:
 
    ```
+   **My own read, which binds nothing:** <go, no-go, or go if …>, from <NN Fk>, <NN Fk> and <NN Fk>. It would change if <…>.
+
    **Research: done.**
    **Written:** <each report and the index, linked>.
+   **Chosen for you:** <each call the user didn't make, with its reason>, or nothing.
    **Open:** <the gaps that matter for the choice>, or nothing.
-   **Next:** <step>, with <skill>: <why, from the project's state>.
-   1. Start <skill> now (Recommended)
-   2. Stop here
+   **Next:** <step>, with `<skill>`: <why, from the project's state>.
+
+   Are you satisfied with this, and do we agree on it?
+   1. Yes: go on in a new session with `<skill>` (Recommended)
+   2. Yes: start it here
+   3. Not yet: say what to change
    ```
 
-   Offer only a skill whose `../<skill>/SKILL.md` exists, or say it isn't installed, with no option. Start it only at the user's word. Done when the user chose, or you said it isn't installed.
+   Offer only a skill whose `../<skill>/SKILL.md` exists; else say it isn't installed, and keep only "Yes" and "Not yet". "Not yet": make the change, or research further what the user names, run the script and write the rows again, and end with this reply again, saying what changed. Start `<skill>` here only at "2". Done when the reply ends.
 
 ## Stop
 

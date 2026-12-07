@@ -22,6 +22,6 @@ Status: `planned` · Estimate: <n> dev-days · Depends on: <story ids>, or — �
 | YYYY-MM-DD | Written by the concept step: P<k>.1 to P<k>.<n> |
 ````
 
-- **A proposal** is one of the step's own options, at most three in the plan. Its line reads "none, proposed", and the agreement names it, for the user to keep or drop. None goes in the MVP.
+- **A proposal** is one of the step's own options, at most three in the plan. Its line reads "none, proposed", and the closing reply names it, for the user to keep or drop. None goes in the MVP.
 - **A story moved here** keeps its id, such as `### M5 · …`, and is whole here.
 - **With no decision behind it,** the opening line reads "It rests on the idea alone."

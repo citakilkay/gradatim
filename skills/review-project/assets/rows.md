@@ -1,6 +1,6 @@
 # The review's rows
 
-*Read only by the review step, at the yes: the shapes of what it writes. The plan's shapes are concept's, and `check-plan`, `check-architecture` and `check-sprint` hold them.*
+*Read only by the review step, at its write: the shapes of what it writes. The plan's shapes are concept's, and `check-plan`, `check-architecture` and `check-sprint` hold them.*
 
 ## A story from a pick
 

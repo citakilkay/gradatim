@@ -41,6 +41,6 @@ None yet.
 
 - **The size** is the band the user gave, in senior dev-days, with its stretch. Words of the user's own are taken as said.
 - **The codes** are the first column of the architecture's modules table, one row each, with the module's name. A code stays once it is listed: a new module adds a row, and nothing takes one out.
-- **The sprints table** gets a row for a sprint only at the user's yes: ``| [sprint-<n>](sprint-<n>/README.md) | `open` | YYYY-MM-DD |``. Close sprint changes the Status to `closed YYYY-MM-DD`. A first draft has the header and no row.
-- **Reviews:** "None yet." until the review step's first yes. At each yes, the review step writes a row for its run, under the header `| Date | After | Report | Picks |`: the date, the last closed sprint as `sprint-<n>`, a link to its report in `../artifacts/`, and what each pick became. The row makes the report final, and the cycle reads the last row to tell when the next review is due.
-- **A line of the rules** changes only at the yes, and the change log says what changed.
+- **The sprints table** gets a row for a sprint only with the sprint's marks: ``| [sprint-<n>](sprint-<n>/README.md) | `open` | YYYY-MM-DD |``. Close sprint changes the Status to `closed YYYY-MM-DD`. A first draft has the header and no row.
+- **Reviews:** "None yet." until the review step's first run. Each run of the review step writes a row for it, with its marks, under the header `| Date | After | Report | Picks |`: the date, the last closed sprint as `sprint-<n>`, a link to its report in `../artifacts/`, and what each pick became. The row makes the report final, and the cycle reads the last row to tell when the next review is due.
+- **A line of the rules** changes only with a step's marks, and the change log says what changed.

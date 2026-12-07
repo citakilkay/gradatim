@@ -1,6 +1,6 @@
 # A deferred item
 
-*The template of a deferred item, `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md`: the day of the sprint's close, the origin and a short topic. The origin is the id of the task the close deferred, or `sprint-<n>` for work that the close's own check deferred. The close sprint step writes it at the yes, and names it in the task's log and the sprint's closing row by its file name, in backticks, never a link, since the file is deleted once a later task completes it. Its `Status:` line and its log are fixed, since new sprint and the sprints' check read them.*
+*The template of a deferred item, `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md`: the day of the sprint's close, the origin and a short topic. The origin is the id of the task the close deferred, or `sprint-<n>` for work that the close's own check deferred. The close sprint step writes it at its write, and names it in the task's log and the sprint's closing row by its file name, in backticks, never a link, since the file is deleted once a later task completes it. Its `Status:` line and its log are fixed, since new sprint and the sprints' check read them.*
 
 ````markdown
 Status: open

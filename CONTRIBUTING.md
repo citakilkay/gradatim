@@ -15,7 +15,7 @@ You need Node 20 or later and git. There is nothing to install: the scripts use 
 - **Claude Code:** in a scratch project, start `claude --plugin-dir <your clone>`, then run `/gradatim:hello`. A new session reads the folder again.
 - **OpenCode:** in a scratch project's `opencode.json`, list your clone's folder under `plugins`, as a path, then ask for the hello skill.
 
-`hello` checks the install, and runs the steps every skill shares: it asks you a question, hands one job to a subagent, asks for your agreement and names the next step.
+`hello` checks the install, and runs the steps every skill shares: it asks you a question, hands one job to a subagent, and ends with the question every step ends with, which names the next step.
 
 ## Before you open a pull request
 

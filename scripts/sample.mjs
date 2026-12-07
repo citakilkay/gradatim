@@ -39,16 +39,23 @@ export function parseSample(text) {
     if (isRule(cells)) continue;
     const row = Object.fromEntries(header.map((name, i) => [name, cells[i] ?? '']));
     const spans = (cell) => [...(cell ?? '').matchAll(/`([^`]+)`/g)].map((m) => m[1]);
-    if (section === 'The states')
+    if (section === 'The states') {
+      // "`existing`, in `shelf-server/`": the state below, and the folder that it and every state below it lie in (INI-2).
+      const from = /^([a-z0-9-]+), in ([\w.-]+?)\/?$/.exec(cellText(row.From ?? ''));
+      // "yes, in `shelf-server/` and `shelf-web/`": a repository in each folder, and none at the top (INI-2).
+      const repos = /^yes, in (.+)$/i.exec(cellText(row.Git ?? ''))?.[1].split(/,\s*|\s+and\s+/).map((name) => name.trim().replace(/\/+$/, '')).filter(Boolean) ?? null;
       states.set(cellText(row.State ?? ''), {
-        from: cellText(row.From ?? ''),
+        from: from ? from[1] : cellText(row.From ?? ''),
+        under: from ? from[2] : null,
         removes: spans(row.Removes),
         git: /^yes\b/i.test(cellText(row.Git ?? '')),
         // "yes, on `master`": the repository's base, where it isn't main, as in a project in progress.
         base: /^yes, on ([\w./-]+)$/i.exec(cellText(row.Git ?? ''))?.[1] ?? null,
+        repos,
         gitCell: cellText(row.Git ?? ''),
         lineNo: index + 1,
       });
+    }
   }
   return { states };
 }

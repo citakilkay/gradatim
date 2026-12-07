@@ -44,6 +44,24 @@ export function mapModelProblems(rows, kinds) {
   return problems;
 }
 
+// The kinds that a text hands off: each kind that a line names after "your host's map gives", up to the clause's end,
+// as in "the model your host's map gives a build, or a light build for a small step". The longest name is read
+// first, so that "light research" isn't read as research too.
+export function handedOffKinds(text, kinds) {
+  const found = new Set();
+  const longest = [...kinds].sort((a, b) => b.length - a.length);
+  for (const [, line] of unfencedLines(text))
+    for (const match of withoutCodeSpans(line).matchAll(/your host[’']s map gives ([^.;:]*)/gi)) {
+      let rest = match[1].toLowerCase();
+      for (const kind of longest)
+        if (rest.includes(kind)) {
+          found.add(kind);
+          rest = rest.split(kind).join(' ');
+        }
+    }
+  return found;
+}
+
 // What a skill's code span may not name (writing rule 12): a model, by its family or its id, a provider, or an
 // effort level. A bare "low", "medium" or "high" is also a severity or a confidence, as in close task's review
 // and research's report, so it counts only on a line that speaks of effort.

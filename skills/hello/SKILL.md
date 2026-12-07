@@ -6,11 +6,11 @@ license: MIT
 
 # Hello
 
-A check that Gradatim works in this host. One run reads the host's map, asks the user a question and hands a small job to a subagent. It also runs the three steps every Gradatim skill shares, Start, Agree and Next step, so it shows the contract on this host too.
+A check that Gradatim works in this host. One run reads the host's map, asks the user a question and hands a small job to a subagent. It also runs the two steps every Gradatim skill shares, Start, and Next step with its closing question, so it shows the contract on this host too.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** a question, a one-line job for a subagent, a ten-line report, the agreement and the next step. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** a question, a one-line job for a subagent, a ten-line report, and the closing question with the next step. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -46,26 +46,20 @@ It also reads the host's map and one of the method's own files. It writes nothin
    ```
 
    Done when the ten lines are shown.
-5. **Agree.** The report is the summary's one part. After it, ask in plain text, since a dialog would cover the report, and end your reply:
-
-   ```
-   Are you satisfied with this, and do we agree on it?
-   1. Yes, it's final (Recommended)
-   2. Not yet: read the other file
-   ```
-
-   On "not yet", go back to step 3 with the other file, then report and ask again. This check writes nothing, so it has no final marks. Done when the user said yes.
-6. **Next step.** The next step is always `method`, which tells where this folder's project stands. End with:
+5. **Next step.** The next step is always `method`, which tells where this folder's project stands. Below the report, end in plain text, since a dialog would cover it:
 
    ```
    **Hello: done.**
    **Written:** nothing.
    **Next:** method, with `method`: <why, from this folder>.
-   1. Start method now (Recommended)
-   2. Stop here
+
+   Are you satisfied with this, and do we agree on it?
+   1. Yes: go on in a new session with `method` (Recommended)
+   2. Yes: start it here
+   3. Not yet: read the other file
    ```
 
-   Start it only at the user's word. Done when the user chose.
+   On "Not yet", go back to step 3 with the other file, then report and end with this reply again. Start `method` here only at "2". Done when the reply ends.
 
 ## Stop
 

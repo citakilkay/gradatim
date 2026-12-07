@@ -13,7 +13,7 @@
 - **Links** go to an `#id` in the page, or to a full address. Name a project's document by its path in `<code>`: a published copy can't follow a relative link.
 - **A living page ends with its change log:** a "Change log" section with a Date and Change table. The overview is living, and so is a PR's explainer while its PR is open. A page made again keeps its rows and adds one. A review report has none.
 - **Its footer** names the step, the date, and the documents the page shows.
-- **Wrap only a page your step writes,** never a sealed one.
+- **Wrap only a page your step writes,** never one sealed before this run.
 
 ## Making one
 
@@ -25,8 +25,7 @@ Done when the wrap prints "no fault". Where a command is refused, give the user 
 ## Showing it
 
 - Give the file's path with the step's summary, and say to open it in a browser.
-- Where your host's map says it can publish, the agreement gains "Yes, and publish it: <what the map says publishing makes>", before "Not yet". It runs after the final marks, as a git write does. Publish the file as it is, under its `<title>`, and only at that yes.
-- The agreement then holds three options: final, publish and Not yet.
+- Where your host's map says it can publish, the closing reply gains a line, "**To publish it,** say so: <what the map says publishing makes>", not an option. Publish the file as it is, under its `<title>`, and only at the user's word.
 - **A PR's explainer** takes no such option. Where your host's map says it can publish, and no rule of the user's bars it, write it outside the project, in your host's scratch folder, and publish it once it is wrapped, with no question: its step gives the page's address, and the project keeps no file. Else it stays at its path in `docs/artifacts/`, on the pull request's branch, where its step writes the sprint's row; any other pull request gets none.
 
 ## Keeping it current

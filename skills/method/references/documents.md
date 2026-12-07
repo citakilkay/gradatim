@@ -40,15 +40,15 @@
 4. **Outside the map** are the project's own files, such as its code, its README, its CI and its changelog. Build task and close task write them, as the task's work, and release the version, as its runbook says. Demo writes only `.gitignore`. Gradatim never writes a `CLAUDE.md`.
 5. **"Read by"** names the steps that read a document besides its creator. A step that changes a document reads it too.
 6. **Dates** are written `YYYY-MM-DD`, and links are relative.
-7. **A "Changed by, and why" cell** names each step, then a colon and its reason, with " · " between them. Steps that share a reason are joined with "and".
-8. **A folder of Gradatim's own:** where the project's files hold its paths, `AGENTS.md` names one folder, such as `docs/gradatim/`, and each `docs/` path here stands for it.
+7. **A folder of Gradatim's own:** where the project's files hold its paths, `AGENTS.md` names one folder, such as `docs/gradatim/`, and each `docs/` path here stands for it.
+8. **Several repositories:** the main one holds every document, and its `AGENTS.md` names the others; each of them holds a short `AGENTS.md`, init's, that points to it. A file in another is written from the main, as `../<name>/…`, in backticks: a link there is outside the project.
 
 ## The kinds
 
 - **Living:** edited in place, each change logged, as "Logs" says below.
 - **Append-only:** nothing in it is rewritten; new entries and dated notes are added.
 - **Deleted at its end:** issues and deferred items, once resolved. Since they go away, no document links to one: name it by its file name, in backticks.
-- **A draft first:** a step's output is a draft until the user agrees to it. Until then the step may rewrite it, and other steps don't take it as final. The kind's rules hold from the agreement on, when its final marks are written. The plan is final once `AGENTS.md` links the concept. The architecture is final once the index lists its records. A sprint, or a review's report, is final once the sprint rules list it. A design is final once its task's Design row links it.
+- **Final with its marks:** a step writes its output, then its marks, then asks. Without its mark a document is a stopped run's draft, final for no other step. The kind's rules, sealing too, hold from the marks on, but for a change asked at the run's own closing question. The plan is final once `AGENTS.md` links the concept. The architecture is final once the index lists its records. A sprint, or a review's report, is final once the sprint rules list it. A design is final once its task's Design row links it.
 
 ## The lines other steps rely on
 
@@ -82,7 +82,7 @@ Other steps read or change these, and the checks read several:
 - **The decisions index** lists each decision in a table with the columns Decision, Title, Record and Status. A decision is final once it has a row there.
 - **A forward note** goes under a decision that a later one replaces, in its own file: `> **Replaced by D<n>, YYYY-MM-DD.** <one sentence> (<a link to the new record>).` Decide, architecture and the change write it.
 - **A release's entry** opens `## <version> · YYYY-MM-DD`, and its **Holds:** line names the tasks it ships; a rollback is a note under it, `> **Rolled back, YYYY-MM-DD.** …`.
-- **A demo walkthrough** opens `// Gradatim demo: draft`, then `// Gradatim demo: final, YYYY-MM-DD` from the yes; git ignores its `.webm`.
+- **A demo walkthrough** opens `// Gradatim demo: draft`, then `// Gradatim demo: final, YYYY-MM-DD` once recorded; git ignores its `.webm`.
 - **`AGENTS.md`** holds this line: "The documents flow top-down: Concept → MVP and phases → Architecture → Sprints → Tasks."
 
 ## The hierarchy
@@ -147,7 +147,6 @@ The tiers, top first:
 
 - A sealed document is neither rewritten nor added to, not even by a log row: it holds what was true at its close.
 - A later choice that conflicts with a sealed document is recorded above it: in a decision, and in the living documents. Work that the choice needs is a new task, or the task's that took the change.
-- The sprint's close checks with git that nothing sealed has changed since its seal, and puts back what has, at the user's word.
 
 ## The life of an issue
 

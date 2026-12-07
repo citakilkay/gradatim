@@ -1,6 +1,6 @@
 # The main concept
 
-*The template of `docs/MAIN_CONCEPT.md`, which the concept step creates. The idea moves into it word for word from `AGENTS.md`, whose "### The idea" leaves at the yes. Its opening line names the decisions it rests on, which `check-plan` reads. The document is living, so each change is logged at its end.*
+*The template of `docs/MAIN_CONCEPT.md`, which the concept step creates. The idea moves into it word for word from `AGENTS.md`, whose "### The idea" leaves as the step's last mark. Its opening line names the decisions it rests on, which `check-plan` reads. The document is living, so each change is logged at its end.*
 
 ````markdown
 # <Project> · The main concept

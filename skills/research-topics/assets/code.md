@@ -5,9 +5,9 @@
 ## The brief
 
 - **The question:** "What does the code already do?", for what the plan and the decisions start from, with the idea quoted from `AGENTS.md`.
-- **The paths,** each absolute: the project's folder, the report, the one file you write, this brief, the check's script, and the host's map.
+- **The paths,** each absolute: the project's folder, each other repository's where the project has several, the report, the one file you write, this brief, the check's script, and the host's map.
 - **The read:**
-  - list the project's files with git, as `git ls-files`, or the folder where git has none, and name the commit, as `git rev-parse --short HEAD`, or "with no commit";
+  - list the project's files with git, as `git ls-files`, or the folder where git has none, and name the commit, as `git rev-parse --short HEAD`, or "with no commit". In a project of several repositories, do so in each, and never list or open the files of the folder above them;
   - each feature the idea names is traced to a file and a line: what a user can do with it today, under "What it does";
   - the rest is mapped by module or folder, a line or two each: under "Stack and structure", with the stack from the manifests and the entry files;
   - the commands from the manifest's scripts and the README, and the tests by their files, under "Commands and tests";
@@ -30,7 +30,7 @@
 ````markdown
 # NN · What does the code already do?
 
-*Read YYYY-MM-DD at commit `<hash>`, for what the plan and the decisions start from. It decides nothing. Read: <n> files, <which, by folder>. Not read: <what, and why>, or nothing.*
+*Read YYYY-MM-DD at commit `<hash>`<, and `../<name>/` at commit `<hash>`, for each other repository>, for what the plan and the decisions start from. It decides nothing. Read: <n> files, <which, by folder>. Not read: <what, and why>, or nothing.*
 
 ## TL;DR
 
@@ -78,10 +78,10 @@
 
 ## The parts
 
-- **The header line:** the commit is the one the read saw, in backticks after "at commit", or "with no commit" where the repository has none. "Read:" names how many files and which; "Not read:" names what was left out and why, such as a secret file, a folder of built files, or a module a large project left for later, or reads "nothing".
+- **The header line:** the commit is the one the read saw, in backticks after "at commit", or "with no commit" where the repository has none; each other repository's follows, as "and `../<name>/` at commit `<hash>`". "Read:" names how many files and which; "Not read:" names what was left out and why, such as a secret file, a folder of built files, or a module a large project left for later, or reads "nothing".
 - **TL;DR:** three to five short bullets in plain words, for a reader who stops there: what a user can do with the code today and how it is built, the risk that matters most to a later step, and, in a bullet that opens "Half built:", what is started and not finished. Each ends with the findings it rests on.
 - **Findings:** numbered F1, F2… across the four sections, which stay in this order. A section with nothing to say holds one line of plain text, such as "Nothing is half built.", not a bullet. Every finding but an inference carries, on the line below it, the exact line from its file in double quotes, after `> `, then its source's number; where a quote leaves words out, mark the gap with "…". A finding of "What it does" says what a user does, not how the code does it.
 - **Confidence:** high where a line shows the whole of it; medium where it rests on one file or the code shows it only in part; low where the files disagree; "Confidence: inference" for a reading of your own, naming the findings it builds on.
-- **Sources:** numbered in the order they are first cited, each a path from the project's folder in backticks, never a link: the report is append-only, and a later task may move the file.
+- **Sources:** numbered in the order they are first cited, each a path from the project's folder in backticks, a file of another repository as `../<name>/<path>`, never a link: the report is append-only, and a later task may move the file.
 - **No options:** the code is what it is, and what to do with it is the decide step's.
 - **Notes:** the report is append-only once the index lists it. A later read of the code is a new report that replaces this one.

@@ -31,7 +31,7 @@
 **Use it well:**
 - One question per call; where a step asks in rounds, the round's questions in one call, as many as the map says a call takes. Each question stands alone, since the dialog can cover the chat.
 - Two to four options, the recommended one first. Some hosts take fewer, as the map says. The tool adds the user's own answer, so don't add an "Other" option.
-- To approve a long text, such as a design, show it in the chat and ask in plain text: a dialog would cover it.
+- For a closing reply or a long text, such as a design's part, show it in the chat and ask in plain text: a dialog would cover it.
 
 **Without it:** write the question in plain text, or the round's questions, each with its options numbered from 1. Mark the recommended one, and say that the user may answer in their own words. Then end your reply, and go on only when the user answers.
 
@@ -133,7 +133,7 @@ When the project's own rule, such as a hook in its settings, refuses a write or 
 
 **You have it when** your tool list has a tool that shows or publishes a file. Most hosts have none, and the map says what yours can do.
 
-**Use it well:** the file in the project is the source, and showing it is extra. Publishing sends the file to a service, so offer it, and do it only if the user says yes. Publish the file as it is. A step that makes an artifact offers it in its agreement, as [artifacts.md](artifacts.md#showing-it) says. The one exception is a pull request's explainer: draft PR publishes it as it opens the draft, unless a rule of the user's bars it.
+**Use it well:** the file in the project is the source, and showing it is extra. Publishing sends the file to a service, so offer it, and do it only if the user says yes. Publish the file as it is. A step that makes an artifact offers it in its closing reply, as [artifacts.md](artifacts.md#showing-it) says. The one exception is a pull request's explainer: draft PR publishes it as it opens the draft, unless a rule of the user's bars it.
 
 **Without it:** give the file's path, and say to open it in a browser.
 

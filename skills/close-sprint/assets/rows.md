@@ -1,6 +1,6 @@
 # The rows of a sprint's close
 
-*Read by the close sprint step at the yes: the exact rows and lines it writes, each at the end of its document's log. They are fixed, since other steps read them: new sprint reads the sprint's closing row for what the sprint taught, and the sprints' check holds the statuses that go with them. Each date is today's, `YYYY-MM-DD`. An issue or a deferred item is named by its file name, in backticks, never linked, since the file is deleted at its end.*
+*Read by the close sprint step at its write: the exact rows and lines it writes, each at the end of its document's log. They are fixed, since other steps read them: new sprint reads the sprint's closing row for what the sprint taught, and the sprints' check holds the statuses that go with them. Each date is today's, `YYYY-MM-DD`. An issue or a deferred item is named by its file name, in backticks, never linked, since the file is deleted at its end.*
 
 ## A deferred task
 
@@ -20,11 +20,11 @@ The closing row, the last of the sprint's log:
 | YYYY-MM-DD | Closed by the close sprint step: <ids> `completed`; <ids> `completed-as-partial`; <each task `deferred`, with its item's file name, or with nothing carried>. Delivered: <the stories>, or no story. Check: <what was shown; what was deferred, by its item's file name; what was left, with the user's reason>, or none. Open: <each issue and item left `open`, by its file name>, or nothing. Taught: <the days that moved at the designs>; <the tasks added mid-sprint>; <a question that came back>; or nothing the logs show. |
 ```
 
-- **Taught** holds up to three things that the sprint's own logs show and that would change the next sprint, with what the user added at the agreement. Leave out a part the logs don't show.
+- **Taught** holds up to three things that the sprint's own logs show and that would change the next sprint, with what the user added at the closing question. Leave out a part the logs don't show.
 
 ## The sprint rules
 
-The sprint's row in the sprints table reads `closed YYYY-MM-DD`, as the README's Status does. The change log gains the first row below, and the second where the user agreed to change a rule, whose line in "The rules" is rewritten:
+The sprint's row in the sprints table reads `closed YYYY-MM-DD`, as the README's Status does. The change log gains the first row below, and the second where the close changed a rule, whose line in "The rules" is rewritten:
 
 ```
 | YYYY-MM-DD | Sprint <n> closed |

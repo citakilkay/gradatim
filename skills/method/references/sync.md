@@ -1,6 +1,6 @@
 # The sync
 
-*How a change reaches every document it made stale. Written by MTH-3 on 2026-11-05, and moved into the session by MTH-13 on 2026-11-29. Decide, architecture, close task and close sprint run it after their user's yes, and the steps that take a change, as [the change](change.md) says, for a change they took: close task before it seals its task, a step that takes a change before its own final marks, the others after theirs. [documents.md](documents.md) holds the documents, their kinds and the hierarchy it follows.*
+*How a change reaches every document it made stale. Written by MTH-3 on 2026-11-05, and moved into the session by MTH-13 on 2026-11-29. Decide, architecture, close task and close sprint run it as they write their output, and the steps that take a change, as [the change](change.md) says, for a change they took: close task before it seals its task, a step that takes a change before its own final marks, the others after theirs. [documents.md](documents.md) holds the documents, their kinds and the hierarchy it follows.*
 
 **A usual sync:** one search for the change's ids and terms, the hits read, one edit per document, and the check. Fewer for a small change, more when it reaches many tasks.
 

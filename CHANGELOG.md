@@ -4,6 +4,27 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-07
+
+### Added
+
+- A project of several repositories, such as a backend and a frontend in one folder: `init-project` asks which repository is the main one, writes its `AGENTS.md` there, and a short `AGENTS.md` in each other one that points to it, with nothing written above them and no `git init`. Every later step starts in the folder above them, or in any of them, and reads and writes the main one's documents.
+- `research-topics` reads the code of every repository in one report, with each repository's commit in its header and the other repositories' files as `../<name>/…`, whose quotes its check finds at that repository's commit.
+- `design-task` takes a change, a fix or new work that no task of the open sprint holds yet: at one yes it adds the task to the sprint and writes its design, then names `build-task` for it. Ask for it with the command or in your own words. Stopped before that yes, it writes nothing.
+
+### Changed
+
+- `design-task` offers the design of a task of about a day or less in one part, so such a task takes two answers where no main idea is open.
+- In a design, a build or a close, work unrelated to the task becomes a new task on the sprint's board at once, with no question, and the step goes on with its own task. In a build or a close, so does a change to the task that needs a new main idea or adds more than about a day. Your word wins either way.
+- `build-task` and `close-task`, asked for new work that no task holds, point to `design-task`.
+- `init-project`'s look opens only the agent files, the READMEs, the manifests, the documents under `docs/` and the host's own files, such as its hooks. Any other file it names by its path, and opens only at your word.
+- `build-task` commits in each repository a task changed, with the same message.
+- Every step writes its work first, then asks once, at its end: "Are you satisfied with this, and do we agree on it?", after what it wrote, what it chose for you, what is open, and the next step. "1" leaves the next step to a new session, recommended, "2" starts it here, and "Not yet" changes what was written, amending the step's commit while no push holds it. A push, a release or a published page still waits for your yes, and so does a commit under a rule of yours that asks first.
+- `design-task` still offers its design in parts, each approved in turn: the last part's yes, or "write it", writes the design, and the closing question follows.
+- `ship-release` still asks before it ships, and ends with the closing question once the release is out and checked, or rolled back.
+- `close-sprint` on the last task's open pull request commits its close, and pushes it at your yes.
+- `method` and `init-project` offer the next step in a new session first, and start it here only at "2".
+
 ## [1.3.1] - 2026-12-03
 
 ### Added

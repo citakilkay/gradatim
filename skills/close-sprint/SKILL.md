@@ -10,7 +10,7 @@ The eleventh step of Gradatim's cycle, and the last of the delivery loop. It clo
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the board, the tasks' last rows, the items and the seals, read; one question on the tasks left; one check in a subagent, with a question on what it couldn't show; the agreement; and at the yes the rows, the statuses, the items, the stories and the progress, the sync, and one commit. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the board, the tasks' last rows, the items and the seals, read; one question on the tasks left; one check in a subagent, with a question on what it couldn't show; the rows, the statuses, the items, the stories and the progress, the sync, and one commit; the closing question, whose yes pushes it to a task's open pull request. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -35,15 +35,15 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, changes |
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads, creates, changes |
 
-It deletes an issue or a deferred item at its end, as the map says. It runs the project's gate, in the check, and writes none of the project's own files, and no `CLAUDE.md`. The map's other documents change only through [the sync](../method/references/sync.md), at the yes. It never changes a sealed document: one that differs from its seal is put back as it was sealed, at the user's word.
+It deletes an issue or a deferred item at its end, as the map says. It runs the project's gate, in the check, and writes none of the project's own files, and no `CLAUDE.md`. The map's other documents change only through [the sync](../method/references/sync.md), at its write. It never changes a sealed document: one that differs from its seal is put back as it was sealed, at the user's word.
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · close sprint**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If `AGENTS.md` has no line "The documents flow top-down: …", this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark that a sprint has run long, answer what they did say, then say in a line what it would write, and wait for the yes. The open sprint is the one `docs/sprints/README.md` lists `open`; with none, stop. Nothing is written before the agreement's yes, but for a seal put back at the user's word: a close that stops leaves the project as it was, but for what it put back.
-   - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs wins: where one bars git writes, make none, and the final message shows the commands. Otherwise settle where the commit will go, by reading alone, since a fetch or a switch is a write, and this step makes none before the yes:
+1. **Start.** Open each reply with the line `**Gradatim · close sprint**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark that a sprint has run long, answer what they did say, then say in a line what it would write, and wait for the yes. The open sprint is the one `docs/sprints/README.md` lists `open`; with none, stop. Nothing is written before the Write step, but for a seal put back at the user's word: a close that stops leaves the project as it was, but for what it put back.
+   - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs wins: where one bars git writes, make none, and the final message shows the commands. Otherwise settle where the commit will go, by reading alone, since a fetch or a switch is a write, and this step makes none before its Write step:
      - **the base,** where the sprint's tasks are built on it, as the development cycle's Branch line or their start rows say. It is never pushed;
-     - **the branch HEAD is on,** where tasks go through pull requests, HEAD is on the last task's branch, and `gh pr list --head <branch> --json url,state` lists its pull request open. The commit is pushed, so that the sprint's last pull request carries the close;
-     - **a branch of its own,** `close-sprint-<n>`, where tasks go through pull requests, in every other case: HEAD on the base, that pull request merged or closed, or a command that can't tell. It is made at the yes, and not pushed.
+     - **the branch HEAD is on,** where tasks go through pull requests, HEAD is on the last task's branch, and `gh pr list --head <branch> --json url,state` lists its pull request open. The commit is pushed at the closing yes, so that the sprint's last pull request carries the close;
+     - **a branch of its own,** `close-sprint-<n>`, where tasks go through pull requests, in every other case: HEAD on the base, that pull request merged or closed, or a command that can't tell. It is made at the write, and not pushed.
 
    [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the sprint is known, and where the commit goes, or that a rule of the user's bars it.
 2. **Gate.** Read the sprint's README, with its board and its log; each task's header, criteria and last rows; the issues and the deferred items; and the sprint rules. Then run, in this order:
@@ -53,7 +53,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
    node <this skill's folder>/../method/scripts/check-design.mjs <the project's folder>
    ```
 
-   The first checks with git that no sealed document has changed since its seal. A seal that no commit holds yet is a note there: the agreement names it, and the close's commit holds it from then on. The second runs the sprints' and the documents' checks too: a fault it names goes in the agreement, with the step that clears it. Then ask what applies, each in a reply of its own, in this order:
+   The first checks with git that no sealed document has changed since its seal. A seal that no commit holds yet is a note there: the closing reply names it, and the close's commit holds it from then on. The second runs the sprints' and the documents' checks too: a fault it names goes in the closing reply, with the step that clears it. Then ask what applies, each in a reply of its own, in this order:
    - **A sealed document that changed.** After the script's lines, which name each document and its seal's commit:
 
      ```
@@ -90,46 +90,30 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
      3. Leave them: say why, and the sprint's closing row keeps your reason
      ```
 
-     On 1, each gets an item at the yes, whose origin is `sprint-<n>`. On 2, stop, as "Stop" says.
+     On 1, each gets an item at the write, whose origin is `sprint-<n>`. On 2, stop, as "Stop" says.
 
    Done when each change is shown, deferred, or left at the user's word.
-4. **Agree.** Show the summary in one reply, in five parts:
-   - **The tasks:** each closed, deferred with what its item carries, or dropped;
-   - **The check:** each change shown, deferred, or left with the user's reason;
-   - **The items and issues:** each item to write; each file to delete, since the task that took it is `completed`; each to set back to `open`; and each left as it is, since no task took it;
-   - **The documents:** each story to mark `delivered`; the roadmap's Progress line; what the sprint taught, in up to three lines read from its logs, such as days that moved at the designs, tasks added mid-sprint and a question that came back; a rule of the sprints that this would change, with its new words; and the sync's list, the main documents: the concept, the MVP, the roadmap, the phases, the architecture, the runbook, `AGENTS.md` and the agent docs;
-   - **What the yes writes:** the marks below; each seal that no commit holds yet; and the commit, with its branch and whether it is pushed, or under a rule of the user's the commands they run.
+4. **Write.** With no question before it. What the sprint taught is up to three lines read from its logs, such as days that moved at the designs, tasks added mid-sprint and a question that came back, with a rule of the sprints that it changes, in its new words, as your call. A story is delivered when it is `planned`, a task of this sprint names it, and every task of this sprint that names it is `completed` or `completed-as-partial`, with no part of it waiting: a criterion moved to a task that isn't closed, or a split whose other part the sprint's Scope leaves for later. A setup task, whose Story is a milestone, delivers none.
 
-   A story is delivered when it is `planned`, a task of this sprint names it, and every task of this sprint that names it is `completed` or `completed-as-partial`, with no part of it waiting: a criterion moved to a task that isn't closed, or a split whose other part the sprint's Scope leaves for later. A setup task, whose Story is a milestone, delivers none.
-
-   Then ask in plain text, since a dialog would cover the summary, and end your reply:
-
-   ```
-   Are you satisfied with this, and do we agree on it?
-   1. Yes, it's final
-   2. Not yet: say what to change
-   ```
-
-   Make a change, show what changed, and ask again. A critical change the user adds is shown first, as the check shows one. On the yes, and only then, read [the rows](assets/rows.md), and write in this order:
+   Read [the rows](assets/rows.md), and write in this order:
    1. **The rows,** while the sprint is open: each deferred task's row in its log, and the sprint's closing row.
    2. **The check:** check-design again, and fix what it names.
-   3. **The statuses,** together: `deferred` in each such task's header and on the board; and `closed YYYY-MM-DD` in the README's header and in the rules' row, with the rules' change-log row, and a rule the user agreed to change. This seals the README, and each deferred task with its design.
+   3. **The statuses,** together: `deferred` in each such task's header and on the board; and `closed YYYY-MM-DD` in the README's header and in the rules' row, with the rules' change-log row, and a rule that what it taught changes. This seals the README, and each deferred task with its design.
    4. **The items:** each new one from [its template](assets/deferred-item.md); each file whose task is `completed`, deleted as a plain file, not by `git rm`; and each other taken file back to `Status: open`, with its row.
    5. **The plan:** `delivered` on each story's line, where the story sits whole, with a change-log row; and the roadmap's Progress line, with its row.
-   6. **The sync:** run [the sync](../method/references/sync.md) here for the closed sprint, with the main documents as its list. Keep its report as the sync wrote it.
+   6. **The sync:** run [the sync](../method/references/sync.md) here for the closed sprint, with the main documents as its list: the concept, the MVP, the roadmap, the phases, the architecture, the runbook, `AGENTS.md` and the agent docs. Keep its report as the sync wrote it.
    7. **The checks:** check-design once more, then `node <this skill's folder>/../method/scripts/check-plan.mjs <the project's folder>`, and fix what they name in a living document.
    8. **The commit,** last, so that it holds the rest, unless a rule of the user's bars git writes:
 
       ```
       git add <each path the close and the sync wrote, deleted or put back, and each final Gradatim document that no commit holds>
       git commit -m "<one or two sentences>"
-      git push origin <branch>
       ```
 
-      On a branch of its own, `git switch -c close-sprint-<n>` comes first. The push runs only on a task's branch whose pull request is open. Stage each path by name, a deleted file too: never the whole tree, or a pattern such as `*.md`. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. Under a rule that bars git writes, run none of them, and show them.
+      On a branch of its own, `git switch -c close-sprint-<n>` comes first. On a task's branch whose pull request is open, `git push origin <branch>` waits for the closing yes. Stage each path by name, a deleted file too: never the whole tree, or a pattern such as `*.md`. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. Under a rule that bars git writes, run none of them, and show them.
 
    Done when the marks are written, the checks end with "0 faults", and the commit is made or its commands shown.
-5. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End with:
+5. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End in plain text, since a dialog would cover the summary: first each change of the check, shown, deferred, or left with the user's reason; and what the sprint taught. Then:
 
    ```
    **Close sprint: done.**
@@ -137,15 +121,19 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
    **Items:** <each written, each deleted and each back to `open`, by its file name; each issue left open>, or none.
    **Delivered:** <the stories marked `delivered`>, or no story.
    <the sync's drift report, word for word as the sync wrote it, from "**Drift report**" on>
-   **Git:** <the commit's message, on `<branch>`, pushed or not>, or, under the user's rule, the commands to run.
-   **Open:** <what the check left, with the user's reason; a branch to push or a pull request to merge; each seal that no commit holds, which can't be checked until it is committed; what the report left for another step>, or nothing.
+   **Git:** <the commit's message, on `<branch>`, and its push, which waits for your yes, or none>, or, under the user's rule, the commands to run.
+   **Chosen for you:** <a rule of the sprints that the close changed, in its new words; each call the user didn't make>, or nothing.
+   **Open:** <what the check left, with the user's reason; a pull request to merge; each seal that no commit holds, which can't be checked until it is committed; what the report left for another step>, or nothing.
    **Review:** <due: two sprints have closed since the last review, or in all where none has run; or not due yet>.
    **Next:** <release, review or new sprint>, with `<its skill>`: <why>. <Each due step whose skill isn't installed, named so.>
-   1. Start `<the first due step's skill that is installed>` now (Recommended)
-   2. Stop here
+
+   Are you satisfied with this, and do we agree on it?
+   1. Yes: go on in a new session with `<the first due step's skill that is installed>` (Recommended)
+   2. Yes: start it here
+   3. Not yet: say what to change
    ```
 
-   Start it only at the user's word. Done when the user chose.
+   Where the push waits, options 1 and 2 read "Yes: push `<branch>`, and go on in a new session with `<skill>` (Recommended)" and "Yes: push it, and start `<skill>` here", and the yes pushes before anything else. With none installed, keep only "Yes" and "Not yet". "Not yet": make the change, a critical change the user adds shown first, as the check shows one; the sync where it reaches further; amend the commit while no push holds it; then the checks; and end with this reply again, saying what changed. Start the skill here only at "2". Done when the reply ends.
 
 ## Stop
 

@@ -1,6 +1,6 @@
 # Claude Code
 
-*The map from each capability in [capabilities.md](capabilities.md) to Claude Code's tools, against its docs. Checked on 2026-10-28, on version 2.1.301; the instruction file on 2026-11-02; the artifact on 2026-11-10, on 2.1.318; the browsers on 2026-11-08; a subagent's model on 2026-11-13, on 2.1.322; hooks on 2026-11-18; the fetch on 2026-11-29 and MCP servers on 2026-12-02, by runs on 2.1.332. Tried here.*
+*The map from each capability in [capabilities.md](capabilities.md) to Claude Code's tools, against its docs. Checked on 2026-10-28, on version 2.1.301; the instruction file on 2026-11-02; the artifact on 2026-11-10, on 2.1.318; the browsers on 2026-11-08; a subagent's model on 2026-11-13 and 2026-12-05, on 2.1.332; hooks on 2026-11-18; the fetch on 2026-11-29 and MCP servers on 2026-12-02, by runs on 2.1.332. Tried here.*
 
 | Capability | Tool | Notes |
 |---|---|---|
@@ -31,6 +31,7 @@ Ask for the kind's model on the call, by these names, and set no effort.
 On this host, keep these lines of every skill, whatever the model:
 - Open each reply with the heading line the skill's Start gives, such as `**Gradatim · hello**`, on a line of its own: nothing above it, and nothing after it on that line. It is the same on every reply, whatever step or tool you are on.
 - If you want to say what you found, say it before your last tool call. The message after it opens with the heading.
+- Copy the closing question word for word from its block.
 
 ## Calling Gradatim's skills
 

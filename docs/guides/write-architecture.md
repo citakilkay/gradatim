@@ -34,7 +34,7 @@
 | Runbook | `docs/RUNBOOK.md` | reads, creates, changes |
 | Agent docs | `docs/agents/<topic>.md` | reads, creates, changes |
 
-It also reads the project's own code and files, and changes none of them. It changes `AGENTS.md` and the index only at the yes, and in a decision session adds only a forward note. [The sync](../../skills/method/references/sync.md) changes what its own table lists. It writes nothing to git.
+It also reads the project's own code and files, and changes none of them. It changes `AGENTS.md` and the index only as its marks, and in a decision session adds only a forward note. [The sync](../../skills/method/references/sync.md) changes what its own table lists. It writes nothing to git.
 
 <!-- end of the generated block -->
 

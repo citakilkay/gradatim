@@ -36,6 +36,6 @@
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, changes |
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads, changes |
 
-It changes the plan, the overview and a module's Stories cell only for an added task's new story, and these, the rules, the items and the issues only at the yes. A change that an added task brings goes through [the change](../../skills/method/references/change.md), with its sync. It writes nothing to git.
+It changes the plan, the overview and a module's Stories cell only for an added task's new story, and these, the rules, the items and the issues only as its marks. A change that an added task brings goes through [the change](../../skills/method/references/change.md), with its sync. It writes nothing to git.
 
 <!-- end of the generated block -->

@@ -20,7 +20,7 @@
     - Nothing that relies on a host's own prompt.
     - Another model gets more guidance only where its run fails, in its host's map, so that the model Gradatim is made for doesn't pay for it.
     - The text is tried on Opus 5.5 on Claude Code, and, just in case, a few scenarios on DeepSeek Flash on OpenCode, as [the checklist](checklist.md)'s item 19 says.
-12. **A hand-off names its kind, and a skill names no model, effort or provider.** A step that hands work to a subagent says so with its kind, from [the capabilities](capabilities.md#hand-work-to-a-subagent)' table: "hand <the job> to a subagent, on the model your host's map gives <the kind>". The host's map gives each kind its model, so the choice changes in one place, and no call names an effort. Where no kind fits a job, name the nearest heavier one. A kind that Claude Code's map runs below Opus 5.5 is named only after a trial in the task's design: the same scenarios on both models, where the lower one misses nothing the other found, or the owner accepts what it missed (MTH-7). *Checked:* a model, a provider or an effort level in a code span anywhere in `skills/` but the maps, these rules and the checklist; and, in each skill's Steps and in the method's procedures, the sync, the quick start and the change, a line that hands work to a subagent names a kind.
+12. **A hand-off names its kind, and a skill names no model, effort or provider.** A step that hands work to a subagent says so with its kind, from [the capabilities](capabilities.md#hand-work-to-a-subagent)' table: "hand <the job> to a subagent, on the model your host's map gives <the kind>". The host's map gives each kind its model, so the choice changes in one place, and no call names an effort. Where no kind fits a job, name the nearest heavier one. A kind that Claude Code's map runs below Opus 5.5 is named only after a trial: the same job on both models, where the lower one misses nothing the other found, or the owner accepts what it missed (MTH-7, MTH-14). *Checked:* a model, a provider or an effort level in a code span anywhere in `skills/` but the maps, these rules and the checklist; and, in each skill's Steps and in the method's procedures, the sync, the quick start and the change, a line that hands work to a subagent names a kind.
 13. **Keep a `SKILL.md` small:** under 500 lines and 20,000 bytes, with the detail moved to `references/`. *Checked.*
 
 ## The skill file
@@ -34,13 +34,13 @@
     - The size line, as rule 28 says.
     - `## When to use`: the asks the skill answers, and the cases it doesn't, each with the skill to use instead.
     - `## Reads and writes`: a table with the columns Document, Path and Use. Use is `reads`, `creates` or `changes`, or two of them. Each path is a row of [documents.md](documents.md), and the skill creates or changes it only as that row lets its step. What the sync changes isn't listed, nor what a change does: each is a procedure of its own, [sync.md](sync.md) and [change.md](change.md), which a step that follows it links, and which lists what it may change. The project's own files, which documents.md's rule 4 gives some steps, go in a line under the table. *Checked.*
-    - `## Steps`, numbered: **Start** first; then the skill's own steps, each opening with its leading word in bold and ending on "Done when" or its exact output; then **Agree**; and **Next step** last.
+    - `## Steps`, numbered: **Start** first; then the skill's own steps, each opening with its leading word in bold and ending on "Done when" or its exact output, the last of them the one that writes the output final, **Write** by default; and **Next step** last.
     - `## Stop`: what makes the skill stop and say why, and the step that clears it.
     - `## Red flags`, only once a run has shown a model skipping a rule: a `| Thought | Instead |` table.
 18. **The fixed steps carry their rules in their own lines**, since a model reads the contract only for a detail, and a host may drop the files a run read. *Checked:* each step, and its links.
     - **Start** names the step, reads the map of the host it runs in, and checks the ask, the inputs and its own drafts. It links the capabilities and [the contract](contract.md), and [documents.md](documents.md) in a skill that writes documents, to read when a step needs a detail they hold.
-    - **Agree** names the summary's parts and the final marks, and asks. Every skill has it but `init-project` (N.2) and `method`, which writes nothing.
-    - **Next step** reads [cycle.md](cycle.md), except in `hello`, whose next step is always `method`, and carries the final message's shape.
+    - **The write** makes the output final, with no ask for leave before it: the output, its checks, its marks last, then its commit where the step commits.
+    - **Next step** reads [cycle.md](cycle.md), except in `hello`, whose next step is always `method`, and carries the closing reply's shape: what was written, what was chosen for the user, what is open, the next step, and the closing question, which every skill asks but `init-project` (N.2) and `method`, which writes nothing.
 19. **What a skill reads, and when.** Start reads only the host's map, about 1,500 tokens; before MTH-5 it read about 12,000, which every later call of the run carried. Any other read is one a step needs.
 
     | File | When |
@@ -55,7 +55,7 @@
 ## Style
 
 20. **Short sentences, one idea each.** Cut each sentence that changes nothing a model does. Models know the craft, so write what they can't guess: the method's names, paths and rules.
-21. **Lead with the word that matters.** A step opens with its leading word in bold, such as "**Agree.**". Call each thing by the method's word, the same one every time: step, document, draft, final mark, the agreement, sealed.
+21. **Lead with the word that matters.** A step opens with its leading word in bold, such as "**Write.**". Call each thing by the method's word, the same one every time: step, document, draft, final mark, the closing question, sealed.
 22. **Say what to do.** A prohibition puts the very thing it forbids in front of the model. Keep "never" for a hard line, and pair it with what to do instead. Use no capitals for emphasis.
 23. **Match the form to the failure.** An output with a fixed shape gets its exact template, in a code block. A rule that a model skips under pressure gets a red flag. A branch gets a condition the model can see, such as "if `AGENTS.md` has no order line".
 24. **End each step on a clear end:** "Done when …", or its exact output.

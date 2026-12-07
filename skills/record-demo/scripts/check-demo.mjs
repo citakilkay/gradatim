@@ -352,7 +352,7 @@ function checkWalkthrough(path, rel, fault, note, named = rel) {
   const text = readFileSync(path, 'utf8');
   const { mark, date } = markOf(text);
   if (!mark) fault(rel, 1, 'mark', `the first line is neither "${DRAFT_MARK}" nor "// Gradatim demo: final, YYYY-MM-DD"`);
-  else if (mark === 'draft') note(rel, 'a draft: its first line says draft, so a stopped run left it, or its agreement is still to come');
+  else if (mark === 'draft') note(rel, 'a draft: its first line says draft, so a stopped run left it');
   else if (!realDate(date)) fault(rel, 1, 'mark', `${date} isn't a date`);
   else if (name && date < name[1]) fault(rel, 1, 'mark', `final on ${date}, before ${name[1]}, the date in its name`);
   const parsed = spawnSync(process.execPath, ['--check', path], { encoding: 'utf8', windowsHide: true });

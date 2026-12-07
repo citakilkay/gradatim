@@ -10,13 +10,13 @@ The eighth step of Gradatim's cycle, and the second of the task loop. It builds 
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the task, its design and the code it touches, read; the task's branch or the base, and `in-progress`; the design's steps built (test first where a step's proof is a test), here or in subagents, as the task calls for; the project's checks, and each criterion's evidence; the agreement; and at the yes the evidence row, the closing row and one commit. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the task, its design and the code it touches, read; the task's branch or the base, and `in-progress`; the design's steps built (test first where a step's proof is a test), here or in subagents, as the task calls for; the project's checks, and each criterion's evidence; the evidence row, the closing row and one commit; the closing question. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
 - The user asks for Gradatim's build task step, or to build, implement or code a task of the open sprint, or the next one.
 - The user asks to go on with a build that stopped.
-- Not for a task with no design: that is `design-task`. Not for a task's close, its code review or the documents it made stale: that is `close-task`. Not for a new task, an urgent bug or work split off a task: that is `new-sprint`'s "add a task". Not for a change of the project's direction: that is `decide-direction`, or `write-architecture` for the stack and the modules. Not for a folder with no Gradatim project: that is `init-project`.
+- Not for a task with no design, or new work that no task holds: that is `design-task`. Not for a task's close, its code review or the documents it made stale: that is `close-task`. Not for a change of the project's direction: that is `decide-direction`, or `write-architecture` for the stack and the modules. Not for a folder with no Gradatim project: that is `init-project`.
 
 ## Reads and writes
 
@@ -35,15 +35,15 @@ It also reads the project's code, and any document the task or its design points
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · build task**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If `AGENTS.md` has no line "The documents flow top-down: …", this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on a task's size, answer what they did say, then say in a line what it would write, and wait for the yes. The open sprint is the one `docs/sprints/README.md` lists `open`; with none, stop.
+1. **Start.** Open each reply with the line `**Gradatim · build task**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on a task's size, answer what they did say, then say in a line what it would write, and wait for the yes. The open sprint is the one `docs/sprints/README.md` lists `open`; with none, stop.
    - **The task** is the one the user names, else the one `in-progress` on the board, else the next task: the first `to-do` task on the board whose dependencies are all `completed`. Stop, as "Stop" says, on a sealed task (`completed`, `completed-as-partial` or `deferred`), on a `to-do` task with no Design row, on a task whose log has a row that opens "Built by the build task step", and on an ask that changes the project's direction. Each stop and each question of this step comes before any write.
    - **A dependency** that isn't `completed` is a missing input: name it, with the step that clears it, and go on only at the user's word.
    - **An `in-progress` task without that row** is a build that stopped: ask first, as a question of its own, whether to go on from its log and its marked steps (recommended) or to build it again. Going on takes the branch its first row names, with `git switch <branch>`, and makes no new marks.
    - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs wins: where one bars git writes, make none, and the final message shows the commands, on the base or the branch the lines below give the task: `git switch -c <branch>` first, where it doesn't exist yet. Otherwise build the task:
-     - **on the base,** with no branch of its own, where the development cycle's Branch line says so, or where it names no rule and `AGENTS.md` says one developer works on the project: `git switch <the base>` where HEAD isn't on it. Make the task's branch all the same where the task calls for one, such as a large or risky change, and say why in the agreement;
+     - **on the base,** with no branch of its own, where the development cycle's Branch line says so, or where it names no rule and `AGENTS.md` says one developer works on the project: `git switch <the base>` where HEAD isn't on it. Make the task's branch all the same where the task calls for one, such as a large or risky change, and say why in the closing reply;
      - **else on its own branch,** `git switch -c <branch>`.
 
-     The development cycle names the base and the branch's name; without one, the base is the current branch, and the name is the task's file name without `.md`, in lower case. Where the base tracks a remote, bring it up to date first with `git pull --ff-only`. Where a dependency's work isn't on the base yet, since its pull request isn't merged, start from the dependency's branch, and say so in the agreement.
+     The development cycle names the base and the branch's name; without one, the base is the current branch, and the name is the task's file name without `.md`, in lower case. Where the base tracks a remote, bring it up to date first with `git pull --ff-only`. Where a dependency's work isn't on the base yet, since its pull request isn't merged, start from the dependency's branch, and say so in the closing reply.
    - **The marks:** `in-progress` in the task's header and on the board, and this row in the task's log and in the sprint's README. On the base, it ends "on `<the base>`, with no branch of its own." in place of the branch; under a rule that bars git writes, "with no branch, under the user's git rule.":
 
      ```
@@ -51,7 +51,7 @@ It also reads the project's code, and any document the task or its design points
      ```
 
    [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when HEAD is on the task's branch or the base, and `in-progress` is there, or the user chose.
-2. **Read.** Read the task file, its design and each issue its Takes names; the architecture's seams and data for the modules it touches, and its Testing part; any testing rule in `AGENTS.md`; the agent docs, the commands and the development cycle first; and the project's code where the task lands. A change the user asks for, or gives as an answer, against a decision, the design or the plan, is yours: follow [the change](../method/references/change.md), and stop, as "Stop" says, only on a change of direction. A design step whose work is an agent doc, the runbook or the architecture is close task's: build the rest, and say so in a log row. Done when the order of the work, and what will show each criterion, are known.
+2. **Read.** Read the task file, its design and each issue its Takes names; the architecture's seams and data for the modules it touches, and its Testing part; any testing rule in `AGENTS.md`; the agent docs, the commands and the development cycle first; and the project's code where the task lands. A change the user asks for, or gives as an answer, is yours or another task's, whatever a decision, the design or the plan says: follow [the change](../method/references/change.md), and stop, as "Stop" says, only on a change of direction. A design step whose work is an agent doc, the runbook or the architecture is close task's: build the rest, and say so in a log row. Done when the order of the work, and what will show each criterion, are known.
 3. **Build** the design's steps in order: here, or each in a subagent of its own, as suits this task. Before the first step, say which in one line of your reply: "**Where:** <here, or a subagent a step>, since <why>." To hand a step off, hand it to a subagent with [the brief](assets/brief.md), on the model your host's map gives a build, or a light build for a small step that isn't complex; here you ask the user, log, check and commit, and a subagent's question comes back to you to ask. A host with no subagents builds them here.
    - **The testing bar:** the user's own rule (`AGENTS.md` or chat) beats the task's design, which beats `docs/ARCHITECTURE.md`'s Testing part, which beats Gradatim's `light` default. A project rule in `AGENTS.md` wins over both `docs/ARCHITECTURE.md` and the design, even when the design asks for no new tests. **Test first** where a step's proof is a written test (a test that fails for the right reason, then the code that makes it pass): under `light`, logic that can break unseen (calculations, rules with edge cases, money, kept data, security and shared seams). Build then show for UI layout, copy, wiring, configuration and glue, with no new tests, unless the bar asks for them. Where a user rule leaves money, security or kept data unchecked, warn once and obey. Run the project's checks after each step. Make no git write on the way, such as a stash to show a test failing: the build's git writes are its branch, where it makes one, and its commit.
    - **Evidence before claims:** a step is done when its Done when holds in what you ran, never in what should work.
@@ -65,7 +65,7 @@ It also reads the project's code, and any document the task or its design points
      ```
 
    - **A point the design doesn't mention:** handle it, and log it.
-   - **A problem that needs thought, or a fix that reaches beyond the task,** which no criterion hangs on, such as a document that asks for what the design's decisions can't give: write it from [the template](assets/issue.md) to `docs/issues/YYYY-MM-DD-<ID>-<topic>.md`, name it in the task's log by its file name, in backticks, never a link, and go on with what doesn't depend on it. A line in the agreement alone is lost: new sprint and the close read the issues.
+   - **A problem that needs thought, or a fix that reaches beyond the task,** which no criterion hangs on, such as a document that asks for what the design's decisions can't give: write it from [the template](assets/issue.md) to `docs/issues/YYYY-MM-DD-<ID>-<topic>.md`, name it in the task's log by its file name, in backticks, never a link, and go on with what doesn't depend on it. A line in the closing reply alone is lost: new sprint and the close read the issues.
    - **Ask only** what the work can't go on without, or what only the user can give: their decisions, money or accounts, what a page shows, a criterion that can't be met as written, the scope or the days, a package the design doesn't name, and anything that can't be undone. One question per reply, in plain text or with your question tool: two to five lines on what you found and what the answer changes, then two to four options, numbered from 1, each on one line, the recommended one first with its reason, and the reply ends there. The options may include a new task, through new sprint's ["add a task"](../new-sprint/references/add-a-task.md), followed on its own, or a way to build it.
    - **After each step,** a row in the task's log:
 
@@ -74,43 +74,39 @@ It also reads the project's code, and any document the task or its design points
      ```
 
    Done when every step's Done when holds, or what is left is the user's question.
-4. **Check.** Run the project's gate, as its commands doc and development cycle name it, each command as it is written there. Show each criterion yourself, by the first that fits: a command's output; the app, started and stopped with `node <this skill's folder>/../method/scripts/app.mjs`, and a request to it; a browser you drive, the host's, an MCP server's or a throwaway check in the project's headless browser, a phone's screen and touch emulated where it names a phone, said so; what you wrote, read back. A criterion or design that names the user's own look, browser or phone is shown the same way. Make test accounts and data through the app or its seed, in a local or test database only, and one-off scripts outside the project, deleted after. Never read a secret into the chat, sign in as the user, deploy, push, use a production or paid service, or stop a process you didn't start. Only what nothing on the machine can show, such as their own account, production or a payment, is the user's: give it once, as numbered steps, each with what they should see, under `**Yours to check:**` in the summary, and wait for nothing; their word with the yes is its evidence, else the criterion stays open. Record what was opened and seen in the log and evidence rows, keeping no screenshot in the project. Run `node <this skill's folder>/../method/scripts/check-design.mjs <the project's folder>`, which runs the sprints' check too, and fix each fault it names. Done when each criterion has its evidence or is named open, and the check ends with "0 faults".
-5. **Agree.** Show the summary in one reply, in four parts: what was built, where, and why, each step with what shows its Done when, and each marked change; each criterion with its evidence, or what is open; what came up: each change, each issue by its file name, the user's answers, the calls you made, and what you noticed outside the task; and what the yes writes: each change's marks, the rows below, and the commit, with its branch and the documents it takes, or under a rule of the user's the commands they run. Each part says what you wrote, what you chose for the user, what is open, and what the yes will write. Then ask in plain text, since a dialog would cover the summary, and end your reply:
-
-   ```
-   Are you satisfied with this, and do we agree on it?
-   1. Yes, it's final
-   2. Not yet: say what to change
-   ```
-
-   Make a change, show what changed, and ask again. On the yes, and only then, write the final marks: each change's first, as the change says; then these two rows at the end of the task's log, with its status left `in-progress`. On the base, the second one says "on `<the base>`, with no branch of its own." in place of the branch; under a rule that bars git writes, it ends "with no branch, under the user's git rule. The close is next.":
+4. **Check.** Run the project's gate, as its commands doc and development cycle name it, each command as it is written there. Show each criterion yourself, by the first that fits: a command's output; the app, started and stopped with `node <this skill's folder>/../method/scripts/app.mjs`, and a request to it; a browser you drive, the host's, an MCP server's or a throwaway check in the project's headless browser, a phone's screen and touch emulated where it names a phone, said so; what you wrote, read back. A criterion or design that names the user's own look, browser or phone is shown the same way. Make test accounts and data through the app or its seed, in a local or test database only, and one-off scripts outside the project, deleted after. Never read a secret into the chat, sign in as the user, deploy, push, use a production or paid service, or stop a process you didn't start. Only what nothing on the machine can show, such as their own account, production or a payment, is the user's: give it once, as numbered steps, each with what they should see, under `**Yours to check:**` in the closing reply, and wait for nothing; their word at the closing question is its evidence, else the criterion stays open. Record what was opened and seen in the log and evidence rows, keeping no screenshot in the project. Run `node <this skill's folder>/../method/scripts/check-design.mjs <the project's folder>`, which runs the sprints' check too, and fix each fault it names. Done when each criterion has its evidence or is named open, and the check ends with "0 faults".
+5. **Write.** With no question before them, write the marks: each change's first, as the change says; then these two rows at the end of the task's log, with its status left `in-progress`. On the base, the second one says "on `<the base>`, with no branch of its own." in place of the branch; under a rule that bars git writes, it ends "with no branch, under the user's git rule. The close is next.":
 
    ```
    | YYYY-MM-DD | What shows each criterion, for the close: 1. <its evidence> · 2. <its evidence> · <…> |
    | YYYY-MM-DD | Built by the build task step, on branch `<branch>`. The close is next. |
    ```
 
-   Run the check again. Then, last, so that the commit holds them, unless a rule of the user's bars git writes:
+   Run the check again. Then, last, so that the commit holds them, unless a rule of the user's bars git writes, or asks first, which holds it for the closing yes:
 
    ```
    git add <each path the build wrote, and each final Gradatim document that no commit holds>
    git commit -m "<one or two sentences>"
    ```
 
-   Stage by path: each file the build wrote, or a folder that holds only files it wrote, and never the whole tree or a draft. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. Under a rule that bars git writes, run neither, and show them. Done when the rows are written, the check ends with "0 faults", and the commit is made or its commands shown.
-6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: close task, for this task. Before you write its options, check that `../close-task/SKILL.md` exists: where it doesn't, the Next line says that `close-task` isn't installed yet, and the message ends there, with no option. End with:
+   Stage by path: each file the build wrote, or a folder that holds only files it wrote, and never the whole tree or a draft. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. In a project of several repositories, commit in each that the task changed, with the same message. Under a rule that bars git writes, run neither, and show them. Done when the rows are written, the check ends with "0 faults", and the commit is made or its commands shown.
+6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: close task, for this task. End in plain text, since a dialog would cover the summary: first what was built, where, and why, each step with what shows its Done when, and each marked change; each criterion with its evidence, or what is open; and what came up: each change, each issue by its file name, the user's answers, the calls you made, and what you noticed outside the task. Then:
 
    ```
    **Build task: done.**
    **Written:** <the task file and the design, linked; each issue by its file name; the code's folders>.
    **Git:** <the commit's message, on `<branch>`>, or, under the user's rule, the commands to run.
+   <**Yours to check:** each step, numbered, with what you should see, where a criterion is yours>
    **Open:** <what is left>, or nothing.
    **Next:** close task, with `close-task`, for <the task>: <why>.
-   1. Start `close-task` now (Recommended)
-   2. Stop here
+
+   Are you satisfied with this, and do we agree on it?
+   1. Yes: go on in a new session with `close-task` (Recommended)
+   2. Yes: start it here
+   3. Not yet: say what to change
    ```
 
-   Offer only a skill whose `../<skill>/SKILL.md` exists, or say it isn't installed, with no option. Start it only at the user's word. Done when the user chose, or you said it isn't installed.
+   Offer only a skill whose `../<skill>/SKILL.md` exists; else say it isn't installed, and keep only "Yes" and "Not yet". Under a rule that asks first, options 1 and 2 open "Yes: commit it, and". "Not yet", or the user's word on what is theirs to check: make the change, with its rows, run the gate and the check again, amend the commit with `git commit --amend --no-edit` while git shows no push of it, and end with this reply again, saying what changed. Start `close-task` here only at "2". Done when the reply ends.
 
 ## Stop
 

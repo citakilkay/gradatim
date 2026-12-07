@@ -10,7 +10,7 @@ The fourteenth step of Gradatim's cycle, any time the project has a UI. It recor
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
-**A usual run:** the task's criteria or the stories delivered, and the app's pages, read; one walkthrough written, rehearsed and recorded by this skill's script, which serves the app and stops it; the agreement on the video; and at the yes the final mark and one commit. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
+**A usual run:** the task's criteria or the stories delivered, and the app's pages, read; one walkthrough written, rehearsed and recorded by this skill's script, which serves the app and stops it; the final mark and one commit; the closing question on the video. Make routine calls yourself, and ask only where a step says, or where two readings of the request would lead to different work.
 
 ## When to use
 
@@ -34,7 +34,7 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · demo**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If `AGENTS.md` has no line "The documents flow top-down: …", this folder holds no Gradatim project: stop, as "Stop" says. Stop too where the code serves no page yet. If the user didn't ask for this step, as with a question on what a page looks like, answer what they did say, then say in a line what it would record and write, and wait for the yes.
+1. **Start.** Open each reply with the line `**Gradatim · demo**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. Stop too where the code serves no page yet. If the user didn't ask for this step, as with a question on what a page looks like, answer what they did say, then say in a line what it would record and write, and wait for the yes.
    - **Ready:** run `node <this skill's folder>/scripts/demo.mjs ready <the project's folder>`. Where it prints "not ready", install nothing, and ask in plain text, ending your reply:
 
      ```
@@ -69,42 +69,29 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
    Done when the walkthrough holds no slot of the template.
 3. **Rehearse.** Run `node <this skill's folder>/scripts/demo.mjs rehearse <the walkthrough>`. A fault names the walkthrough's line and prints what the page shows: fix the walkthrough, never the app, and run it again. Done when it prints "rehearsed: no fault".
 4. **Record.** Run `node <this skill's folder>/scripts/demo.mjs record <the walkthrough>`. It serves the app, rehearses, records, stops the app, and prints the video's length, size, chapters, timeline and pace. It takes about a minute more than the demo, so give the command a timeout of five minutes. A fault is fixed as in Rehearse. Where its last line says the address still answers, tell the user. Done when it prints "recorded".
-5. **Agree.** Show the summary in one reply, in this shape:
-
-   ```
-   **The video:** `docs/demos/<file>.webm`, <m:ss>, <size> MB, <width> by <height>: on this machine only, since git ignores it. Open it in a browser to watch it.
-   **Its chapters:** <m:ss> <title> · …
-   **The walkthrough:** `docs/demos/<file>.mjs`, drawn from <the task's criteria | the stories delivered | your words>: a later demo records it again after the UI changes.
-   **What the yes writes:** its first line, `// Gradatim demo: final, YYYY-MM-DD`; then one commit, "<message>", of the walkthrough<, `.gitignore`><, and the final documents no commit holds yet>. Under your git rule: no commit, and the commands for you.
-   ```
-
-   Then ask in plain text, since a dialog would cover the summary, and end your reply:
-
-   ```
-   Are you satisfied with this, and do we agree on it?
-   1. Yes, it's final
-   2. Not yet: say what to change
-   ```
-
-   On "Not yet", change the walkthrough, rehearse and record it again over the draft, show what changed, and ask again. On the yes, and only then, in this order:
+5. **Final.** With no question before it, in this order:
    1. **The final mark:** the walkthrough's first line becomes `// Gradatim demo: final, YYYY-MM-DD`, with today's date. Then run `node <this skill's folder>/scripts/check-demo.mjs <the project's folder>` until it ends with "0 faults".
    2. **The commit:** `git add` each path by name: the walkthrough, `.gitignore` where you changed it, and the final Gradatim documents no commit holds yet, never the video. Then `git commit -m "<one or two sentences>"`. Under a rule of the user's that bars git writes, run none: show the commands as theirs.
 
    Done when the mark is written, and the commit made or shown.
-6. **Next step.** The step the user was on: the one that started this step, such as draft PR, which then finds the demo. Else take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state. Offer only a skill whose `../<skill>/SKILL.md` exists, or say it isn't installed, with no option. End with:
+6. **Next step.** The step the user was on: the one that started this step, such as draft PR, which then finds the demo. Else take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state. End in plain text, since a dialog would cover it:
 
    ```
    **Demo: done.**
-   **Recorded:** `docs/demos/<file>.webm`, <m:ss>, <size> MB: <the chapters>.
-   **Written:** `docs/demos/<file>.mjs`, final<; `.gitignore`'s line `docs/demos/*.webm`>.
+   **Recorded:** `docs/demos/<file>.webm`, <m:ss>, <size> MB, <width> by <height>. Open it in a browser to watch it.
+   **Its chapters:** <m:ss> <title> · …
+   **Written:** `docs/demos/<file>.mjs`, final, drawn from <the task's criteria | the stories delivered | your words><; `.gitignore`'s line `docs/demos/*.webm`>.
    **Git:** the commit "<message>" | under your rule, the commands to run.
    **The video** stays on this machine, out of git: drag it into a pull request's description on GitHub, where it plays, up to 10 MB on a free plan.
    **Next:** <the step you were on>, with `<skill>`: <why>.
-   1. Start `<skill>` now (Recommended)
-   2. Stop here
+
+   Are you satisfied with this, and do we agree on it?
+   1. Yes: go on in a new session with `<skill>` (Recommended)
+   2. Yes: start it here
+   3. Not yet: say what to change
    ```
 
-   Start it only at the user's word. Done when the user chose.
+   Offer only a skill whose `../<skill>/SKILL.md` exists; else say it isn't installed, and keep only "Yes" and "Not yet". "Not yet": change the walkthrough, rehearse and record it again, amend the commit with `git commit --amend --no-edit` while no push holds it, run the check, and end with this reply again, saying what changed. Start `<skill>` here only at "2". Done when the reply ends.
 
 ## Stop
 
@@ -124,6 +111,6 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
   | `AGENTS.md` has no line "The documents flow top-down: …" | init, with `init-project`: it sets the project up |
   | The code serves no page yet | the cycle's next step for the project's state |
   | The user sets Playwright up themselves | none: the commands are given, and the demo runs once they ran, so the reply has no option |
-  | The user stops at the agreement | the step they were on, else the cycle's next step; the draft stays |
+  | The user stops at a question | the step they were on, else the cycle's next step; a draft stays |
 
 In each, offer only a skill whose `../<skill>/SKILL.md` exists, or say it isn't installed, with no option.

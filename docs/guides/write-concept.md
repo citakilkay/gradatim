@@ -33,6 +33,6 @@
 | Overview | `docs/artifacts/NN-overview.html` | reads, creates, changes |
 | Architecture | `docs/ARCHITECTURE.md` | reads, changes |
 
-It also reads the project's own files that say what the project is, such as a README, and its code only through the report on it. It changes `AGENTS.md` only at the yes, and writes nothing to git.
+It also reads the project's own files that say what the project is, such as a README, and its code only through the report on it. It changes `AGENTS.md` only as its last mark, and writes nothing to git.
 
 <!-- end of the generated block -->

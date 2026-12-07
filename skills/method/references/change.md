@@ -2,11 +2,12 @@
 
 *How design task, build task, close task, new sprint's "add a task", review, concept and architecture take a change that comes up while they run, and which change goes to decide instead. Written by MTH-12 on 2026-11-24. Read it when a change comes up. [documents.md](documents.md) holds the records and their marks, and [the sync](sync.md) carries a change down.*
 
-**A usual change:** one search, a few lines in the reply, a mark, and the step goes on; at its yes, a note, the sync where it reaches further, and the checks.
+**A usual change:** one search, a few lines in the reply, a mark, and the step goes on; with its output, a note, the sync where it reaches further, and the checks.
 
 ## Whose it is
 
 - **A change of direction** is decide's, or architecture's for the stack and the modules: who the project is for, or what it is; more of the MVP's cut than a story or two; the stack replaced, such as its language or its framework; the modules redrawn. Write nothing, and stop with your step's reply, which says why in a line.
+- **Another task's:** in a design, a build or a close, work unrelated to your task; in a build or a close, also a change to it that needs a new main idea or adds more than about a day. Follow new sprint's ["add a task"](../../new-sprint/references/add-a-task.md) for it at once, with no question, and go on with your task: the new task is its mark.
 - **Any other change is yours,** whatever a decision, the plan or the architecture says: a decision's detail, a tool, a library, a CI job, one service for another, a seam between two modules, an open choice that the architecture pins to this task's story, one story added, dropped or reworded, and the task's scope, criteria or days. Say in a line why it is yours.
 - **The user's word wins** both ways, and so does a rule of theirs, in `AGENTS.md` or in the development cycle's "This project". The development cycle's other parts are the method's: where an older text there sends every changed choice to decide, this file holds.
 
@@ -14,10 +15,10 @@
 
 1. **Search** `docs/` and `AGENTS.md` once for the ids and the terms it touches, as the sync's way does.
 2. **Say it** at the top of the same reply, in two to five lines: what changes; each record it touches, by its id, and the documents and open tasks; and each sealed document it makes untrue, which stays as it is. Where a record's Over or Why argues against the change, say so once, with its id. Ask only where two readings of the user's words would lead to different work.
-3. **Mark it:** in a design, as one of the user's decisions; in a build, at once, as a departure under the step it changes, with a row in the task's log; in a close, as a departure, which its closing row names; elsewhere, in its agreement alone, since nothing is written before its yes.
-4. **Go on** from where you were. Your agreement shows each change again, with what the yes writes for it. A build that stops before its yes keeps the change in its log and its mark, for the next run's agreement.
+3. **Mark it:** in a design, as one of the user's decisions; in a build, at once, as a departure under the step it changes, with a row in the task's log; in a close, as a departure, which its closing row names; elsewhere, by its note, written with the output.
+4. **Go on** from where you were. Your closing reply names each change again, with what you wrote for it. A build that stops before its marks keeps the change in its log and its mark, for the next run.
 
-## At the yes
+## With the output
 
 Before your step's own marks, in this order:
 

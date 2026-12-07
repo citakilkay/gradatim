@@ -15,7 +15,7 @@
 
 - The user asks for Gradatim's build task step, or to build, implement or code a task of the open sprint, or the next one.
 - The user asks to go on with a build that stopped.
-- Not for a task with no design: that is [`design-task`](design-task.md). Not for a task's close, its code review or the documents it made stale: that is [`close-task`](close-task.md). Not for a new task, an urgent bug or work split off a task: that is [`new-sprint`](new-sprint.md)'s "add a task". Not for a change of the project's direction: that is [`decide-direction`](decide-direction.md), or [`write-architecture`](write-architecture.md) for the stack and the modules. Not for a folder with no Gradatim project: that is [`init-project`](init-project.md).
+- Not for a task with no design, or new work that no task holds: that is [`design-task`](design-task.md). Not for a task's close, its code review or the documents it made stale: that is [`close-task`](close-task.md). Not for a change of the project's direction: that is [`decide-direction`](decide-direction.md), or [`write-architecture`](write-architecture.md) for the stack and the modules. Not for a folder with no Gradatim project: that is [`init-project`](init-project.md).
 
 ## What it reads and writes
 

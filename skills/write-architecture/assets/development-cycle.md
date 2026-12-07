@@ -30,5 +30,5 @@ They flow top-down: the concept, the MVP and the phases, the architecture, the s
 - **Pull requests:** <for each task where a team works on the project, or for a task on a branch of its own; then draft first or not, who reviews, and the merge method>.
 ````
 
-- **The fourth part** comes from the project: the user's own rules if `AGENTS.md` or the code states them, else the step's proposal, listed in the agreement for the user to overturn. The proposal follows who works on the project, as `AGENTS.md` says.
+- **The fourth part** comes from the project: the user's own rules if `AGENTS.md` or the code states them, else the step's proposal, listed in the closing reply for the user to overturn. The proposal follows who works on the project, as `AGENTS.md` says.
 - **A concrete task id** stays out of the text, since the sync's check reads a task id as naming a task file. `<CODE>-<n>` is the form.

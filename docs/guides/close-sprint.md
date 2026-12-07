@@ -34,6 +34,6 @@
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, changes |
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads, creates, changes |
 
-It deletes an issue or a deferred item at its end, as the map says. It runs the project's gate, in the check, and writes none of the project's own files, and no `CLAUDE.md`. The map's other documents change only through [the sync](../../skills/method/references/sync.md), at the yes. It never changes a sealed document: one that differs from its seal is put back as it was sealed, at the user's word.
+It deletes an issue or a deferred item at its end, as the map says. It runs the project's gate, in the check, and writes none of the project's own files, and no `CLAUDE.md`. The map's other documents change only through [the sync](../../skills/method/references/sync.md), at its write. It never changes a sealed document: one that differs from its seal is put back as it was sealed, at the user's word.
 
 <!-- end of the generated block -->

@@ -47,6 +47,23 @@ const secretFile = (path) => {
   return SECRET.test(name) && !NO_SECRET.test(name);
 };
 const outsideProject = (path) => posix.isAbsolute(path) || win32.isAbsolute(path) || path.split(/[\\/]/).includes('..');
+// The project's other repositories that a report on the code read (INI-2): "and `../<name>/` at commit `<hash>`" in its
+// header, each beside the main one, with its own .git where a root is given. A source there is written from the
+// project's folder as `../<name>/<path>`, and its quotes are found at that repository's commit.
+const OTHER_COMMIT = /`\.\.\/([\w.-]+)\/?`\s+at commit `([0-9a-f]{7,40})`/gi;
+export function otherRepositories(header = '', root = null) {
+  const found = new Map();
+  for (const m of String(header ?? '').matchAll(OTHER_COMMIT)) if (!root || existsSync(join(root, '..', m[1], '.git'))) found.set(m[1], m[2]);
+  return found;
+}
+// The main repository's commit: the header's "at commit", with the other repositories' left out.
+const mainCommit = (header) => COMMIT.exec(String(header ?? '').replace(OTHER_COMMIT, ''))?.[1] ?? null;
+// A source in another repository that the header names: its name, its commit and its path there; or null.
+const inOther = (path, repos) => {
+  const m = /^\.\.\/([\w.-]+)\/(.+)$/.exec(String(path ?? '').replace(/\\/g, '/'));
+  return m && repos.has(m[1]) && !m[2].split('/').includes('..') ? { name: m[1], commit: repos.get(m[1]), path: m[2] } : null;
+};
+const OTHER_PATH = /^\.\.[\\/][\w.-]+[\\/]/;
 const MARKED_PART = 'Risks, watch-outs and trade-offs';
 const LABELS = /^- \*\*(Risk|Watch out|Trade-off):\*\*/;
 const CONFIDENCE = /Confidence: (high|medium|low|inference)\b/i;
@@ -221,7 +238,7 @@ function tldrProblems(report, { comparison }) {
 }
 
 export function shapeProblems(report, { folder, offline, code = false, final = false } = {}) {
-  if (code) return codeShapeProblems(report, { final });
+  if (code) return codeShapeProblems(report, { final, repos: otherRepositories(report.header, folder ? projectRootOf(join(folder, 'NN-the-code.md')) : null) });
   const problems = [];
   const comparison = isComparison(report);
   const expected = comparison ? COMPARISON_PARTS : REPORT_PARTS;
@@ -314,13 +331,13 @@ function codeQuotesOf(report, sources) {
   return quotes;
 }
 
-function codeShapeProblems(report, { final = false } = {}) {
+function codeShapeProblems(report, { final = false, repos = new Map() } = {}) {
   const problems = [];
   if (!/^#\s+\d{2,} · \S/.test(report.title)) problems.push(`the title isn't "# NN · What does the code already do?"`);
   if (!report.header) problems.push(`no header line in italics under the title`);
   else {
     if (!/decides nothing/i.test(report.header)) problems.push(`the header line doesn't say that the report decides nothing`);
-    if (!COMMIT.test(report.header) && !/\bno commit\b/i.test(report.header))
+    if (!mainCommit(report.header) && !/\bno commit\b/i.test(report.header))
       problems.push(`the header line names no commit, as "at commit \`<hash>\`", or "with no commit" where the repository has none`);
     if (!/\bRead:/.test(report.header)) problems.push(`the header line has no "Read:", which names the files the read covered`);
     if (!/\bNot read:/.test(report.header)) problems.push(`the header line has no "Not read:", which names what the read left out, or "nothing"`);
@@ -341,7 +358,12 @@ function codeShapeProblems(report, { final = false } = {}) {
   for (const index of sources.links) problems.push(`line ${index + 1}: a source of a report on the code is a path in backticks, such as \`src/app.js\`, not a link: a later task may move the file`);
   if (sources.size === 0 && sources.links.length === 0) problems.push(`"Sources" lists no "1. \`<path>\`" line`);
   for (const [number, source] of sources) {
-    if (outsideProject(source.path)) problems.push(`line ${source.index + 1}: source ${number}, \`${source.path}\`, is outside the project: give its path from the project's folder`);
+    if (outsideProject(source.path) && !inOther(source.path, repos))
+      problems.push(
+        OTHER_PATH.test(source.path)
+          ? `line ${source.index + 1}: source ${number}, \`${source.path}\`, is outside the project: a file of another repository needs that repository's commit in the header, as "and \`../<name>/\` at commit \`<hash>\`", and a git of its own beside this one`
+          : `line ${source.index + 1}: source ${number}, \`${source.path}\`, is outside the project: give its path from the project's folder`,
+      );
     else if (secretFile(source.path)) problems.push(`line ${source.index + 1}: source ${number}, \`${source.path}\`, is a secret file, which the read never opens or quotes`);
   }
   // A citation outside Sources, past the quoted code and the code spans, whose brackets cite nothing.
@@ -370,22 +392,26 @@ export function gitShow(root, commit, path) {
 // under the one its AGENTS.md names (MTH-11).
 function checkCode(file, report, { strict, show }) {
   const root = projectRootOf(file);
-  const commit = COMMIT.exec(report.header ?? '')?.[1] ?? null;
+  const commit = mainCommit(report.header);
+  const repos = otherRepositories(report.header, root);
   const sources = codeSourcesOf(report);
   const texts = new Map();
+  // A file of the project, or of another repository the header names, at its repository's commit and as it stands (INI-2).
   const textOf = (path) => {
     if (!texts.has(path)) {
+      const other = inOther(path, repos);
+      const [dir, rel, at] = other ? [join(root, '..', other.name), other.path, other.commit] : [root, path, commit];
       let now = null;
       try {
-        if (statSync(join(root, path)).isFile()) now = readFileSync(join(root, path), 'utf8');
+        if (statSync(join(dir, rel)).isFile()) now = readFileSync(join(dir, rel), 'utf8');
       } catch {}
-      texts.set(path, { atCommit: commit ? show(root, commit, path) : null, now });
+      texts.set(path, { atCommit: at ? show(dir, at, rel) : null, now, at });
     }
     return texts.get(path);
   };
   const result = { problems: [], notes: [], count: { found: 0, total: 0 } };
   const miss = (what) => (strict ? result.problems : result.notes).push(what);
-  const readable = (path) => path && !outsideProject(path) && !secretFile(path);
+  const readable = (path) => path && (!outsideProject(path) || inOther(path, repos)) && !secretFile(path);
   for (const source of sources.values()) {
     if (!readable(source.path)) continue;
     const { atCommit, now } = textOf(source.path);
@@ -393,7 +419,7 @@ function checkCode(file, report, { strict, show }) {
   }
   for (const q of codeQuotesOf(report, sources)) {
     if (!readable(q.path)) continue;
-    const { atCommit, now } = textOf(q.path);
+    const { atCommit, now, at } = textOf(q.path);
     if (atCommit === null && now === null) continue;
     result.count.total++;
     if ([atCommit, now].some((text) => text !== null && findQuote(q.quote, text))) {
@@ -401,7 +427,7 @@ function checkCode(file, report, { strict, show }) {
       continue;
     }
     const closest = closestSentence(q.quote, now ?? atCommit);
-    const where = commit && atCommit !== null ? `at commit ${commit}, nor as it stands` : 'as it stands';
+    const where = at && atCommit !== null ? `at commit ${at}, nor as it stands` : 'as it stands';
     miss(
       `line ${q.index + 1}: "${q.quote.slice(0, 160)}" isn't in \`${q.path}\`, ${where}. ${closest ? `Its closest line: "${closest.slice(0, 300)}". Copy the line as the file has it, or correct the finding.` : 'The file has no line close to it: correct the finding from the file.'}`,
     );

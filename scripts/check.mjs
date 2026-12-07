@@ -17,7 +17,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { HOST_READ_NAMES, parseSample } from './sample.mjs';
 import { linkPattern, linkTarget, relativeLinks, targetFault, unfencedLines, withoutCodeSpans } from '../skills/method/scripts/check-docs.mjs';
-import { handOffProblems, kindsIn, mapModelProblems, mapModels, modelWordsIn } from './models.mjs';
+import { handOffProblems, handedOffKinds, kindsIn, mapModelProblems, mapModels, modelWordsIn } from './models.mjs';
 import { RESEARCH_SERVERS, opencodeServerProblems, researchServerProblems } from './mcp.mjs';
 import { parseFrontmatter } from './frontmatter.mjs';
 import { GUIDES_DIR, guideProblems } from './guides.mjs';
@@ -448,7 +448,8 @@ for (const { lineNo, cells } of cycleTable?.body ?? []) {
 }
 
 // The steps a "Changed by, and why" cell names: the part of each " · " piece before its colon,
-// where steps are joined by "and" or commas (documents.md, rule 7). Other words, such as "the sync",
+// where steps are joined by "and" or commas: a cell names each step, then a colon and its reason, with " · " between
+// them, and steps that share a reason are joined with "and" (MTH-1; out of documents.md since INI-2). Other words, such as "the sync",
 // aren't steps and are left out.
 function changersOf(cell) {
   const named = new Set();
@@ -561,9 +562,10 @@ else {
 // Every skill follows the contract's shape (MTH-2's design, decision 16; writing-rules.md, rules
 // 14 to 18). Its name is in cycle.md's Skill column, unless it is method or hello. Its frontmatter
 // holds "license: MIT", and its description holds "Use when". Its sections come in the writing
-// rules' order. Its fixed steps, Start, Agree and Next step, are where they belong and link the
-// files they read. And each document in its "Reads and writes" table is one the map lets its step
-// create or change. Across skills/, no code span names another plugin's skill (I.5).
+// rules' order. Its fixed steps, Start and Next step, are where they belong and link the files they
+// read, and Next step ends with the closing question, but in init-project and method (MTH-17). And
+// each document in its "Reads and writes" table is one the map lets its step create or change.
+// Across skills/, no code span names another plugin's skill (I.5).
 const contractFile = join(referencesDir, 'contract.md');
 const CONTRACT_BYTES = 2000; // its hard lines only (MTH-5)
 const SIZE_LINE = '**A usual run:**'; // under the fixed line: a run's size, and when to check in (MTH-5)
@@ -574,6 +576,17 @@ const SKILL_SECTIONS = ['When to use', 'Reads and writes', 'Steps', 'Stop'];
 const LAST_SECTION = 'Red flags'; // only where a run showed a model skipping a rule
 const OWN_SKILLS = ['method', 'hello']; // the skills that run no step of the cycle
 const NO_AGREEMENT = ['init-project', 'method']; // init by N.2; method writes nothing
+// The question that ends a step's last reply, in the idea's words (MTH-17): a step writes its output final,
+// then asks it once, at the end of Next step, so no skill holds an **Agree.** step.
+const CLOSING_QUESTION = 'Are you satisfied with this, and do we agree on it?';
+// Where a step finds the project (INI-2): the sentence every step's Start holds word for word, but init's, which sets
+// the project up, method's and draft PR's, which go on where there is none, and hello's, which checks only for an
+// AGENTS.md; the template holds it too.
+const PROJECT_SENTENCE = "The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line \"The documents flow top-down: …\"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project:";
+const OWN_PROJECT_WORDING = ['init-project', 'method', 'draft-pr', 'hello'];
+const skillTemplate = join(referencesDir, '..', 'assets', 'skill-template.md');
+if (existsSync(skillTemplate) && !readFileSync(skillTemplate, 'utf8').includes(PROJECT_SENTENCE))
+  error(shown(skillTemplate), `Start doesn't say where the project's AGENTS.md is, word for word: "${PROJECT_SENTENCE} …" (INI-2)`);
 const USES = ['reads', 'creates', 'changes'];
 const OTHER_PLUGIN_SKILL = /^\/?([a-z0-9][a-z0-9-]*):[a-z0-9][a-z0-9-]*$/;
 
@@ -650,12 +663,23 @@ for (const skill of [...skillNames, ...testSkillNames]) {
   else
     for (const [target, what] of [[capabilitiesFile, 'capabilities.md'], [contractFile, 'contract.md']])
       if (!links(items[0]).has(target)) error(`${at}:${items[0].lineNo}`, `Start doesn't link ${what}, which it reads when a step needs it`);
+  if (leads[0] === 'Start' && !isTest && !OWN_PROJECT_WORDING.includes(skill) && !items[0].lines.join(' ').includes(PROJECT_SENTENCE))
+    error(`${at}:${items[0].lineNo}`, `Start doesn't say where the project's AGENTS.md is, word for word: "${PROJECT_SENTENCE} …" (INI-2)`);
   if (leads.at(-1) !== 'Next step') error(at, `the last step isn't **Next step.**`);
   else if (skill !== 'hello' && !links(items.at(-1)).has(cycleFile))
     error(`${at}:${items.at(-1).lineNo}`, `Next step doesn't link cycle.md, which gives the next step`);
   if (skill === 'init-project' && leads.includes('Agree'))
     error(at, `an **Agree.** step in init-project, the one step that asks for no agreement (N.2)`);
-  else if (!NO_AGREEMENT.includes(skill) && !isTest && !leads.includes('Agree')) error(at, `no **Agree.** step`);
+  else if (!NO_AGREEMENT.includes(skill) && !isTest) {
+    // Next step's lines, its code blocks with them, up to the next section.
+    const raw = readFileSync(file, 'utf8').split(/\r?\n/);
+    const tail = [];
+    if (leads.at(-1) === 'Next step') for (let k = items.at(-1).lineNo - 1; k < raw.length && !/^## /.test(raw[k]); k++) tail.push(raw[k]);
+    const closes = tail.join('\n').includes(CLOSING_QUESTION);
+    if (leads.includes('Agree'))
+      error(at, `an **Agree.** step: a step writes its output final, then asks once, at the end of Next step (MTH-17)`);
+    else if (!closes) error(at, `no closing question in Next step: "${CLOSING_QUESTION}" (MTH-17)`);
+  }
 
   // "Reads and writes": each path is a row of documents.md, which says who may create or change it.
   const table = tableIn(linesOf('Reads and writes'));
@@ -740,9 +764,13 @@ else {
     const where = `tests/sample/README.md:${state.lineNo}`;
     if (!existsSync(join(sampleRoot, name))) error(where, `the state "${name}" has no folder`);
     if (state.from !== 'empty' && !sample.states.has(state.from)) error(where, `the state "${name}" comes from "${state.from}", which isn't a state`);
-    // A Git cell says "yes", "no", or "yes, on `<base>`" for a repository whose base isn't main (MTH-11).
-    if (!/^(?:no|yes(?:, on [\w./-]+)?)$/i.test(state.gitCell ?? 'yes'))
-      error(where, `the state "${name}" has the Git cell "${state.gitCell}": it is "yes", "no", or "yes, on \`<base>\`"`);
+    // A Git cell says "yes", "no", or "yes, on `<base>`" for a repository whose base isn't main (MTH-11), or "yes, in
+    // `<a>/` and `<b>/`" for a repository in each folder and none at the top (INI-2).
+    if (!/^(?:no|yes(?:, on [\w./-]+|, in [\w.-]+\/?(?:(?:,\s*|\s+and\s+)[\w.-]+\/?)*)?)$/i.test(state.gitCell ?? 'yes'))
+      error(where, `the state "${name}" has the Git cell "${state.gitCell}": it is "yes", "no", "yes, on \`<base>\`" or "yes, in \`<a>/\` and \`<b>/\`"`);
+    // "From: `<state>`, in `<folder>/`" lays the states below in one of the state's own repositories (INI-2).
+    if (state.under && !(state.repos ?? []).includes(state.under))
+      error(where, `the state "${name}" lays "${state.from}" in ${state.under}/, which its Git cell doesn't name as a repository`);
   }
   for (const entry of readdirSync(sampleRoot, { withFileTypes: true }))
     if (entry.isDirectory() && !sample.states.has(entry.name))
@@ -790,6 +818,8 @@ for (const skill of runner ? [...skillNames, ...testSkillNames] : []) {
     const scenario = parseScenario(readFileSync(join(dir, name), 'utf8'));
     scenarioCount++;
     for (const problem of scenario.problems) error(where, problem);
+    // Each hidden test that a trial's key runs exists beside the scenario, in keys/<NN>/tests/ (MTH-14).
+    for (const problem of runner.keyFileProblems(scenario, join(dir, name))) error(where, problem);
     if (scenario.skill && scenario.skill !== skill) error(where, `names the skill "${scenario.skill}", in the folder of "${skill}"`);
     const base = scenario.state;
     if (base && base !== 'empty' && !sample.states.has(base)) error(where, `the state "${base}" isn't in tests/sample/README.md`);
@@ -838,6 +868,25 @@ else {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(cells[0])) error(where, `the date "${cells[0]}" isn't YYYY-MM-DD`);
       if (!/^(pass|fail at |void: )/.test(cells[4])) error(where, `the result "${cells[4]}" isn't pass, "fail at …" or "void: …"`);
     }
+  }
+}
+
+// The trials of a kind's model (MTH-14), where the trial's script is in the tree, as it isn't in the public one: its
+// table, tests/TRIALS.md, has one pick a kind, on the model Claude Code's map gives it; a kind that a step hands off
+// rests on a dated trial in the log, and any other says that no step hands it off; and each job's key is the key that
+// was frozen. The table's reader is the trial's own.
+const trialFile = join(root, 'scripts', 'trial.mjs');
+if (existsSync(trialFile)) {
+  const trialsTable = join(testsRoot, 'TRIALS.md');
+  if (!existsSync(trialsTable)) error('tests/TRIALS.md', `missing`);
+  else {
+    const trial = await import(pathToFileURL(trialFile).href);
+    const claudeMap = join(referencesDir, 'host-claude-code.md');
+    const handedOff = new Set();
+    for (const file of [...files.filter((file) => /^skills\/[^/]+\/SKILL\.md$/.test(file)), ...procedures].filter((file) => existsSync(join(root, file))))
+      for (const kind of handedOffKinds(readFileSync(join(root, file), 'utf8'), kinds)) handedOff.add(kind);
+    const rules = { mapRows: existsSync(claudeMap) ? mapModels(readFileSync(claudeMap, 'utf8')) : null, kinds, handedOff, jobs: trial.jobsIn() };
+    for (const problem of trial.trialProblems(readFileSync(trialsTable, 'utf8'), rules)) error('tests/TRIALS.md', problem);
   }
 }
 
