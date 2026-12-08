@@ -1,10 +1,10 @@
-// Sets one version in every manifest that has the key, turns the CHANGELOG's [Unreleased]
-// section into that version, and then runs the check.
+// Sets one version in every manifest that has the key and in the install guide's line for the check, turns the
+// CHANGELOG's [Unreleased] section into that version, and then runs the check.
 //
 // Usage, from anywhere in the repository:
 //   npm run bump -- <x.y.z>
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,11 +48,15 @@ edit('.claude-plugin/marketplace.json', (market) => {
   for (const entry of market.plugins ?? []) if (entry.name === pkg.name && 'version' in entry) entry.version = version;
 });
 
+// The install guide's line for the one check names the release's tag (MTH-10).
+const guide = join(root, 'docs', 'guides', 'install.md');
+if (existsSync(guide)) writeFileSync(guide, readFileSync(guide, 'utf8').replace(/(github:citakilkay\/gradatim#v)[0-9A-Za-z.+-]+/g, `$1${version}`));
+
 // The date where the owner is, not in UTC.
 const now = new Date();
 const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 writeFileSync(changelogFile, changelog.replace('## [Unreleased]', `## [Unreleased]\n\n## [${version}] - ${today}`));
 
-console.log(`Version ${version} is in the four manifests that carry one and in CHANGELOG.md. Checking:`);
+console.log(`Version ${version} is in the four manifests that carry one, in the install guide's line for the check and in CHANGELOG.md. Checking:`);
 const check = spawnSync(process.execPath, [join(root, 'scripts', 'check.mjs')], { stdio: 'inherit' });
 process.exitCode = check.status ?? 1;

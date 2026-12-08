@@ -21,8 +21,9 @@
 | Agent file | `AGENTS.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
 | Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
+| Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads |
 | Release record | `docs/RELEASES.md` | reads |
 
-It also looks at which of the map's documents exist. It writes nothing.
+It also looks at which of the map's documents exist, and reads git for a pull request's state, as last fetched, since a fetch is a write it doesn't make. It writes nothing.
 
 <!-- end of the generated block -->

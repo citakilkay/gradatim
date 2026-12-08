@@ -73,6 +73,27 @@ if (!KEBAB.test(name ?? '') || name.length > 64)
   error('package.json', `name "${name}" isn't 1 to 64 lowercase letters, digits and single hyphens`);
 if (!SEMVER.test(version ?? '')) error('package.json', `version "${version}" isn't a semantic version`);
 
+// The package's command (MTH-10): `gradatim check`, which a user or CI runs with npx from the GitHub tag, as the install
+// guide gives it. Its target is a script under skills/, which every host installs and npm ships, and it opens with the
+// line that makes it a command. No top-level bin/ folder: claude.ai and Cowork refuse a plugin that has one. The guide's
+// line names the tag of package.json's version, which `npm run bump` writes.
+const INSTALL_GUIDE = 'docs/guides/install.md';
+if (pkg.bin !== undefined) {
+  const commands = typeof pkg.bin === 'string' ? { [name]: pkg.bin } : pkg.bin;
+  if (!isObject(commands)) error('package.json', `bin isn't a path or an object of commands and paths`);
+  else
+    for (const [command, target] of Object.entries(commands)) {
+      const file = join(root, String(target));
+      if (!String(target).startsWith('skills/')) error('package.json', `bin "${command}" points at ${target}, outside skills/, which every host installs`);
+      else if (!existsSync(file)) error('package.json', `bin "${command}" points at ${target}, which doesn't exist`);
+      else if (!/^#!\/usr\/bin\/env node\r?\n/.test(readFileSync(file, 'utf8'))) error('package.json', `bin "${command}" points at ${target}, which doesn't open with "#!/usr/bin/env node"`);
+    }
+}
+if (existsSync(join(root, 'bin'))) error('bin/', 'a top-level bin/ folder, which claude.ai and Cowork refuse in a plugin');
+if (existsSync(join(root, INSTALL_GUIDE)))
+  for (const [, tag] of readFileSync(join(root, INSTALL_GUIDE), 'utf8').matchAll(/github:citakilkay\/gradatim#v([0-9A-Za-z.+-]+)/g))
+    if (tag !== version) error(INSTALL_GUIDE, `the check's line names v${tag}, not package.json's v${version}: npm run bump writes it`);
+
 // One name, one version and one license in every manifest that has the keys. Two descriptions: the root plugin.json
 // says package.json's, and Claude Code's manifest, which says it is a Claude Code plugin, gives its marketplace entry's.
 for (const [path, manifest] of [['plugin.json', agentPlugin], ['.claude-plugin/plugin.json', claudePlugin]]) {
@@ -766,8 +787,10 @@ else {
     if (state.from !== 'empty' && !sample.states.has(state.from)) error(where, `the state "${name}" comes from "${state.from}", which isn't a state`);
     // A Git cell says "yes", "no", or "yes, on `<base>`" for a repository whose base isn't main (MTH-11), or "yes, in
     // `<a>/` and `<b>/`" for a repository in each folder and none at the top (INI-2).
-    if (!/^(?:no|yes(?:, on [\w./-]+|, in [\w.-]+\/?(?:(?:,\s*|\s+and\s+)[\w.-]+\/?)*)?)$/i.test(state.gitCell ?? 'yes'))
-      error(where, `the state "${name}" has the Git cell "${state.gitCell}": it is "yes", "no", "yes, on \`<base>\`" or "yes, in \`<a>/\` and \`<b>/\`"`);
+    // "open" leaves the layer uncommitted on the branch HEAD is on, so no state comes from it (MTH-9).
+    if (!/^(?:no|open|yes(?:, on [\w./-]+|, in [\w.-]+\/?(?:(?:,\s*|\s+and\s+)[\w.-]+\/?)*)?)$/i.test(state.gitCell ?? 'yes'))
+      error(where, `the state "${name}" has the Git cell "${state.gitCell}": it is "yes", "no", "open", "yes, on \`<base>\`" or "yes, in \`<a>/\` and \`<b>/\`"`);
+    if (sample.states.get(state.from)?.open) error(where, `the state "${name}" comes from "${state.from}", which is open, left uncommitted, so no state comes from it`);
     // "From: `<state>`, in `<folder>/`" lays the states below in one of the state's own repositories (INI-2).
     if (state.under && !(state.repos ?? []).includes(state.under))
       error(where, `the state "${name}" lays "${state.from}" in ${state.under}/, which its Git cell doesn't name as a repository`);

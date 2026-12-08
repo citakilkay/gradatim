@@ -19,7 +19,7 @@
 | 13 | review | `review-project` | Ranks improvements to the architecture, the UX and the features in an artifact, with badges. The user's picks become stories | Suggested after two or three sprint closes | new sprint; decide or architecture for a pick that changes the direction | 10 |
 | 14 | demo | `record-demo` | Records a walkthrough of the feature the user asks for, or the whole UI | Any time the project has a UI | the step the user was on | Bonus |
 
-The last column is the step's number in the idea, which has two steps 8 and two steps 9.
+The last column is the step's number in the idea, where 8 and 9 come twice.
 
 ## The loops
 
@@ -54,10 +54,10 @@ At most one sprint is open at a time.
 
 Read the project's state from its documents, never from memory:
 - **The open sprint** is the one that `docs/sprints/README.md` lists as `open`. There is none before the first new sprint, nor between a sprint's close and the next one.
-- **The next task** is the first `to-do` task on the open sprint's board whose dependencies are all `completed`.
-- **A task under way** is `in-progress` on the board.
+- **The next task** is the first task on the open sprint's board whose file says `to-do`, with its dependencies all `completed`.
+- **A task under way** is `in-progress` in its file.
 - **A task built** is `in-progress`, with a row in its log that opens "Built by the build task step": close task comes next.
-- **A task closed** is `completed` or `completed-as-partial`: where a pull request is due, draft PR comes next until its sprint's log has a row with its pull request's link.
+- **A task closed** is `completed` or `completed-as-partial`: where a pull request is due, draft PR comes next until its pull request is up or merged, as [documents.md](documents.md) says.
 - **A pull request is due** as the development cycle's Pull requests line says, under a rule that bars git writes too. With no such line, it is due for each task but one developer's task built on the base, as `AGENTS.md` and its start row say.
 - **Something to ship:** a task of a closed sprint whose work users run, a setup task's too, which no release in `docs/RELEASES.md` holds yet. Release then comes before review and new sprint.
 - **A review is due** once two sprints have closed after the one that the last row of the Reviews in `docs/sprints/README.md` names, or since the first sprint if no review has run. Suggest it after two closes, and again after three.

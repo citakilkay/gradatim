@@ -25,7 +25,7 @@
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Architecture | `docs/ARCHITECTURE.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads, changes |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads, changes |
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, creates, changes |
@@ -38,4 +38,5 @@ It also reads the project's code, and any document the task or its design points
 
 - **Tests where they pay:** the build follows your project's testing bar (`AGENTS.md` rule first, then the task design, then `docs/ARCHITECTURE.md`'s `Testing` section, then `light` by default). Steps whose proof is a written test are built test first (seen to fail for the right reason, then made to pass); UI layout, copy, wiring, configuration and glue are built then shown without new tests.
 - **Showing UI and logic without a test runner:** under a light bar, a UI criterion is shown in a browser the build drives itself, with a phone's screen emulated where the criterion names a phone, and what was opened and seen logged in the task file, with no screenshot kept in the project. It hands you only what nothing on your machine can show, such as your own account, production or a payment, once, under "Yours to check" in its summary. Where a rule needs a check and the project has no test runner, the build writes a small reusable script in the project's own language and wires it into the gate instead of installing a test framework without your word.
+- **Where a build starts:** from your base, brought up to date with origin without switching to it, even while the last pull request waits; what is open in the project, such as this task's design, comes along. It stacks on the branch you are on only where your base lacks what the task needs, such as the sprint's plan, a task, a decision or a dependency's work, and says so; once that branch is squash-merged, you rebase this one onto your base. On a team's first sprint, each task stacks this way until the plan's pull request is merged.
 - **Existing tests stay green:** every existing test in the project's gate still runs after each step and is never weakened or skipped. To require tests on every change (or set any custom rule), write your rule in `AGENTS.md`.

@@ -20,12 +20,12 @@ The sprint finishes the MVP and opens phase 1, across four modules: the app shel
 
 ## Board
 
-| Task | Title | Story | Depends on | Days | Status |
-|---|---|---|---|---|---|
-| [APP-2](APP-2-service-worker-update.md) | Service worker serves the new shell offline after an update | M1 | — | 1 | `to-do` |
-| [COV-2](COV-2-stored-covers.md) | Covers stored on the device, with Open Library's word | M6, M9 | — | 1.25 | `to-do` |
-| [LKP-2](LKP-2-lookup-pacing.md) | Pace the lookups, back off on 429, and show a waiting lookup | M4 | — | 1 | `to-do` |
-| [SYN-1](SYN-1-sign-up-and-sign-in.md) | Sign up and sign in | P1.2 | APP-2 | 2 | `to-do` |
+| Task | Title | Story | Depends on | Days |
+|---|---|---|---|---|
+| [APP-2](APP-2-service-worker-update.md) | Service worker serves the new shell offline after an update | M1 | — | 1 |
+| [COV-2](COV-2-stored-covers.md) | Covers stored on the device, with Open Library's word | M6, M9 | — | 1.25 |
+| [LKP-2](LKP-2-lookup-pacing.md) | Pace the lookups, back off on 429, and show a waiting lookup | M4 | — | 1 |
+| [SYN-1](SYN-1-sign-up-and-sign-in.md) | Sign up and sign in | P1.2 | APP-2 | 2 |
 
 ## Log
 

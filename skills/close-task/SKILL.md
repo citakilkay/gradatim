@@ -25,7 +25,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Architecture | `docs/ARCHITECTURE.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads, changes |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads, changes |
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads |
@@ -35,7 +35,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
 ## Steps
 
 1. **Start.** Open each reply with the line `**Gradatim · close task**`, the reply to the user's last answer too, and while you follow "add a task", with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark that a task looks done, answer what they did say, then say in a line what it would write, and wait for the yes. The open sprint is the one `docs/sprints/README.md` lists `open`; with none, stop.
-   - **The task** is the one the user names, else the `in-progress` task on the board whose log has a row that opens "Built by the build task step". Stop, as "Stop" says, on a sealed task (`completed`, `completed-as-partial` or `deferred`); on a build that stopped, whose log has a row that opens "Build started by the build task step" and none that opens "Built by the build task step"; on a task with neither row; and on an ask that changes the project's direction. Each stop and each question of this step comes before any write.
+   - **The task** is the one the user names, else the task on the board whose file says `in-progress`, with a row in its log that opens "Built by the build task step". Stop, as "Stop" says, on a sealed task (`completed`, `completed-as-partial` or `deferred`); on a build that stopped, whose log has a row that opens "Build started by the build task step" and none that opens "Built by the build task step"; on a task with neither row; and on an ask that changes the project's direction. Each stop and each question of this step comes before any write.
    - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs wins: where one bars git writes, make none, and the final message shows the commands, on the branch the development cycle's Branch line gives the task: `git switch -c <branch>` first, where it doesn't exist yet. Otherwise the close commits on the branch its "Build started" row names: the task's own branch, never the base, or the base where the row says the task has no branch of its own. Where HEAD isn't on it, `git switch <branch>`; where the task's own branch is gone, `git switch -c <branch>` at HEAD, and the closing reply says so.
 
    [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the task is known, and HEAD is on its branch, or a rule of the user's bars git writes.
@@ -88,11 +88,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
       ```
 
    3. **The check:** check-design again, while the task is open, and fix what it names.
-   4. **The status:** `completed` or `completed-as-partial`, in the task's header and on the board, which seals the task file and its design, and this row in the sprint's README:
-
-      ```
-      | YYYY-MM-DD | <ID> closed by the close task step: `<status>`. |
-      ```
+   4. **The status:** `completed` or `completed-as-partial`, in the task's header alone, which seals the task file and its design.
 
    5. **The check** once more, since a sealed file's faults are listed apart.
    6. **The commit,** last, so that it holds the rest, unless a rule of the user's bars git writes, or asks first, which holds it for the closing yes:

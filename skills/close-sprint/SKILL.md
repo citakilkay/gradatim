@@ -63,7 +63,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
      ```
 
      On 1, run the first command again with `--put-back` after the folder, which writes each sealed text back, and go on. On 2, stop, as "Stop" says.
-   - **A task that is built and not closed:** `in-progress`, with a row that opens "Built by the build task step". And **a closed task whose pull request is due,** as [the cycle](../method/references/cycle.md) says, with no row in the sprint's log that links it: a sealed README takes no row. Stop once for all of them, as "Stop" says, with its way on.
+   - **A task that is built and not closed:** `in-progress`, with a row that opens "Built by the build task step". And **a closed task whose pull request is due,** as [the cycle](../method/references/cycle.md) says, and isn't up or merged, as [the documents](../method/references/documents.md) say. Stop once for all of them, as "Stop" says, with its way on.
    - **The tasks left,** `to-do` or `in-progress`:
 
      ```
@@ -98,7 +98,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
    Read [the rows](assets/rows.md), and write in this order:
    1. **The rows,** while the sprint is open: each deferred task's row in its log, and the sprint's closing row.
    2. **The check:** check-design again, and fix what it names.
-   3. **The statuses,** together: `deferred` in each such task's header and on the board; and `closed YYYY-MM-DD` in the README's header and in the rules' row, with the rules' change-log row, and a rule that what it taught changes. This seals the README, and each deferred task with its design.
+   3. **The statuses,** together: `deferred` in each such task's header; and `closed YYYY-MM-DD` in the README's header and in the rules' row, with the rules' change-log row, and a rule that what it taught changes. This seals the README, and each deferred task with its design.
    4. **The items:** each new one from [its template](assets/deferred-item.md); each file whose task is `completed`, deleted as a plain file, not by `git rm`; and each other taken file back to `Status: open`, with its row.
    5. **The plan:** `delivered` on each story's line, where the story sits whole, with a change-log row; and the roadmap's Progress line, with its row.
    6. **The sync:** run [the sync](../method/references/sync.md) here for the closed sprint, with the main documents as its list: the concept, the MVP, the roadmap, the phases, the architecture, the runbook, `AGENTS.md` and the agent docs. Keep its report as the sync wrote it.
@@ -157,19 +157,19 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
   1. Start `new-sprint` now (Recommended)
   2. Stop here
   ```
-- If a task is built and not closed, or a closed task's pull request is due and not linked, write nothing, and reply, naming each such task:
+- If a task is built and not closed, or a closed task's pull request is due, and isn't up or merged, write nothing, and reply, naming each such task:
 
   ```
   **Gradatim · close sprint**
 
-  **Close sprint: stopped.** <ID> is built and not closed: <its last row>. <ID> is closed, and no row of the sprint's log links its pull request. Nothing was written.
-  **Next:** <close task, with `close-task`, or draft PR, with `draft-pr`>, for <the first of them>: <it seals the task, or it opens the pull request and writes its row>.
+  **Close sprint: stopped.** <ID> is built and not closed: <its last row>. <ID> is closed, and its pull request isn't up. Nothing was written.
+  **Next:** <close task, with `close-task`, or draft PR, with `draft-pr`>, for <the first of them>: <it seals the task, or it opens the pull request>.
   1. Start `<its skill>` now (Recommended)
   2. Go on without it
   3. Stop here
   ```
 
-  On 2, go on with the gate: a built task then counts among the tasks left, and a pull request with no row stays so, named in the final message's Open.
+  On 2, go on with the gate: a built task then counts among the tasks left, and a pull request that isn't up stays so, named in the final message's Open.
 - If the user keeps the sprint open, at a changed seal, the tasks left or the check, write nothing, and reply:
 
   ```

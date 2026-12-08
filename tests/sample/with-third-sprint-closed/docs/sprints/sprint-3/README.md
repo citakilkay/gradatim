@@ -19,18 +19,14 @@ The sprint takes the review's pick, M10, and security headers for the hosting, a
 
 ## Board
 
-| Task | Title | Story | Depends on | Days | Status |
-|---|---|---|---|---|---|
-| [BOK-4](BOK-4-add-a-book-offline.md) | Add a book with the network off | M10 | — | 0.25 | `completed` |
-| [OPS-3](OPS-3-security-headers.md) | Security headers on every page | the MVP | — | 0.5 | `completed` |
+| Task | Title | Story | Depends on | Days |
+|---|---|---|---|---|
+| [BOK-4](BOK-4-add-a-book-offline.md) | Add a book with the network off | M10 | — | 0.25 |
+| [OPS-3](OPS-3-security-headers.md) | Security headers on every page | the MVP | — | 0.5 |
 
 ## Log
 
 | Date | Event |
 |---|---|
 | 2026-11-14 | Opened by the new sprint step: BOK-4, OPS-3, 0.75 dev-days, at the user's word |
-| 2026-11-14 | Build started by the build task step, on `main`, with no branch of its own. |
-| 2026-11-14 | BOK-4 closed by the close task step: `completed`. |
-| 2026-11-14 | Build started by the build task step, on `main`, with no branch of its own. |
-| 2026-11-14 | OPS-3 closed by the close task step: `completed`. |
 | 2026-11-14 | Closed by the close sprint step: BOK-4, OPS-3 `completed`. Delivered: M10. Check: the gate passed on the sprint's final state, its Playwright tests at a desktop's and a phone's width; M10 shown by `e2e/add-book-offline.test.ts`, and the headers by `src/lib/security-headers.test.ts`, which reads `static/_headers`. Open: `2026-11-09-OPS-2-preview-footer-pr-number.md`, `2026-11-11-BOK-2-manual-details.md`, `2026-11-11-COV-1-stored-covers.md` and `2026-11-11-LKP-1-open-library-lookup.md`. Taught: a sprint of two small tasks closed in a day, so a short sprint before a release works where the user wants one. |

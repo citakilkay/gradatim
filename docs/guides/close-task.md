@@ -24,7 +24,7 @@
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Architecture | `docs/ARCHITECTURE.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads, changes |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads, changes |
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads |

@@ -1,6 +1,6 @@
 # Installing Gradatim
 
-What you need, how to install, update and remove Gradatim on each of its five hosts, how to call a skill there, and what to do when something goes wrong.
+What you need, how to install, update and remove Gradatim on each of its five hosts, how to call a skill there, how to check a project's documents yourself or in CI, and what to do when something goes wrong.
 
 ## What you need
 
@@ -109,6 +109,30 @@ Each skill's guide names it, such as `init-project` for the first step. On every
 | GitHub Copilot | In Copilot CLI, name the skill with a slash in your prompt: "Use the /init-project skill". `/skills info` shows which plugin a skill came from. In VS Code, the skills also appear as slash commands. Copilot may start a skill on its own when your prompt matches its description |
 | OpenCode | Ask for the skill by its name: "Use the init-project skill". OpenCode may also start one on its own from its description |
 | Cursor | Type `/` in the Agent chat and pick the skill, which then applies to that one message. Cursor may also start a skill on its own when its description fits the task |
+
+## Checking the documents yourself, or in CI
+
+Each sync runs one check of the project's documents: their links, ids, statuses and seals, and the checks of the plan, the architecture, the sprints and the designs, the release record and the demos, where those exist. You can run it yourself in the project's folder, with git and Node 20 or later:
+
+```sh
+npx --yes "github:citakilkay/gradatim#v1.4.1" check
+```
+
+It prints each fault as `<path>:<line>  <kind>  <what>`, then the faults of sealed documents, which no step changes, then its notes, and a last line that names what it checked and ends with the number of faults. It exits with 0 when it finds no fault, 1 when it finds one, and 2 in a folder that holds no Gradatim project, such as the folder above a project's repositories. Name a project's folder after `check` to check one elsewhere. It writes nothing, and reads nothing from the network once it is downloaded.
+
+In a project's CI, such as a GitHub Actions job:
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+- uses: actions/setup-node@v4
+  with:
+    node-version: 20
+- run: npx --yes "github:citakilkay/gradatim#v1.4.1" check
+```
+
+`fetch-depth: 0` gives the check the whole history. A shallow clone makes the last commit every seal's, so a sealed document changed in an earlier commit would pass unseen. A project begun on an older version of Gradatim may list faults on its first run, in documents of an older shape: the step that owns each document fixes them.
 
 ## When something goes wrong
 

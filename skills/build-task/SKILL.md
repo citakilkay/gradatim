@@ -26,7 +26,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Architecture | `docs/ARCHITECTURE.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads, changes |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads, changes |
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, creates, changes |
@@ -36,15 +36,15 @@ It also reads the project's code, and any document the task or its design points
 ## Steps
 
 1. **Start.** Open each reply with the line `**Gradatim · build task**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on a task's size, answer what they did say, then say in a line what it would write, and wait for the yes. The open sprint is the one `docs/sprints/README.md` lists `open`; with none, stop.
-   - **The task** is the one the user names, else the one `in-progress` on the board, else the next task: the first `to-do` task on the board whose dependencies are all `completed`. Stop, as "Stop" says, on a sealed task (`completed`, `completed-as-partial` or `deferred`), on a `to-do` task with no Design row, on a task whose log has a row that opens "Built by the build task step", and on an ask that changes the project's direction. Each stop and each question of this step comes before any write.
+   - **The task** is the one the user names, else the one whose file says `in-progress`, else the next task: the first task on the board whose file says `to-do`, with its dependencies all `completed`. Stop, as "Stop" says, on a sealed task (`completed`, `completed-as-partial` or `deferred`), on a `to-do` task with no Design row, on a task whose log has a row that opens "Built by the build task step", and on an ask that changes the project's direction. Each stop and each question of this step comes before any write.
    - **A dependency** that isn't `completed` is a missing input: name it, with the step that clears it, and go on only at the user's word.
    - **An `in-progress` task without that row** is a build that stopped: ask first, as a question of its own, whether to go on from its log and its marked steps (recommended) or to build it again. Going on takes the branch its first row names, with `git switch <branch>`, and makes no new marks.
    - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs wins: where one bars git writes, make none, and the final message shows the commands, on the base or the branch the lines below give the task: `git switch -c <branch>` first, where it doesn't exist yet. Otherwise build the task:
      - **on the base,** with no branch of its own, where the development cycle's Branch line says so, or where it names no rule and `AGENTS.md` says one developer works on the project: `git switch <the base>` where HEAD isn't on it. Make the task's branch all the same where the task calls for one, such as a large or risky change, and say why in the closing reply;
-     - **else on its own branch,** `git switch -c <branch>`.
+     - **else on its own branch,** `git switch -c <branch> <its start>`.
 
-     The development cycle names the base and the branch's name; without one, the base is the current branch, and the name is the task's file name without `.md`, in lower case. Where the base tracks a remote, bring it up to date first with `git pull --ff-only`. Where a dependency's work isn't on the base yet, since its pull request isn't merged, start from the dependency's branch, and say so in the closing reply.
-   - **The marks:** `in-progress` in the task's header and on the board, and this row in the task's log and in the sprint's README. On the base, it ends "on `<the base>`, with no branch of its own." in place of the branch; under a rule that bars git writes, "with no branch, under the user's git rule.":
+     The development cycle names the base and the branch's name; without one, the base is the current branch, and the name is the task's file name without `.md`, in lower case. Where the base tracks a remote, run `git fetch origin`, then bring the base up to date without switching to it: `git fetch origin <the base>:<the base>`, or `git pull --ff-only` where HEAD is on it; where git refuses, since the base holds commits origin lacks, go on from the base as it is. The start is the base, even while another task's pull request waits: git takes what is open along. Start instead from the branch HEAD is on where its commits add what the base lacks beyond its own task's work, such as the sprint's plan, a task, a decision or this task's design; and from a dependency's branch where its work isn't on the base yet. Say so in the closing reply: once that branch is squash-merged, this one is rebased onto the base, at the user's word.
+   - **The marks:** `in-progress` in the task's header, and this row in its log. On the base, it ends "on `<the base>`, with no branch of its own." in place of the branch; under a rule that bars git writes, "with no branch, under the user's git rule.":
 
      ```
      | YYYY-MM-DD | Build started by the build task step, on branch `<branch>`. |
@@ -95,7 +95,7 @@ It also reads the project's code, and any document the task or its design points
    ```
    **Build task: done.**
    **Written:** <the task file and the design, linked; each issue by its file name; the code's folders>.
-   **Git:** <the commit's message, on `<branch>`>, or, under the user's rule, the commands to run.
+   **Git:** <the commit's message, on `<branch>`, from `<its start>`>, or, under the user's rule, the commands to run.
    <**Yours to check:** each step, numbered, with what you should see, where a criterion is yours>
    **Open:** <what is left>, or nothing.
    **Next:** close task, with `close-task`, for <the task>: <why>.

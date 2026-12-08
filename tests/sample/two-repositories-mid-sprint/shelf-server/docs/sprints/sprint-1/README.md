@@ -17,13 +17,12 @@ The sprint opens small, with the first change that the phone page in `shelf-web`
 
 ## Board
 
-| Task | Title | Story | Depends on | Days | Status |
-|---|---|---|---|---|---|
-| [WEB-1](WEB-1-the-day-each-book-was-added.md) | The day each book was added | M2 | — | 0.5 | `to-do` |
+| Task | Title | Story | Depends on | Days |
+|---|---|---|---|---|
+| [WEB-1](WEB-1-the-day-each-book-was-added.md) | The day each book was added | M2 | — | 0.5 |
 
 ## Log
 
 | Date | Event |
 |---|---|
 | 2026-12-06 | Opened by the new sprint step: WEB-1, 0.5 dev-days |
-| 2026-12-06 | WEB-1 designed: [the design](../../plans/WEB-1-the-day-each-book-was-added-design.md), days unchanged |

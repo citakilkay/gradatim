@@ -12,7 +12,7 @@
   - the source, with its record's path: the decisions and what they replace, a change and its note or record, the closed task and the facts it added, or the closed sprint;
   - its list of documents to check, such as a task's "Documents to check on close";
   - from design task, build task or close task, that the task's file and design are its own: leave them, and report what in them is stale.
-- It asks the user nothing and runs no git command; a stale spot that needs a choice goes in the report, and your caller's commit holds the edits.
+- It asks the user nothing and writes nothing with git; a stale spot that needs a choice goes in the report, and your caller's commit holds the edits.
 
 ## What it may change
 
@@ -52,9 +52,9 @@ These documents only, and only while they are living. It creates and deletes non
 1. Read the source's record.
 2. Take the caller's list. Then search `docs/` and `AGENTS.md` once, for the source's ids, the ids it touches and the terms of what changed, and read each hit in its context.
 3. Go down the tiers from the highest document the change touches: the concept, the plan, the architecture with `AGENTS.md` and the agent docs, the open sprint, then the open tasks with their designs, issues and deferred items. Update each from the one above it, or leave it because it is still true. A fact a task added goes where facts of its kind live, such as a command in the agent docs.
-4. Run [the check](../scripts/check-docs.mjs): `node <the method's folder>/scripts/check-docs.mjs <the project's folder>`. Fix a fault that is clear and sits in a document you may change, such as a link to an issue, which becomes its file name in backticks. Report the rest.
+4. Run [the check](../scripts/check-project.mjs): `node <the method's folder>/scripts/check-project.mjs <the project's folder>`. Fix a fault that is clear and sits in a document you may change, such as a link to an issue, which becomes its file name in backticks. Report the rest.
 
-Done when the check shows no fault that your edits made, and the report is written.
+Done when the check shows no fault that your edits made, and the report is written. A project of an older shape may hold many faults from before: tell them apart by the lines `git diff` shows changed, a read, never by `git stash` or another git write, and treat those as step 4 says: fix the clear ones you may, and report the rest.
 
 ## The report
 

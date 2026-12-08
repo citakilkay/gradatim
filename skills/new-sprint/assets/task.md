@@ -1,6 +1,6 @@
 # The task file
 
-*The template of a task file, `docs/sprints/sprint-<n>/<ID>-<slug>.md`, which the new sprint step creates, and which design task brainstorms. Its title, its Parent line, its header rows and its parts are fixed, since `check-sprint` and the sync read them. It has no Estimate row: the board's Days column is the one place for that number. Design task adds the Design row to the header.*
+*The template of a task file, `docs/sprints/sprint-<n>/<ID>-<slug>.md`, which the new sprint step creates, and which design task brainstorms. Its title, its Parent line, its header rows and its parts are fixed, since `check-sprint` and the sync read them. It has no Estimate row: the board's Days column holds the plan's figure, and a design's log row says where it moved. Design task adds the Design row to the header.*
 
 ````markdown
 # <CODE>-<n> · <Title>

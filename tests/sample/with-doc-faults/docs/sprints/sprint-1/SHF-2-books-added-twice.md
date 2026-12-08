@@ -4,7 +4,7 @@ Parent: [sprint 1](README.md)
 
 | | |
 |---|---|
-| Status | `in-progress` |
+| Status | `to-do` |
 | Story | M2 |
 | Depends on | SHF-1, CAT-9 |
 | Takes | — |

@@ -38,4 +38,4 @@ Of the project's own files, it changes only the version, where the runbook bumps
 - **It follows the project's runbook,** which architecture writes: the version, the release's steps, and the check once the release is out.
 - **One yes covers it all:** the version's commit, the release's steps and the check. What needs your hands, such as a dashboard, a sign-in or a secret, stays yours, given as numbered steps, each with what you should see.
 - **It checks at the production address,** by the project's own browser tests where it has them, and rolls back at once, by the runbook, where a line of the check fails. The fix opens the next sprint.
-- **The record, `docs/RELEASES.md`, and the runbook's lesson** wait for the next step's commit, since a push now would deploy again.
+- **The record, `docs/RELEASES.md`, and the runbook's lesson** are committed on their own and not pushed where tasks are built on your base, since a push now would deploy again. Where tasks get branches, they stay uncommitted, and the next task's build takes them into its branch.

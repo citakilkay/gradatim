@@ -24,15 +24,16 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Agent file | `AGENTS.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
 | Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
+| Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads |
 | Release record | `docs/RELEASES.md` | reads |
 
-It also looks at which of the map's documents exist. It writes nothing.
+It also looks at which of the map's documents exist, and reads git for a pull request's state, as last fetched, since a fetch is a write it doesn't make. It writes nothing.
 
 ## Steps
 
 1. **Start.** Open each reply with the line `**Gradatim · method**`, with what you found below it. Read the map of the host you run in, `references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. Read [the cycle](references/cycle.md): its table and "Where the project stands" are what this skill works from. [The documents](references/documents.md), [the capabilities](references/capabilities.md) and [the contract](references/contract.md) hold details, such as the step that creates a document you found: read one when you need it. Done when you have read the cycle.
 2. **Answer** from the project's files, never from memory, in at most 12 lines:
-   - where it stands: what is done; what is open, such as a sprint, a task under way or a step's drafts; and what comes next. A missing document is no error: it shows where the project stands;
+   - where it stands: what is done; what is open, such as a sprint, a task under way, a closed task's pull request that is up and not merged, as git last fetched shows, or a step's drafts; and what comes next. A missing document is no error: it shows where the project stands;
    - with no `AGENTS.md` holding the line "The documents flow top-down: …": that there is no Gradatim project here, then the cycle's 14 steps, one a line;
    - asked what the method holds: that alone, from [the index](references/README.md), in at most eight lines in all, with no account of the project's state.
 
@@ -41,4 +42,4 @@ It also looks at which of the map's documents exist. It writes nothing.
 
 ## Stop
 
-- Where the documents disagree on the state, such as a task's status on the board and in its file, say which and where, and propose the step that owns the document. Change nothing.
+- Where the documents disagree on the state, such as a dependency on the board that names no task file, say which and where, and propose the step that owns the document. Change nothing.

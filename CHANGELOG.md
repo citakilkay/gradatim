@@ -4,6 +4,20 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-08
+
+### Added
+
+- One check of a project's documents, which you can run yourself or in CI with `npx --yes "github:citakilkay/gradatim#v<version>" check`, as the install guide shows. It runs every check the documents call for, prints each fault once and exits with 1 on a fault.
+
+### Changed
+
+- Each sync runs that one check: the checks of the plan, the architecture, the sprints and the designs, the release record and the demos too, beside the links, ids, statuses and seals. So a fault left in the plan or the architecture between steps shows at the next sync, which fixes it where it may and names the step for the rest.
+- A task's status is in its file alone. The sprint's board keeps the order, the stories, the dependencies and the plan's days, and its README's log only the sprint's own events: opened, a task added, closed. So two task branches merge with no conflict in Gradatim's documents. An older sprint's Status column stays, and no check reads it.
+- `draft-pr` writes no row: git shows a pull request's state, up once origin holds its branch and merged once your base holds the task's file closed. By hand, it ends on its closing question, with no ask for the link.
+- `build-task` starts from your base, brought up to date with origin without switching to it, even while the last pull request waits, and takes what is open along. It stacks only where your base lacks what the task needs, and leaves the rebase after a squash merge to you.
+- `ship-release` commits its record on its own, unpushed, where tasks are built on your base. Elsewhere the next task's build takes it into its branch.
+
 ## [1.4.0] - 2026-12-07
 
 ### Added

@@ -38,7 +38,7 @@
 
 ## Documents
 
-**With this design:** <what the yes writes: the Design row, a log row in the task and in the sprint's README, any criterion added or changed, and the days if they moved>.
+**With this design:** <what the yes writes: the Design row, a log row in the task with the days, and any criterion added or changed>.
 
 **At the close:** <the documents the build will make stale, such as the commands or the architecture's seams>.
 
@@ -59,5 +59,5 @@
 - **The user's decisions** are numbered 1, 2… and cited as "(decision 2)". A `D` and a number names a decision of the project's index, and the check reads it so.
 - **The steps:** each a `### k.` heading, two to six bullets of behaviour, and its **Done when:** with its proof. The build reads the code, and picks the files and the names.
 - **The criteria:** one row for each criterion of the task, and for each one the design adds. The yes writes the added ones into the task, marked.
-- **The estimate:** the figure that the board's Days hold once the yes writes it.
+- **The estimate:** the figure the build goes by. The board keeps the plan's Days, and close sprint reads a moved figure from here.
 - **Ids in the text** name only what has a file. An issue or a deferred item goes by its file name, in backticks, never a link, since the file is deleted later.

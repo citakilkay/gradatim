@@ -45,7 +45,7 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
 
      On 1, stop, as "Stop" says. On 2, write nothing: give numbered steps, each with what to show and how long to hold it, then go to Next step.
    - **Its drafts:** a walkthrough in `docs/demos/` whose first line is `// Gradatim demo: draft` is a stopped run's. Ask, with its name, whether to go on from it (Recommended), since its beats are written, or start over, and end your reply. Going on, rehearse and record it as it is, with no question on its data: a card's line plays as its beat's first caption.
-   - **What it shows:** the criteria of the task the user names, or of the one draft PR started this step for; else of the task closed last, by its sprint's log; else the stories the closed sprints delivered. The user's own words win. Ask nothing else before the recording but the data's question in Write.
+   - **What it shows:** the criteria of the task the user names, or of the one draft PR started this step for; else of the task closed last, by the closing rows in its sprint's task files; else the stories the closed sprints delivered. The user's own words win. Ask nothing else before the recording but the data's question in Write.
    - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs that bars git writes makes the commit theirs.
 
    [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when Playwright is ready, and what the demo shows is known.

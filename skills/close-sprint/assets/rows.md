@@ -20,7 +20,7 @@ The closing row, the last of the sprint's log:
 | YYYY-MM-DD | Closed by the close sprint step: <ids> `completed`; <ids> `completed-as-partial`; <each task `deferred`, with its item's file name, or with nothing carried>. Delivered: <the stories>, or no story. Check: <what was shown; what was deferred, by its item's file name; what was left, with the user's reason>, or none. Open: <each issue and item left `open`, by its file name>, or nothing. Taught: <the days that moved at the designs>; <the tasks added mid-sprint>; <a question that came back>; or nothing the logs show. |
 ```
 
-- **Taught** holds up to three things that the sprint's own logs show and that would change the next sprint, with what the user added at the closing question. Leave out a part the logs don't show.
+- **Taught** holds up to three things that the logs of the sprint and its tasks show, a design's moved days among them, and that would change the next sprint, with what the user added at the closing question. Leave out a part the logs don't show.
 
 ## The sprint rules
 

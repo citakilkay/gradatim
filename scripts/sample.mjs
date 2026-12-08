@@ -49,6 +49,9 @@ export function parseSample(text) {
         under: from ? from[2] : null,
         removes: spans(row.Removes),
         git: /^yes\b/i.test(cellText(row.Git ?? '')),
+        // "open": the layer is laid on the branch HEAD is on and left uncommitted, as a step's open writes are, so it
+        // tops its chain (MTH-9).
+        open: /^open$/i.test(cellText(row.Git ?? '')),
         // "yes, on `master`": the repository's base, where it isn't main, as in a project in progress.
         base: /^yes, on ([\w./-]+)$/i.exec(cellText(row.Git ?? ''))?.[1] ?? null,
         repos,

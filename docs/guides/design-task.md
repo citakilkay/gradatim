@@ -33,12 +33,12 @@
 | Architecture | `docs/ARCHITECTURE.md` | reads |
 | Release record | `docs/RELEASES.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads, changes |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads, changes |
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, creates, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads |
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads |
 
-It reads the project's code and changes none. It changes the task file and the sprint's README only as its marks, and writes new work's task, with any story it brings, through new sprint's "add a task". It runs no git command, not even one that only reads.
+It reads the project's code and changes none. It changes the task file only as its marks, and writes new work's task, with any story it brings, through new sprint's "add a task". It runs no git command, not even one that only reads.
 
 <!-- end of the generated block -->

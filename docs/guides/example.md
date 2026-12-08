@@ -40,7 +40,7 @@ Shelf is a made-up web app where a reader keeps track of their books: a reader a
 
 ## 10. Draft PR
 
-`draft-pr` opened OPS-1's pull request as a draft, with [an explainer page](../../tests/sample/after-draft-pr/docs/artifacts/02-pr-project-setup.html), and linked it in [the sprint's log](../../tests/sample/after-draft-pr/docs/sprints/sprint-1/README.md). On a host that publishes, the explainer is a page on claude.ai instead, and the project keeps no file of it.
+`draft-pr` opened OPS-1's pull request as a draft, with [an explainer page](../../tests/sample/after-draft-pr/docs/artifacts/02-pr-project-setup.html). It wrote no row in the sprint's log: git shows the pull request's state. On a host that publishes, the explainer is a page on claude.ai instead, and the project keeps no file of it.
 
 ## The later steps
 

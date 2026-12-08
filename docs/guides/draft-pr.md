@@ -24,22 +24,22 @@
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Architecture | `docs/ARCHITECTURE.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads, changes |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads |
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads |
 | PR explainer | `docs/artifacts/NN-pr-<topic>.html` | creates, changes |
 | Demo walkthrough | `docs/demos/YYYY-MM-DD-<topic>.mjs` | reads |
 | Demo | `docs/demos/YYYY-MM-DD-<topic>.webm` | reads |
 
-It also reads the task's commits, or those between the two branches, and their diff, and the project's own pull request template, where it has one. It writes in the project only for a closed task of the open sprint: the sprint's row, and the explainer where the host can't publish it, or a rule of the user's bars that. It writes none of the project's own files, and no `CLAUDE.md`.
+It also reads the task's commits, or those between the two branches, and their diff, and the project's own pull request template, where it has one. It writes in the project only the explainer, for a task that is due, where the host can't publish it, or a rule of the user's bars that. It writes none of the project's own files, and no `CLAUDE.md`.
 
 <!-- end of the generated block -->
 
 ## Good to know
 
 - **The explainer is published with no question** on a host that can publish, such as Claude Code. Only you see the page until you open it and share it, and the project keeps no file of it. A rule of yours against publishing keeps it in the project, in `docs/artifacts/`, but only for a closed task's pull request: any other gets none.
-- **A rule of yours that bars git writes** leaves the push and the draft to you: the step gives each command, the title and the description, and asks for the pull request's link.
+- **A rule of yours that bars git writes** leaves the push and the draft to you: the step gives each command, where to open the pull request, the title and the description, and ends on its closing question: Gradatim sees the pull request once origin holds the branch.
 - **For a change a user sees,** with no demo on the branch yet, it asks first whether to open the draft now or to record a demo with `record-demo`.
-- **Any two branches:** name them, as in "from footer-link into main", and the step opens the draft whatever the sprint's state, with a description from the commits and the diff. A task that isn't closed gets its draft too, with a line under "Risks", and is merged after its close. Where no row is due, it writes nothing in the project, and its closing question still lets you say what to change.
+- **Any two branches:** name them, as in "from footer-link into main", and the step opens the draft whatever the sprint's state, with a description from the commits and the diff. A task that isn't closed gets its draft too, with a line under "Risks", and is merged after its close. It writes nothing in the project but a kept explainer, and its closing question still lets you say what to change.
 - **A repository that Gradatim didn't set up:** call the step by its name, as `/gradatim:draft-pr` on Claude Code. It reads only git, GitHub and your rules, and writes nothing there. A plain "open a pull request" there stays your host's own.
-- **Its row in the sprint's log,** only for a closed task of the open sprint, rides with the next step's commit, so that the pull request's checks don't run a second time.
+- **No row in the sprint's log:** git shows a pull request's state. It is up once origin holds its branch, and merged once your base holds the task's file closed, as a squash merge leaves it. So the next task's build can start while the draft waits.

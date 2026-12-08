@@ -9,7 +9,8 @@
 // - its steps are "### k. …", numbered 1, 2, 3 …, each with its "**Done when:**";
 // - its criteria are a table whose Step cells name its steps and whose Shown by is filled, and once the
 //   design is final, the table has as many rows as the task has criteria;
-// - its estimate gives a figure in dev-days, and once the design is final, the board's Days;
+// - its estimate gives a figure in dev-days; the board keeps the plan's Days, which a moved figure leaves as
+//   they are (MTH-9);
 // - a task's Design row links the task's own design;
 // - the design names each file of its task's Takes in backticks;
 // - no slot "<…>" is left, and check-sprint's faults count, with check-docs' faults in docs/plans/.
@@ -25,7 +26,7 @@
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cellText, checkDocs, docsFolder, headerValue, inFolder, linkTarget, mapRows, projectFiles, relativeLinks, sealedDocuments, slotIn, tablesIn, unfencedLines } from './check-docs.mjs';
+import { cellText, checkDocs, docsFolder, headerValue, inFolder, linkTarget, mapRows, projectFiles, relativeLinks, sealedDocuments, slotIn, unfencedLines } from './check-docs.mjs';
 import { checkSprint, parse, rawHeader, under } from './check-sprint.mjs';
 
 const NEVER = /$^/;
@@ -56,7 +57,8 @@ function criteriaOf(text) {
   return lines.filter((raw) => /^[-*+]\s+\[[ xX]\]/.test(raw)).length || lines.filter((raw) => /^[-*+]\s/.test(raw)).length;
 }
 
-export function checkDesign(dir) {
+// docs: check-docs' result for the same folder, where the caller has it already, as check-project does.
+export function checkDesign(dir, { docs: given } = {}) {
   const root = resolve(dir);
   // Every path is under the folder AGENTS.md names for Gradatim's documents, docs by default (MTH-11).
   const folder = docsFolder(root);
@@ -85,17 +87,6 @@ export function checkDesign(dir) {
   result.counts.tasks = tasks.size;
   const designs = files.filter((f) => pattern('Design').test(f));
   result.counts.designs = designs.length;
-
-  // Each task's Days, from its sprint's board.
-  const days = new Map();
-  for (const file of files.filter((f) => pattern('Sprint README').test(f))) {
-    const board = tablesIn(read(file)).find((t) => t.header.includes('Task') && t.header.includes('Status'));
-    if (!board || !board.header.includes('Days')) continue;
-    for (const { cells } of board.rows) {
-      const id = /\b([A-Z]{3}-\d+)\b/.exec(cellText(cells[board.header.indexOf('Task')] ?? ''))?.[1];
-      if (id) days.set(id, cellText(cells[board.header.indexOf('Days')] ?? ''));
-    }
-  }
 
   // ---- The Design rows: each links its own task's design, which is then final -------------------
   const final = new Set();
@@ -187,19 +178,11 @@ export function checkDesign(dir) {
       }
     }
 
-    // The estimate: a figure in dev-days, and once final the board's Days.
+    // The estimate: a figure in dev-days. The board keeps the plan's Days (MTH-9).
     const estimate = part('The estimate');
     if (estimate) {
       const found = under(doc, estimate).lines.map(([n, raw]) => [n, FIGURE.exec(raw)?.[1]]).find(([, figure]) => figure !== undefined);
       if (!found) fault(file, estimate.line, 'estimate', 'it gives no figure: "<n> dev-days"');
-      else if (task) {
-        const board = days.get(task.id);
-        if (board && Number.isFinite(Number(board)) && Math.abs(Number(board) - Number(found[1])) > 1e-9) {
-          const what = `its estimate is ${found[1]} dev-days, and the board's Days say ${board}`;
-          if (isFinal) fault(file, found[0], 'estimate', `${what}: the yes moves the Days and the capacity with the estimate`);
-          else result.notes.push(`${file}: ${what}: the yes moves the Days and the capacity`);
-        }
-      }
     }
 
     // What the task takes, named in backticks.
@@ -221,7 +204,7 @@ export function checkDesign(dir) {
   }
 
   // ---- What check-sprint finds, and check-docs in docs/plans/ ------------------------------------
-  const docs = checkDocs(root);
+  const docs = given ?? checkDocs(root);
   const sprint = checkSprint(root, { docs });
   result.faults.push(...sprint.faults);
   result.sealedFaults.push(...sprint.sealedFaults);

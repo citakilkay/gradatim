@@ -36,7 +36,7 @@ Of the project's own files, it changes only the version, where the runbook bumps
 
 1. **Start.** Open each reply with the line `**Gradatim · release**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If `docs/RUNBOOK.md` is missing, or lacks one of `## Before a release`, `## A release`, `## The check` and `## A rollback`, stop. If the user didn't ask for this step, as with a remark on what production shows, answer what they did say, then say in a line what it would ship and that its push reaches production, and wait for the yes. Nothing is written before the ship's yes, and no git write runs: read origin with `git ls-remote --heads origin`, which changes nothing where a fetch would.
    - **What ships:** each `completed` or `completed-as-partial` task whose work users run, from any closed sprint, that no entry of `docs/RELEASES.md` holds; and the tasks of an entry that was rolled back, again. With nothing to ship, stop.
-   - **From where:** where tasks are built on the base, as the development cycle's Branch line or their start rows say, the base as it stands. Where they go through pull requests, the base as origin holds it; a sprint's pull request that isn't merged stops the release. Name each commit to ship that no closed task holds, such as a task built and not closed.
+   - **From where:** where tasks are built on the base, as the development cycle's Branch line or their start rows say, the base as it stands. Where they go through pull requests, the base as origin holds it; a sprint's pull request that isn't merged, as [the documents](../method/references/documents.md) say, stops the release. Name each commit to ship that no closed task holds, such as a task built and not closed.
    - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs that bars git writes makes the commit and the push theirs: write the version's files, and give them the commands.
 
    [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when what ships, and from where, is known.
@@ -81,7 +81,7 @@ Of the project's own files, it changes only the version, where the runbook bumps
       node <this skill's folder>/../method/scripts/check-architecture.mjs <the project's folder>
       ```
 
-      No commit and no push for these: a push now would deploy again, so the next step's commit takes them.
+      Then, where tasks are built on the base, commit these two files alone, staged by path, with a message of one sentence, and push nothing: a push now would deploy again, so the next push takes the commit. Where tasks get branches, leave them uncommitted: the next task's build takes them into its branch.
 
    Under a rule of the user's that bars git writes, run no git command: show the commit and the push as theirs, and wait for their word before the check. Done when the release is out and checked, or rolled back, and the record says so.
 4. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: after a rollback, new sprint, which puts the fix first; otherwise review where it is due, else new sprint. End in plain text:
@@ -90,7 +90,7 @@ Of the project's own files, it changes only the version, where the runbook bumps
    **Release: done.**
    **Released:** <version>, from `<short sha>` on `<branch>`: <the tasks>. <Or: rolled back on YYYY-MM-DD: <the line that failed>.>
    **The check:** <each line: passed, by what | not this release's: why | failed: what showed it>.
-   **Written:** <the entry, linked>; <the runbook's lesson>, or none. No commit holds them: the next step's takes them.
+   **Written:** <the entry, linked>; <the runbook's lesson>, or none. <Committed as "<message>", not pushed: the next push takes it | No commit holds them: the next task's build takes them into its branch>.
    **Git:** the commit "<message>" on `<branch>`, pushed | under your rule, the commands you ran.
    **Open:** <your steps not done; a line not checked>, or nothing.
    **Next:** <new sprint, with the fix first | review | new sprint>, with `<skill>`: <why>.

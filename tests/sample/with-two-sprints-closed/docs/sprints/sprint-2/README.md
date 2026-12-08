@@ -19,26 +19,16 @@ The sprint builds what the rest of the MVP rests on, across four modules: the de
 
 ## Board
 
-| Task | Title | Story | Depends on | Days | Status |
-|---|---|---|---|---|---|
-| [STO-2](STO-2-device-store.md) | Device store: Dexie schema with sync-ready rows | the MVP | — | 1 | `completed` |
-| [APP-2](APP-2-offline-app-shell.md) | Offline app shell | M1 | — | 1 | `completed` |
-| [SHF-3](SHF-3-named-shelves.md) | Shelves the reader names | M2 | STO-2, APP-2 | 1.5 | `completed` |
-| [BOK-3](BOK-3-add-by-isbn.md) | Add a book by its ISBN | M3 | SHF-3 | 1 | `completed` |
+| Task | Title | Story | Depends on | Days |
+|---|---|---|---|---|
+| [STO-2](STO-2-device-store.md) | Device store: Dexie schema with sync-ready rows | the MVP | — | 1 |
+| [APP-2](APP-2-offline-app-shell.md) | Offline app shell | M1 | — | 1 |
+| [SHF-3](SHF-3-named-shelves.md) | Shelves the reader names | M2 | STO-2, APP-2 | 1.5 |
+| [BOK-3](BOK-3-add-by-isbn.md) | Add a book by its ISBN | M3 | SHF-3 | 1 |
 
 ## Log
 
 | Date | Event |
 |---|---|
 | 2026-11-11 | Opened by the new sprint step: STO-2, APP-2, SHF-3, BOK-3, 4.5 dev-days |
-| 2026-11-11 | Build started by the build task step, on `main`, with no branch of its own. |
-| 2026-11-11 | STO-2 closed by the close task step: `completed`. |
-| 2026-11-11 | Build started by the build task step, on `main`, with no branch of its own. |
-| 2026-11-11 | APP-2 closed by the close task step: `completed`. |
-| 2026-11-11 | SHF-3 designed: [the design](../../plans/SHF-3-named-shelves-design.md), one criterion added, days unchanged |
-| 2026-11-12 | Build started by the build task step, on `main`, with no branch of its own. |
-| 2026-11-12 | SHF-3 closed by the close task step: `completed`. |
-| 2026-11-12 | BOK-3 designed: [the design](../../plans/BOK-3-add-by-isbn-design.md), one criterion added, days unchanged |
-| 2026-11-12 | Build started by the build task step, on `main`, with no branch of its own. |
-| 2026-11-12 | BOK-3 closed by the close task step: `completed`. |
 | 2026-11-12 | Closed by the close sprint step: STO-2, APP-2, SHF-3, BOK-3 `completed`. Delivered: M1, M2, M3. Check: the gate passed on the sprint's final state, its Playwright tests at a desktop's and a phone's width; M1 shown by `e2e/offline.test.ts`, M2 by `e2e/shelves.test.ts` and M3 by `e2e/add-book.test.ts`; the rows stamped and kept once soft-deleted (STO-2), the book and its lookup written in one transaction (BOK-3), and the Finished shelf kept from deletion (SHF-3), shown again by `db.test.ts`, `books.test.ts` and `shelves.test.ts`. Open: `2026-11-09-OPS-2-preview-footer-pr-number.md`, `2026-11-11-BOK-2-manual-details.md`, `2026-11-11-COV-1-stored-covers.md` and `2026-11-11-LKP-1-open-library-lookup.md`. Taught: the four tasks closed whole at 4.5 dev-days, with no days moved at the two designs and no task added mid-sprint, so the next sprint can hold the band's 5 to 8 again; APP-2's first question proposed SvelteKit's `$service-worker` module, which SvelteKit 3 no longer has, so a task's question that names a library's module is checked against the version the project runs. |

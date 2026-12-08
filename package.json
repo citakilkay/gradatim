@@ -1,6 +1,6 @@
 {
   "name": "gradatim",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Takes a software project from its first idea to release with an AI coding agent, step by step, and keeps every document true as the work moves.",
   "keywords": [
@@ -20,6 +20,9 @@
   },
   "type": "module",
   "main": ".opencode/plugins/gradatim.js",
+  "bin": {
+    "gradatim": "skills/method/scripts/check-project.mjs"
+  },
   "files": [
     ".claude-plugin/",
     ".opencode/",
