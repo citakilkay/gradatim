@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `write-concept`, [its file](../../skills/write-concept/SKILL.md) |
-| Step | 4 of 14: concept |
+| Step | 4 of 15: concept |
 | Runs | Once the decisions are final; again for a changed plan |
 | Next | architecture; on a later run, new sprint |
 | Call it | `/gradatim:write-concept` on Claude Code; [the other hosts](install.md#calling-a-skill) |

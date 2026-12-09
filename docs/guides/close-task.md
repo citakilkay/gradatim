@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `close-task`, [its file](../../skills/close-task/SKILL.md) |
-| Step | 9 of 14: close task |
+| Step | 9 of 15: close task |
 | Runs | After the task's build |
 | Next | draft PR where a pull request is due; else design task for the next task, or close sprint when no task is left to do |
 | Call it | `/gradatim:close-task` on Claude Code; [the other hosts](install.md#calling-a-skill) |

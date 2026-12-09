@@ -33,11 +33,11 @@
 ## The rules
 
 1. **One step creates each document**, the one in its "Created by" cell. A folder may hold several kinds of document, each with its own creator.
-2. **A step writes only what the map gives it.** For a document another step owns, go through that step, as close task does through new sprint's "add a task", or its templates and checks, as init's [quick start](quick-start.md) does.
+2. **A step writes only what the map gives it.** For a document another step owns, go through that step, as close task does through new sprint's "add a task", or its templates and checks, as init's [quick start](quick-start.md) does. Fix conflict changes any document git stopped on, to resolve it, and renumbers a task both sides took.
 3. **The sync updates what a change made stale,** as [sync.md](sync.md) says.
    - It never makes a choice: [the change](change.md) says whose each change is.
    - A fact that a task added, such as a new command or a module's interface, is recorded where facts of that kind live.
-4. **Outside the map** are the project's own files, such as its code, its README, its CI and its changelog. Build task and close task write them, as the task's work, and release the version, as its runbook says. Demo writes only `.gitignore`. Gradatim never writes a `CLAUDE.md`.
+4. **Outside the map** are the project's own files, such as its code, its README, its CI and its changelog. Build task and close task write them, as the task's work, and release the version, as its runbook says. Demo writes only `.gitignore`. Fix conflict writes only the files git stopped on. Gradatim never writes a `CLAUDE.md`.
 5. **"Read by"** names the steps that read a document besides its creator. A step that changes a document reads it too.
 6. **Dates** are written `YYYY-MM-DD`, and links are relative.
 7. **A folder of Gradatim's own:** where the project's files hold its paths, `AGENTS.md` names one folder, such as `docs/gradatim/`, and each `docs/` path here stands for it.
@@ -52,7 +52,6 @@
 
 ## The lines other steps rely on
 
-Other steps read or change these, and the checks read several:
 - **`Parent:`**, among the first lines:
   - of a task file: `Parent: [sprint <n>](README.md)`;
   - of a sprint's README: `Parent: [the architecture](../../ARCHITECTURE.md)`.
@@ -110,7 +109,7 @@ The tiers, top first:
 | Release | The project's version, or the date when it has none | `0.3.0` | release |
 
 - No id is reused:
-  - a task that is dropped or split keeps its number, and work split off it gets the next number in its module;
+  - a task that is dropped or split keeps its number;
   - a story keeps its id when it moves, and when it is dropped.
 
 ## Statuses

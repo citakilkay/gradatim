@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `draft-pr`, [its file](../../skills/draft-pr/SKILL.md) |
-| Step | 10 of 14: draft PR |
+| Step | 10 of 15: draft PR |
 | Runs | After a task's close, where a pull request is due; any time for two branches |
 | Next | design task for the next task; close sprint when no task is left to do |
 | Call it | `/gradatim:draft-pr` on Claude Code; [the other hosts](install.md#calling-a-skill) |

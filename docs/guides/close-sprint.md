@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `close-sprint`, [its file](../../skills/close-sprint/SKILL.md) |
-| Step | 11 of 14: close sprint |
+| Step | 11 of 15: close sprint |
 | Runs | When the sprint's work is done |
 | Next | release when there is something to ship; else review when it is due; else new sprint |
 | Call it | `/gradatim:close-sprint` on Claude Code; [the other hosts](install.md#calling-a-skill) |

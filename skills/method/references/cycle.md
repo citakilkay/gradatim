@@ -18,6 +18,7 @@
 | 12 | release | `ship-release` | Ships by the runbook, checks the release and records it. Rolls back a release that fails its check | After a sprint's close, and any time | review when it is due; else new sprint | — |
 | 13 | review | `review-project` | Ranks improvements to the architecture, the UX and the features in an artifact, with badges. The user's picks become stories | Suggested after two or three sprint closes | new sprint; decide or architecture for a pick that changes the direction | 10 |
 | 14 | demo | `record-demo` | Records a walkthrough of the feature the user asks for, or the whole UI | Any time the project has a UI | the step the user was on | Bonus |
+| 15 | fix conflict | `fix-merge-conflict` | Resolves a merge's or a rebase's conflicts by what each side meant, and checks the result | When git stops on a conflict, or a branch can't merge into its base | the step the user was on | — |
 
 The last column is the step's number in the idea, where 8 and 9 come twice.
 
@@ -31,7 +32,8 @@ The last column is the step's number in the idea, where 8 and 9 come twice.
   - concept, for a changed plan;
   - architecture, for a changed stack or a new agent doc;
   - release, when the user asks;
-  - demo, once there is a UI.
+  - demo, once there is a UI;
+  - fix conflict, when git stops on a conflict.
 
 At most one sprint is open at a time.
 

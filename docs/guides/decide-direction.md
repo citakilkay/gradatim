@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `decide-direction`, [its file](../../skills/decide-direction/SKILL.md) |
-| Step | 3 of 14: decide |
+| Step | 3 of 15: decide |
 | Runs | After research, and whenever the direction changes |
 | Next | concept on its first run, or to cut the MVP again; architecture for a new stack; else new sprint |
 | Call it | `/gradatim:decide-direction` on Claude Code; [the other hosts](install.md#calling-a-skill) |

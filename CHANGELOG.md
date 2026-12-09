@@ -4,6 +4,20 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-09
+
+### Added
+
+- `fix-merge-conflict`, a step for any time: where git stops a merge or a rebase on conflicts, it resolves each one by what each side's task meant, lists with a check of its own any line a side added that the result lost, runs your gate and the project's check, commits, then asks. Where nothing is under way, it brings your base into the branch itself. A number both branches took goes to the side merged later, a sealed document comes back as it was sealed, and two changes that exclude each other, a lock file or a binary file get a question. A rebase and its force-push run only at your word, and a push waits for your yes. Called by its name, it also works in a repository with no Gradatim project.
+
+### Changed
+
+- `method` names a merge or a rebase that git has stopped, and offers `fix-merge-conflict` for it. `draft-pr` names the files where a branch can't merge into its base, with `fix-merge-conflict`.
+
+### Fixed
+
+- Where two branches gave one task number to two tasks, the documents' check no longer takes the open task's design as sealed when the other task closes: a design is sealed with the task file of its own name.
+
 ## [1.4.1] - 2026-12-08
 
 ### Added

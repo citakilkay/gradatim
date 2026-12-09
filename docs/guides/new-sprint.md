@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `new-sprint`, [its file](../../skills/new-sprint/SKILL.md) |
-| Step | 6 of 14: new sprint |
+| Step | 6 of 15: new sprint |
 | Runs | When no sprint is open; "add a task" any time |
 | Next | design task |
 | Call it | `/gradatim:new-sprint` on Claude Code; [the other hosts](install.md#calling-a-skill) |

@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `research-topics`, [its file](../../skills/research-topics/SKILL.md) |
-| Step | 2 of 14: research |
+| Step | 2 of 15: research |
 | Runs | After init, and any time |
 | Next | decide |
 | Call it | `/gradatim:research-topics` on Claude Code; [the other hosts](install.md#calling-a-skill) |

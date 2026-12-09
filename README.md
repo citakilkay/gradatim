@@ -16,7 +16,7 @@ Gradatim, Latin for "step by step", takes a software project from its first idea
 
 Building with AI coding agents usually breaks down in two places: you stitch together separate plugins for specs, sprints, reviews, and pull requests, and after a few tasks your architecture, roadmap, and agent docs quietly drift out of sync with the code. Gradatim solves both in one self-contained plugin.
 
-- **One method from idea to release:** Fourteen focused skills take a project through research, decisions, concept and MVP, architecture, sprints, task design and build, code review, draft PRs, runbook-driven releases with rollback, periodic reviews, and UI demos.
+- **One method from idea to release:** Fifteen focused skills take a project through research, decisions, concept and MVP, architecture, sprints, task design and build, code review, draft PRs, merge conflicts, runbook-driven releases with rollback, periodic reviews, and UI demos.
 - **Anti-drift enforced by scripts:** Closing a task or sprint updates stale documents from the concept down to the tasks, and zero-dependency Node checks verify links, IDs, task statuses, and sealed files. No `npm install` required.
 - **Sealed history that stays true:** Once a task or sprint closes, its task file and design are sealed. Later decisions move forward in new records instead of rewriting why past code was built.
 - **Built for existing codebases too:** Start on a repo that already has code without moving a single file. Gradatim scans the code once into a cited report, isolates its own docs in `docs/gradatim/` when paths collide, and reaches your first task design with one question, at its end.
@@ -99,7 +99,7 @@ Both start with the same command: `/gradatim:init-project`.
 
 ## The cycle
 
-Fourteen steps in three phases, each run by its own skill.
+Fifteen steps in three phases, each run by its own skill.
 
 ```text
 1 · FOUNDATION (once)
@@ -122,8 +122,10 @@ Fourteen steps in three phases, each run by its own skill.
 ╭─ 5 ─────────────────╮ │ ╎ ╭─ 12 ────────────╮   ╭─ 13 ────────────╮   ╭─ 14 ────────────╮
 │ /write-architecture ├─╯ ╎ │ /ship-release   ├──►│ /review-project │   │ /record-demo    │
 ╰─────────────────────╯   ╎ ╰─────────────────╯   ╰────────┬────────╯   ╰─────────────────╯
-                          ╎  next sprint                   ╎
-                          ╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
+                          ╎  next sprint                   ╎            on a conflict, any time
+                          ╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯            ╭─ 15 ────────────────╮
+                                                                        │ /fix-merge-conflict │
+                                                                        ╰─────────────────────╯
 
 ──►        next step
 ╌╌►        loop, or when it applies
@@ -132,7 +134,7 @@ Fourteen steps in three phases, each run by its own skill.
 
 - **The task loop:** design task, build task, close task, and draft PR where a pull request is due, one task at a time, in the order of the open sprint's board.
 - **The sprint loop:** new sprint, the task loops, and close sprint; then release when there is something to ship, and review every two or three sprints.
-- **Anytime steps:** `research`, `decide` (a change of direction), `concept` (a changed plan), `architecture` (a changed stack), `release`, and `demo` (once the project has a UI).
+- **Anytime steps:** `research`, `decide` (a change of direction), `concept` (a changed plan), `architecture` (a changed stack), `release`, `demo` (once the project has a UI), and `fix conflict` (when git stops on a conflict).
 
 Each skill's guide says when to use it, how to call it, what it reads and writes, and what comes next.
 
@@ -154,6 +156,7 @@ Each skill's guide says when to use it, how to call it, what it reads and writes
 | 12 | release | [`ship-release`](docs/guides/ship-release.md) | Ships by the runbook, checks the release and records it. Rolls back a release that fails its check | `/gradatim:ship-release` |
 | 13 | review | [`review-project`](docs/guides/review-project.md) | Ranks improvements to the architecture, the UX and the features in an artifact, with badges. The user's picks become stories | `/gradatim:review-project` |
 | 14 | demo | [`record-demo`](docs/guides/record-demo.md) | Records a walkthrough of the feature the user asks for, or the whole UI | `/gradatim:record-demo Adding a book by ISBN` |
+| 15 | fix conflict | [`fix-merge-conflict`](docs/guides/fix-merge-conflict.md) | Resolves a merge's or a rebase's conflicts by what each side meant, and checks the result | `/gradatim:fix-merge-conflict` |
 
 <!-- end of the generated block -->
 

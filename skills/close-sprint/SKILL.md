@@ -49,7 +49,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
 2. **Gate.** Read the sprint's README, with its board and its log; each task's header, criteria and last rows; the issues and the deferred items; and the sprint rules. Then run, in this order:
 
    ```
-   node <this skill's folder>/scripts/check-seals.mjs <the project's folder>
+   node <this skill's folder>/../method/scripts/check-seals.mjs <the project's folder>
    node <this skill's folder>/../method/scripts/check-design.mjs <the project's folder>
    ```
 

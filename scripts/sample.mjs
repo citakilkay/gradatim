@@ -10,6 +10,9 @@ export const HOST_READ_NAMES = [
   '.claude', '.agents', '.codex', '.cursor', '.opencode', '.github', '.vscode',
 ];
 
+// A Git cell's "aside on the base": the layer goes on the repository's base, main or the one "yes, on <base>" names (PRQ-3).
+export const THE_BASE = 'the base';
+
 export const cellText = (cell) => cell.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/`/g, '').trim();
 // A cell may hold an escaped pipe, "\|", as the run log's cells do.
 export const cellsOf = (line) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((cell) => cell.trim());
@@ -48,7 +51,11 @@ export function parseSample(text) {
         from: from ? from[1] : cellText(row.From ?? ''),
         under: from ? from[2] : null,
         removes: spans(row.Removes),
-        git: /^yes\b/i.test(cellText(row.Git ?? '')),
+        git: /^(?:yes|aside on)\b/i.test(cellText(row.Git ?? '')),
+        // "aside on `<branch>`", or "aside on the base": above a scenario's Branch row's state, the layer is committed on
+        // that branch, made at HEAD's commit where it is missing, and HEAD comes back to its branch; elsewhere it is
+        // committed in place, as a "yes" layer is (PRQ-3).
+        aside: /^aside on the base$/i.test(cellText(row.Git ?? '')) ? THE_BASE : /^aside on ([\w./-]+)$/i.exec(cellText(row.Git ?? ''))?.[1] ?? null,
         // "open": the layer is laid on the branch HEAD is on and left uncommitted, as a step's open writes are, so it
         // tops its chain (MTH-9).
         open: /^open$/i.test(cellText(row.Git ?? '')),

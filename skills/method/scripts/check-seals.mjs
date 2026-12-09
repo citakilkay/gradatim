@@ -1,7 +1,8 @@
-// Lists the seals of a Gradatim project for the close sprint step (../SKILL.md), which checks with git
-// that nothing sealed has changed since its seal, as ../../method/references/documents.md says. A task
+// Lists the seals of a Gradatim project for the close sprint step (../../close-sprint/SKILL.md), which checks
+// with git that nothing sealed has changed since its seal, as ../references/documents.md says, and for fix
+// conflict (../../fix-merge-conflict/SKILL.md), which puts a sealed document back mid-merge. A task
 // closed or deferred, its design, a closed sprint's README, a review report and a demo are sealed. The
-// seals are read by the sync's check, ../../method/scripts/check-docs.mjs, which compares each sealed
+// seals are read by the sync's check, ./check-docs.mjs, which compares each sealed
 // document with the commit that sealed it.
 // - It prints each sealed document that changed or was deleted since its seal, with the seal's commit;
 // - under "notes:", each seal that no commit holds yet, which the close's own commit holds from then on;
@@ -12,14 +13,14 @@
 // nothing. It reads no network.
 //
 // Usage, from the project's folder or anywhere:
-//   node <this skill's folder>/scripts/check-seals.mjs [<project folder>] [--put-back] [--offline]
+//   node <the method's folder>/scripts/check-seals.mjs [<project folder>] [--put-back] [--offline]
 // The folder is the current one by default. --offline changes nothing. Exit code 1 when a sealed
 // document differs from its seal at the end. With no git, or no commit yet, it says so and exits 0.
 
 import { existsSync, mkdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sealsOf } from '../../method/scripts/check-docs.mjs';
+import { sealsOf } from './check-docs.mjs';
 
 const differs = (seal) => seal.state === 'changed' || seal.state === 'deleted';
 

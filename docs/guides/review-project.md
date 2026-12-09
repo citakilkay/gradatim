@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `review-project`, [its file](../../skills/review-project/SKILL.md) |
-| Step | 13 of 14: review |
+| Step | 13 of 15: review |
 | Runs | Suggested after two or three sprint closes |
 | Next | new sprint; decide or architecture for a pick that changes the direction |
 | Call it | `/gradatim:review-project` on Claude Code; [the other hosts](install.md#calling-a-skill) |

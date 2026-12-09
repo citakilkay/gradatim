@@ -3,7 +3,8 @@
 //   files are deleted at their end;
 // - each id names something: a task, a decision, a story;
 // - each task has a known status in its header, and a row on its sprint's board, which holds no status (MTH-9);
-// - no sealed document has changed since its seal;
+// - no sealed document has changed since its seal, nor, while a merge is under way, since a seal only the
+//   branch being merged in holds;
 // - no slot "<…>" is left, outside code, in a document the sync may change, the agent file aside: it
 //   holds the user's own rules.
 // Which files are the method's documents comes from ../references/documents.md, so the paths have
@@ -382,12 +383,24 @@ const FINAL_WALKTHROUGH = /^\/\/ Gradatim demo: final, \d{4}-\d{2}-\d{2}[ \t]*\r
 const finalWalkthrough = (text) => FINAL_WALKTHROUGH.test(String(text).split('\n', 1)[0]);
 const walkthroughOf = (video) => video.replace(/\.webm$/i, '.mjs');
 
+// A design goes with the task file of its own name, `<ID>-<slug>`, as documents.md names both, and a design named
+// apart from every task file with the tasks of its id. So where two branches took one number, the closed task seals
+// its own design and not the other's (PRQ-3).
+const taskStem = (file) => posix.basename(file).replace(/\.md$/, '');
+const designStem = (file) => posix.basename(file).replace(/-design\.md$/, '');
+function tasksOfDesign(roles, design, tasks) {
+  const named = tasks.filter((task) => taskStem(task) === designStem(design));
+  if (named.length > 0) return named;
+  const id = roles.design.exec(design)?.[1];
+  return tasks.filter((task) => roles.task.exec(task)?.[2] === id);
+}
+
 // The documents the working tree seals: a task closed or deferred, with its design; a closed
 // sprint's README; a review report once the sprint rules list it; and a demo once its walkthrough
 // says final, with its video.
 function sealedIn(root, files, roles) {
   const sealed = new Set();
-  const ids = new Set();
+  const sealedTasks = new Set();
   const rulesFile = files.find((file) => roles.rules.test(file));
   const reviewed = rulesFile ? linkedReviews(roles, rulesFile, read(root, rulesFile)) : new Set();
   const walkthroughs = new Set(files.filter((file) => roles.walkthrough.test(file)));
@@ -402,11 +415,11 @@ function sealedIn(root, files, roles) {
     }
     else if ((roles.task.test(file) || roles.sprint.test(file)) && sealedText(roles, file, read(root, file))) {
       sealed.add(file);
-      const id = roles.task.exec(file)?.[2];
-      if (id) ids.add(id);
+      if (roles.task.test(file)) sealedTasks.add(file);
     }
   }
-  for (const file of files) if (ids.has(roles.design.exec(file)?.[1])) sealed.add(file);
+  const tasks = files.filter((file) => roles.task.test(file));
+  for (const file of files) if (roles.design.test(file) && tasksOfDesign(roles, file, tasks).some((task) => sealedTasks.has(task))) sealed.add(file);
   return sealed;
 }
 
@@ -584,39 +597,53 @@ const sameText = (file, a, b) =>
 // - "absent", where the seal's commit doesn't hold the document, as for a design written after its
 //   task's close, with no text.
 // A video that git ignores, as the demo step's line in .gitignore has it, is left out: no commit holds it.
+// While a merge is under way, a document whose seal HEAD's history doesn't hold takes the seal that MERGE_HEAD's
+// history holds, so that a seal only the branch being merged in holds is checked, and put back, before the merge's
+// commit brings that history in (PRQ-3).
 // `unchecked` says why nothing was read, "no git" or "no commits yet", and is null otherwise.
 function readSeals(root, roles, sealedNow, folder = 'docs') {
   const top = gitText(root, ['rev-parse', '--show-toplevel'])?.trim();
   if (!top) return { unchecked: 'no git', seals: [] };
   if (gitText(top, ['rev-parse', '--verify', '--quiet', 'HEAD']) === null) return { unchecked: 'no commits yet', seals: [] };
+  const seals = sealsAt(top, root, roles, sealedNow, folder, 'HEAD');
+  const merging = gitText(top, ['rev-parse', '--verify', '--quiet', 'MERGE_HEAD^{commit}'])?.trim();
+  if (!merging) return { unchecked: null, seals };
+  const byPath = new Map(seals.map((seal) => [seal.path, seal]));
+  for (const seal of sealsAt(top, root, roles, sealedNow, folder, merging)) if (seal.commit && !byPath.get(seal.path)?.commit) byPath.set(seal.path, seal);
+  return { unchecked: null, seals: [...byPath.values()].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)) };
+}
+
+// The seals as one tip's history holds them: HEAD's, or MERGE_HEAD's while a merge is under way.
+function sealsAt(top, root, roles, sealedNow, folder, tip) {
   const prefix = relative(resolve(top), root).split(sep).join('/');
   const full = (file) => (prefix ? `${prefix}/${file}` : file);
   const own = (path) => (prefix ? path.slice(prefix.length + 1) : path);
 
-  // What HEAD seals counts too, so that a status set back in the working tree is still caught, and a review
-  // report that HEAD's rules list but the working tree's don't.
-  const headFiles = (gitText(top, ['ls-tree', '-r', '-z', '--name-only', 'HEAD', '--', full(folder)]) ?? '').split('\0').filter(Boolean).map(own);
+  // What the tip seals counts too, so that a status set back in the working tree is still caught, and a review
+  // report that the tip's rules list but the working tree's don't.
+  const headFiles = (gitText(top, ['ls-tree', '-r', '-z', '--name-only', tip, '--', full(folder)]) ?? '').split('\0').filter(Boolean).map(own);
   const statusFiles = headFiles.filter((file) => roles.task.test(file) || roles.sprint.test(file));
   const rulesFile = headFiles.find((file) => roles.rules.test(file));
   const headWalkthroughs = headFiles.filter((file) => roles.walkthrough.test(file));
-  const atHead = gitBlobs(top, [...statusFiles, ...headWalkthroughs, ...(rulesFile ? [rulesFile] : [])].map((file) => `HEAD:${full(file)}`));
+  const atHead = gitBlobs(top, [...statusFiles, ...headWalkthroughs, ...(rulesFile ? [rulesFile] : [])].map((file) => `${tip}:${full(file)}`));
   const candidates = new Set(sealedNow);
-  const headIds = new Set();
+  const headTasks = statusFiles.filter((file) => roles.task.test(file));
+  const headSealed = new Set();
   for (const file of statusFiles) {
-    const blob = atHead.get(`HEAD:${full(file)}`);
+    const blob = atHead.get(`${tip}:${full(file)}`);
     if (blob && sealedText(roles, file, blob.toString('utf8'))) {
       candidates.add(file);
-      const id = roles.task.exec(file)?.[2];
-      if (id) headIds.add(id);
+      if (roles.task.test(file)) headSealed.add(file);
     }
   }
-  const headRules = rulesFile ? atHead.get(`HEAD:${full(rulesFile)}`) : null;
+  const headRules = rulesFile ? atHead.get(`${tip}:${full(rulesFile)}`) : null;
   if (headRules) for (const file of linkedReviews(roles, rulesFile, headRules.toString('utf8'))) candidates.add(file);
-  const headFinals = new Set(headWalkthroughs.filter((file) => finalWalkthrough(atHead.get(`HEAD:${full(file)}`)?.toString('utf8') ?? '')));
+  const headFinals = new Set(headWalkthroughs.filter((file) => finalWalkthrough(atHead.get(`${tip}:${full(file)}`)?.toString('utf8') ?? '')));
   for (const file of headFinals) candidates.add(file);
   for (const file of headFiles) {
     const video = roles.demo.test(file) && (!headWalkthroughs.includes(walkthroughOf(file)) || headFinals.has(walkthroughOf(file)));
-    if (headIds.has(roles.design.exec(file)?.[1]) || video) candidates.add(file);
+    const design = roles.design.test(file) && tasksOfDesign(roles, file, headTasks).some((task) => headSealed.has(task));
+    if (design || video) candidates.add(file);
   }
 
   // Each candidate's history, oldest first, read in one call. A review report's seal is the first commit whose
@@ -624,10 +651,10 @@ function readSeals(root, roles, sealedNow, folder = 'docs') {
   const history = new Map();
   const reviews = [...candidates].filter((file) => roles.review.test(file));
   const rulesPath = rulesFile ?? `${folder}/sprints/README.md`;
-  if (reviews.length > 0) history.set(rulesPath, (gitText(top, ['log', '--reverse', '--format=%H', '--', full(rulesPath)]) ?? '').split('\n').filter(Boolean));
+  if (reviews.length > 0) history.set(rulesPath, (gitText(top, ['log', '--reverse', '--format=%H', tip, '--', full(rulesPath)]) ?? '').split('\n').filter(Boolean));
   for (const file of candidates) {
     if (roles.design.test(file) || roles.review.test(file)) continue;
-    history.set(file, (gitText(top, ['log', '--reverse', '--format=%H', '--', full(file)]) ?? '').split('\n').filter(Boolean));
+    history.set(file, (gitText(top, ['log', '--reverse', '--format=%H', tip, '--', full(file)]) ?? '').split('\n').filter(Boolean));
   }
   const versions = gitBlobs(top, [...history].flatMap(([file, commits]) => commits.map((commit) => `${commit}:${full(file)}`)));
   const sealCommit = new Map();
@@ -653,13 +680,14 @@ function readSeals(root, roles, sealedNow, folder = 'docs') {
   }
   const reviewAt = gitBlobs(top, reviews.filter((file) => sealCommit.has(file)).map((file) => `${sealCommit.get(file)}:${full(file)}`));
   for (const [spec, blob] of reviewAt) versions.set(spec, blob);
-  const taskSeal = new Map([...sealCommit].map(([file, commit]) => [roles.task.exec(file)?.[2], commit]).filter(([id]) => id));
+  const knownTasks = [...new Set([...headTasks, ...[...candidates].filter((file) => roles.task.test(file))])];
+  const designSeal = (design) => tasksOfDesign(roles, design, knownTasks).map((task) => sealCommit.get(task)).find(Boolean);
   const designs = [...candidates].filter((file) => roles.design.test(file));
-  const designAt = gitBlobs(top, designs.filter((file) => taskSeal.has(roles.design.exec(file)[1])).map((file) => `${taskSeal.get(roles.design.exec(file)[1])}:${full(file)}`));
+  const designAt = gitBlobs(top, designs.filter((file) => designSeal(file)).map((file) => `${designSeal(file)}:${full(file)}`));
 
   const seals = [];
   for (const file of [...candidates].sort()) {
-    const commit = roles.design.test(file) ? taskSeal.get(roles.design.exec(file)[1]) : sealCommit.get(file);
+    const commit = roles.design.test(file) ? designSeal(file) : sealCommit.get(file);
     if (!commit && ignored.has(file)) continue;
     if (!commit) {
       seals.push({ path: file, commit: null, state: 'uncommitted', text: null });
@@ -674,11 +702,11 @@ function readSeals(root, roles, sealedNow, folder = 'docs') {
     const state = !existsSync(path) ? 'deleted' : sameText(file, readFileSync(path), sealedVersion) ? 'kept' : 'changed';
     seals.push({ path: file, commit, state, text: sealedVersion });
   }
-  return { unchecked: null, seals };
+  return seals;
 }
 
-// A project's seals, as readSeals gives them: what close sprint's check lists and puts back, and what
-// the runner keeps of a state whose seal is broken (SPR-2).
+// A project's seals, as readSeals gives them: what check-seals.mjs lists and puts back for close sprint and
+// fix conflict, and what the runner keeps of a state whose seal is broken (SPR-2).
 export function sealsOf(dir) {
   const root = resolve(dir);
   const folder = docsFolder(root);

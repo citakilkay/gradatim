@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `write-architecture`, [its file](../../skills/write-architecture/SKILL.md) |
-| Step | 5 of 14: architecture |
+| Step | 5 of 15: architecture |
 | Runs | After the concept; again for a changed stack |
 | Next | new sprint |
 | Call it | `/gradatim:write-architecture` on Claude Code; [the other hosts](install.md#calling-a-skill) |

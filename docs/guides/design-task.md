@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `design-task`, [its file](../../skills/design-task/SKILL.md) |
-| Step | 7 of 14: design task |
+| Step | 7 of 15: design task |
 | Runs | For each task, in the board's order; any time for new work |
 | Next | build task |
 | Call it | `/gradatim:design-task` on Claude Code; [the other hosts](install.md#calling-a-skill) |

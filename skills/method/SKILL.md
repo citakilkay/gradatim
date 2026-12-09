@@ -33,12 +33,12 @@ It also looks at which of the map's documents exist, and reads git for a pull re
 
 1. **Start.** Open each reply with the line `**Gradatim · method**`, with what you found below it. Read the map of the host you run in, `references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. Read [the cycle](references/cycle.md): its table and "Where the project stands" are what this skill works from. [The documents](references/documents.md), [the capabilities](references/capabilities.md) and [the contract](references/contract.md) hold details, such as the step that creates a document you found: read one when you need it. Done when you have read the cycle.
 2. **Answer** from the project's files, never from memory, in at most 12 lines:
-   - where it stands: what is done; what is open, such as a sprint, a task under way, a closed task's pull request that is up and not merged, as git last fetched shows, or a step's drafts; and what comes next. A missing document is no error: it shows where the project stands;
-   - with no `AGENTS.md` holding the line "The documents flow top-down: …": that there is no Gradatim project here, then the cycle's 14 steps, one a line;
+   - where it stands: what is done; what is open, such as a sprint, a task under way, a closed task's pull request that is up and not merged, as git last fetched shows, a merge or a rebase git has stopped, or a step's drafts; and what comes next. A missing document is no error: it shows where the project stands;
+   - with no `AGENTS.md` holding the line "The documents flow top-down: …": that there is no Gradatim project here, then the cycle's 15 steps, one a line;
    - asked what the method holds: that alone, from [the index](references/README.md), in at most eight lines in all, with no account of the project's state.
 
    Done when the answer is shown.
-3. **Next step.** End with `**Next:** <step>, with <skill>: <why, from the project's state>.`, from [the cycle](references/cycle.md)'s Next column and the state: the step whose drafts are waiting, or `init-project` where there is no project. If `../<skill>/SKILL.md` exists, offer "1. Go on in a new session with `<skill>` (Recommended)" and "2. Start it here", and start it only at "2". Else say that it isn't installed yet. Done when the user chose, or it isn't installed.
+3. **Next step.** End with `**Next:** <step>, with <skill>: <why, from the project's state>.`, from [the cycle](references/cycle.md)'s Next column and the state: the step whose drafts are waiting, fix conflict where git has stopped a merge or a rebase, or `init-project` where there is no project. If `../<skill>/SKILL.md` exists, offer "1. Go on in a new session with `<skill>` (Recommended)" and "2. Start it here", and start it only at "2". Else say that it isn't installed yet. Done when the user chose, or it isn't installed.
 
 ## Stop
 

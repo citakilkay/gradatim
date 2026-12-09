@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `init-project`, [its file](../../skills/init-project/SKILL.md) |
-| Step | 1 of 14: init |
+| Step | 1 of 15: init |
 | Runs | Once, first |
 | Next | research |
 | Call it | `/gradatim:init-project` on Claude Code; [the other hosts](install.md#calling-a-skill) |

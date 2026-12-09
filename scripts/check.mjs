@@ -428,8 +428,9 @@ for (const name of mapNames) {
 // two words or more (MTH-2's design, decision 1). The columns are found by their headers.
 const cycleFile = join(referencesDir, 'cycle.md');
 const documentsFile = join(referencesDir, 'documents.md');
-// Every skill run may read both files, so growing either past its size is a choice made here.
-const METHOD_BYTES = new Map([[cycleFile, 7500], [documentsFile, 17500]]);
+// Every skill run may read both files, so growing either past its size is a choice made here:
+// cycle.md's went from 7,500 to 7,900 with fix conflict's row (PRQ-3).
+const METHOD_BYTES = new Map([[cycleFile, 7900], [documentsFile, 17500]]);
 const steps = [];
 const stepOfSkill = new Map();
 const documentRows = new Map();
@@ -492,6 +493,11 @@ for (const { lineNo, cells } of documentsTable?.body ?? []) {
   const changedBy = cellText(cells[documentsTable.index['Changed by, and why']] ?? '');
   documentRows.set(path, { creator, changers: changersOf(changedBy), bySync: /\bthe sync\b/.test(changedBy), byChange: /\bthe change\b/.test(changedBy) });
 }
+
+// Fix conflict changes any document git stopped on, to resolve it, by documents.md's rule 2, so a
+// "changes" row of its skill needs no "Changed by" cell; the rule's own words must say so (PRQ-3).
+const RESOLVING_STEP = 'fix conflict';
+const resolvesAny = existsSync(documentsFile) && readFileSync(documentsFile, 'utf8').includes('Fix conflict changes any document git stopped on');
 
 // The sync (MTH-3): its table of what it may change lists exactly the map's documents whose
 // "Changed by" cell names it, and it stays small, since each sync reads it whole.
@@ -721,7 +727,7 @@ for (const skill of [...skillNames, ...testSkillNames]) {
       if (!USES.includes(use)) error(where, `"${use}" isn't one of ${USES.join(', ')}`);
       else if (use === 'creates' && !isTest && row.creator !== step)
         error(where, `creates "${path}", which documents.md's map gives to ${row.creator}`);
-      else if (use === 'changes' && !isTest && row.creator !== step && !row.changers.has(step))
+      else if (use === 'changes' && !isTest && row.creator !== step && !row.changers.has(step) && !(step === RESOLVING_STEP && resolvesAny))
         error(where, `changes "${path}", which its "Changed by" cell in documents.md doesn't give to ${step ?? skill}`);
     }
   }
@@ -788,8 +794,10 @@ else {
     // A Git cell says "yes", "no", or "yes, on `<base>`" for a repository whose base isn't main (MTH-11), or "yes, in
     // `<a>/` and `<b>/`" for a repository in each folder and none at the top (INI-2).
     // "open" leaves the layer uncommitted on the branch HEAD is on, so no state comes from it (MTH-9).
-    if (!/^(?:no|open|yes(?:, on [\w./-]+|, in [\w.-]+\/?(?:(?:,\s*|\s+and\s+)[\w.-]+\/?)*)?)$/i.test(state.gitCell ?? 'yes'))
-      error(where, `the state "${name}" has the Git cell "${state.gitCell}": it is "yes", "no", "open", "yes, on \`<base>\`" or "yes, in \`<a>/\` and \`<b>/\`"`);
+    // "aside on `<branch>`", or "aside on the base", commits the layer on that branch above a scenario's Branch row's
+    // state, so that two branches diverge, and in place elsewhere (PRQ-3).
+    if (!/^(?:no|open|aside on (?:the base|[\w./-]+)|yes(?:, on [\w./-]+|, in [\w.-]+\/?(?:(?:,\s*|\s+and\s+)[\w.-]+\/?)*)?)$/i.test(state.gitCell ?? 'yes'))
+      error(where, `the state "${name}" has the Git cell "${state.gitCell}": it is "yes", "no", "open", "yes, on \`<base>\`", "yes, in \`<a>/\` and \`<b>/\`", "aside on \`<branch>\`" or "aside on the base"`);
     if (sample.states.get(state.from)?.open) error(where, `the state "${name}" comes from "${state.from}", which is open, left uncommitted, so no state comes from it`);
     // "From: `<state>`, in `<folder>/`" lays the states below in one of the state's own repositories (INI-2).
     if (state.under && !(state.repos ?? []).includes(state.under))

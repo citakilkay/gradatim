@@ -117,7 +117,7 @@ It also runs `git init` where no repository holds the folder or a folder just be
    Done when its closing reply ends, or the user stopped.
 8. **Show**, for the full cycle, in your reply:
    - what you did: the folder, the repository made or found, `AGENTS.md` written or added to, with every other file kept, and who works on the project;
-   - the cycle's 14 steps, from [the cycle](../method/references/cycle.md)'s table, as a numbered list, one line each, then its loops in two lines;
+   - the cycle's 15 steps, from [the cycle](../method/references/cycle.md)'s table, as a numbered list, one line each, then its loops in two lines;
    - in a folder that held files: each document you found, such as a README or a file in `docs/`, with the step that will draw on it: research for open questions, concept for what the project is, architecture for the code and how it is built. The files stay the project's own;
    - each file the look didn't open, by its path, such as a note at a folder's top: it stays unopened unless the user asks;
    - for several repositories: the main one, and the pointer written in each other one;

@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `record-demo`, [its file](../../skills/record-demo/SKILL.md) |
-| Step | 14 of 14: demo |
+| Step | 14 of 15: demo |
 | Runs | Any time the project has a UI |
 | Next | the step the user was on |
 | Call it | `/gradatim:record-demo` on Claude Code; [the other hosts](install.md#calling-a-skill) |

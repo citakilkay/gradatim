@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `build-task`, [its file](../../skills/build-task/SKILL.md) |
-| Step | 8 of 14: build task |
+| Step | 8 of 15: build task |
 | Runs | After the task's design |
 | Next | close task |
 | Call it | `/gradatim:build-task` on Claude Code; [the other hosts](install.md#calling-a-skill) |

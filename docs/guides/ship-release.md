@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Skill | `ship-release`, [its file](../../skills/ship-release/SKILL.md) |
-| Step | 12 of 14: release |
+| Step | 12 of 15: release |
 | Runs | After a sprint's close, and any time |
 | Next | review when it is due; else new sprint |
 | Call it | `/gradatim:ship-release` on Claude Code; [the other hosts](install.md#calling-a-skill) |
