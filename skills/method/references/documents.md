@@ -20,7 +20,7 @@
 | Runbook | `docs/RUNBOOK.md` | living | architecture | architecture: a changed deployment · release: what a release taught · the sync: a decision or a task that changed how a release goes out | release |
 | Release record | `docs/RELEASES.md` | append-only | release | release: an entry for each release, and a dated note such as a rollback | new sprint, design task, close sprint, review |
 | Sprint rules and index | `docs/sprints/README.md` | living | new sprint | new sprint: a sprint's row, a new module code, a rule the user changes · close sprint: the sprint's closing date, and a rule the user changes · review: a row for each run | every step from new sprint on |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | living; sealed at its close | new sprint | new sprint: a task added, with its place and the capacity · close sprint: its status and its closing row · the sync, while the sprint is open | every step from new sprint to release, review and demo |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | living; sealed at its close | new sprint | new sprint: a task added, with its place and the capacity · build task and close task: their task's status · close sprint: the statuses and its closing row · the sync, while the sprint is open | every step from new sprint to release, review and demo |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | living; sealed at its close | new sprint | design task: the Design row and a log row, and the criteria it changes, marked · build task: the status and log rows · close task: the criteria's evidence, the status and the closing row, or a criterion moved in from a task closed as partial · close sprint: `deferred` · the change: a criterion it moves, marked · the sync, while it is open | design task, build task, close task, draft PR, release, review, demo |
 | Design | `docs/plans/<ID>-<slug>-design.md` | living; sealed with its task | design task | design task: a revision, while its task is `to-do` · build task and close task: a departure, marked "Changed in the build, YYYY-MM-DD", or "in the close" · the sync, while its task is open | build task, close task, draft PR, close sprint, review |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | living; deleted at its end | build task | build task: what it found later · new sprint: `addressed by <ID>` · close sprint: back to `open`, or deleted · the sync | new sprint, design task, close task, review |
@@ -62,8 +62,8 @@
   - Takes: the file names of any issue or deferred item it takes;
   - From, for a task taken over from the project: its file, as a path in backticks;
   - Design: a link to its design, once it has one.
-- **A sprint's README** has a header too, whose Status row is `open` or `closed YYYY-MM-DD`.
-- **A sprint's board** is the first table in its README with Task and Days columns. It lists the tasks in the order of work, each by its id in the Task cell, with a Story column, and no status.
+- **A sprint's README** has a header too, with its Status row.
+- **A sprint's board** is the first table in its README with Task and Days columns. It lists the tasks in the order of work, each by its id in the Task cell, with Story and Status columns.
 - **The module codes** open the rows of the architecture's modules table, and of the sprint rules' table; each has Code as its first column.
 - **An issue or a deferred item** opens with a `Status:` line.
 - **Logs:** a task file, a sprint's README, an issue and a deferred item end with a `| Date | Event |` table. A step that changes one adds a row. The other living documents, but `AGENTS.md` and the agent docs, end with a `## Change log` table, `| Date | Change |`. Build task's last two rows open "What shows each criterion, for the close:" and "Built by the build task step". A closing row opens "Closed by the close task step", or "Closed by the close sprint step".
@@ -122,7 +122,7 @@ The tiers, top first:
 | `completed-as-partial` | Closed, with at least one criterion moved to another task at the user's word, or left to the user, as its log says | close task |
 | `deferred` | Left unfinished at its sprint's close. A deferred item carries what it still needs, or nothing when the user dropped it | close sprint |
 
-- A task's status is in its header alone.
+- A task's status is in its header and on its board.
 - **A pull request**, read from git as last fetched, is up once origin holds its task's branch, and merged once the base holds the task's file closed, as a squash merge leaves it.
 - A task that a decision made obsolete stays `to-do`, with a log row saying so. Its sprint's close then defers it with nothing carried.
 - **Sprints:** `open`, set by new sprint; `closed YYYY-MM-DD`, set by close sprint.
@@ -145,7 +145,7 @@ The tiers, top first:
 | A review report | Once the sprint rules list it |
 | A demo | Once its walkthrough says final |
 
-- A sealed document is neither rewritten nor added to, not even by a log row: it holds what was true at its close.
+- A sealed document is neither rewritten nor added to, not even by a log row.
 - A later choice that conflicts with a sealed document is recorded above it: in a decision, and in the living documents. Work that the choice needs is a new task, or the task's that took the change.
 
 ## The life of an issue

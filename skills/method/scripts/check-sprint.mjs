@@ -6,8 +6,9 @@
 //   each, once, one for every module of the architecture and for every task;
 // - the sprints table lists the sprints in order, each with a link to its README and a status, at most
 //   one `open`, and each README says the same;
-// - a sprint's README has its Parent line, its header, its parts, a board of five columns, with no status, and a
-//   capacity that is the sum of the board's days; an older board's Status column is left, and nothing reads it (MTH-9);
+// - a sprint's README has its Parent line, its header, its parts, a board of six columns, with each task's status,
+//   and a capacity that is the sum of the board's days; a board that a sprint opened by 1.4.1 or 1.4.2 has no
+//   Status column, which only a draft must have (MTH-18);
 // - a task file has its title with its id, its Parent line, its header and its parts, and the board says
 //   what the file says of its story and its dependencies, and in a draft of its title too;
 // - in a draft, a task's story is one that its module names and the plan doesn't drop or mark `existing`, or the
@@ -60,7 +61,7 @@ const HEADERS = {
   readme: ['Status', 'Opened', 'Goal', 'Capacity'],
   task: ['Status', 'Story', 'Depends on', 'Takes'],
 };
-const BOARD = ['Task', 'Title', 'Story', 'Depends on', 'Days'];
+const BOARD = ['Task', 'Title', 'Story', 'Depends on', 'Days', 'Status'];
 const LOG = 'Date|Change';
 const REVIEWS = 'Date|After|Report|Picks';
 const ITEM_LOG = 'Date|Event';
@@ -316,7 +317,7 @@ export function checkSprint(dir, { docs } = {}) {
         if (!table) fault(readmeFile, boardPart.line, 'board', 'it has no table with the columns Task and Days');
         else {
           const col = (name) => table.header.indexOf(name);
-          const missing = BOARD.filter((name) => col(name) < 0);
+          const missing = BOARD.filter((name) => col(name) < 0 && (name !== 'Status' || !entry));
           if (missing.length > 0) fault(readmeFile, table.line, 'board', `its board has no ${missing.map((m) => `"${m}"`).join(', ')} column: ${BOARD.join(', ')}`);
           board = {
             col,
@@ -445,6 +446,7 @@ export function checkSprint(dir, { docs } = {}) {
       const said = new Map();
       const say = (id, value, where) => said.set(id, [...(said.get(id) ?? []), { value, where }]);
       for (const t of own) say(t.id, taskState.get(t.id).status, 'in its file');
+      if (board && board.col('Status') >= 0) for (const { id, cells } of board.rows) if (id) say(id, cellText(cells[board.col('Status')] ?? ''), 'on the board');
       for (const [id, places] of said) {
         const left = places.find(({ value }) => value === 'to-do' || value === 'in-progress');
         if (/^closed\b/.test(entry.status) && left)

@@ -26,7 +26,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Architecture | `docs/ARCHITECTURE.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads, changes |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads, changes |
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, creates, changes |
@@ -44,7 +44,7 @@ It also reads the project's code, and any document the task or its design points
      - **else on its own branch,** `git switch -c <branch> <its start>`.
 
      The development cycle names the base and the branch's name; without one, the base is the current branch, and the name is the task's file name without `.md`, in lower case. Where the base tracks a remote, run `git fetch origin`, then bring the base up to date without switching to it: `git fetch origin <the base>:<the base>`, or `git pull --ff-only` where HEAD is on it; where git refuses, since the base holds commits origin lacks, go on from the base as it is. The start is the base, even while another task's pull request waits: git takes what is open along. Start instead from the branch HEAD is on where its commits add what the base lacks beyond its own task's work, such as the sprint's plan, a task, a decision or this task's design; and from a dependency's branch where its work isn't on the base yet. Say so in the closing reply: once that branch is squash-merged, this one is rebased onto the base by fix conflict, at the user's word.
-   - **The marks:** `in-progress` in the task's header, and this row in its log. On the base, it ends "on `<the base>`, with no branch of its own." in place of the branch; under a rule that bars git writes, "with no branch, under the user's git rule.":
+   - **The marks:** `in-progress` in the task's header and on the board, and this row in its log. On the base, it ends "on `<the base>`, with no branch of its own." in place of the branch; under a rule that bars git writes, "with no branch, under the user's git rule.":
 
      ```
      | YYYY-MM-DD | Build started by the build task step, on branch `<branch>`. |

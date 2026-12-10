@@ -19,10 +19,10 @@ The sprint takes the review's pick, M10, and security headers for the hosting, a
 
 ## Board
 
-| Task | Title | Story | Depends on | Days |
-|---|---|---|---|---|
-| [BOK-4](BOK-4-add-a-book-offline.md) | Add a book with the network off | M10 | — | 0.25 |
-| [OPS-3](OPS-3-security-headers.md) | Security headers on every page | the MVP | — | 0.5 |
+| Task | Title | Story | Depends on | Days | Status |
+|---|---|---|---|---|---|
+| [BOK-4](BOK-4-add-a-book-offline.md) | Add a book with the network off | M10 | — | 0.25 | `completed` |
+| [OPS-3](OPS-3-security-headers.md) | Security headers on every page | the MVP | — | 0.5 | `completed` |
 
 ## Log
 

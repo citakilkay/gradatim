@@ -17,9 +17,9 @@ The sprint opens small, with the first change that the phone page in `shelf-web`
 
 ## Board
 
-| Task | Title | Story | Depends on | Days |
-|---|---|---|---|---|
-| [WEB-1](WEB-1-the-day-each-book-was-added.md) | The day each book was added | M2 | — | 0.5 |
+| Task | Title | Story | Depends on | Days | Status |
+|---|---|---|---|---|---|
+| [WEB-1](WEB-1-the-day-each-book-was-added.md) | The day each book was added | M2 | — | 0.5 | `to-do` |
 
 ## Log
 

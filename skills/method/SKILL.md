@@ -42,4 +42,4 @@ It also looks at which of the map's documents exist, and reads git for a pull re
 
 ## Stop
 
-- Where the documents disagree on the state, such as a dependency on the board that names no task file, say which and where, and propose the step that owns the document. Change nothing.
+- Where the documents disagree on the state, such as a task's status on the board and in its file, say which and where, and propose the step that owns the document. Change nothing.

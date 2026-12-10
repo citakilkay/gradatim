@@ -98,7 +98,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
    Read [the rows](assets/rows.md), and write in this order:
    1. **The rows,** while the sprint is open: each deferred task's row in its log, and the sprint's closing row.
    2. **The check:** check-design again, and fix what it names.
-   3. **The statuses,** together: `deferred` in each such task's header; and `closed YYYY-MM-DD` in the README's header and in the rules' row, with the rules' change-log row, and a rule that what it taught changes. This seals the README, and each deferred task with its design.
+   3. **The statuses,** together: `deferred` in each such task's header and on the board; and `closed YYYY-MM-DD` in the README's header and in the rules' row, with the rules' change-log row, and a rule that what it taught changes. This seals the README, and each deferred task with its design.
    4. **The items:** each new one from [its template](assets/deferred-item.md); each file whose task is `completed`, deleted as a plain file, not by `git rm`; and each other taken file back to `Status: open`, with its row.
    5. **The plan:** `delivered` on each story's line, where the story sits whole, with a change-log row; and the roadmap's Progress line, with its row.
    6. **The sync:** run [the sync](../method/references/sync.md) here for the closed sprint, with the main documents as its list: the concept, the MVP, the roadmap, the phases, the architecture, the runbook, `AGENTS.md` and the agent docs. Keep its report as the sync wrote it.
@@ -113,7 +113,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
       On a branch of its own, `git switch -c close-sprint-<n>` comes first. On a task's branch whose pull request is open, `git push origin <branch>` waits for the closing yes. Stage each path by name, a deleted file too: never the whole tree, or a pattern such as `*.md`. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. Under a rule that bars git writes, run none of them, and show them.
 
    Done when the marks are written, the checks end with "0 faults", and the commit is made or its commands shown.
-5. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End in plain text, since a dialog would cover the summary: first each change of the check, shown, deferred, or left with the user's reason; and what the sprint taught. Then:
+5. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. There is something to ship where a task closed `completed` or `completed-as-partial` that no release's Holds line names changed the project's own files, a setup task too: it needs no story. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End in plain text, since a dialog would cover the summary: first each change of the check, shown, deferred, or left with the user's reason; and what the sprint taught. Then:
 
    ```
    **Close sprint: done.**

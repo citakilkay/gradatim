@@ -25,7 +25,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Agent docs | `docs/agents/<topic>.md` | reads |
 | Architecture | `docs/ARCHITECTURE.md` | reads |
 | Sprint rules and index | `docs/sprints/README.md` | reads |
-| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads |
+| Sprint README | `docs/sprints/sprint-<n>/README.md` | reads, changes |
 | Task file | `docs/sprints/sprint-<n>/<ID>-<slug>.md` | reads, changes |
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads |
@@ -88,7 +88,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
       ```
 
    3. **The check:** check-design again, while the task is open, and fix what it names.
-   4. **The status:** `completed` or `completed-as-partial`, in the task's header alone, which seals the task file and its design.
+   4. **The status:** `completed` or `completed-as-partial`, in the task's header and on the board, which seals the task file and its design.
 
    5. **The check** once more, since a sealed file's faults are listed apart.
    6. **The commit,** last, so that it holds the rest, unless a rule of the user's bars git writes, or asks first, which holds it for the closing yes:

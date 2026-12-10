@@ -2,7 +2,8 @@
 // - every relative link resolves, and none points into docs/issues/ or docs/deferred-items/, whose
 //   files are deleted at their end;
 // - each id names something: a task, a decision, a story;
-// - each task has a known status in its header, and a row on its sprint's board, which holds no status (MTH-9);
+// - each task has a known status in its header, and a row on its sprint's board, whose Status column, where the
+//   board has one, says the same (MTH-18);
 // - no sealed document has changed since its seal, nor, while a merge is under way, since a seal only the
 //   branch being merged in holds;
 // - no slot "<…>" is left, outside code, in a document the sync may change, the agent file aside: it
@@ -239,8 +240,8 @@ export function reviewsOf(text, folder = 'docs/sprints') {
   return { line: start, prose, header: table?.header ?? null, rows };
 }
 
-// A sprint's board: the first table with Task and Days columns. An older board's Status column is left as it
-// is, and no check reads it, since a task's status is in its header alone (MTH-9).
+// A sprint's board: the first table with Task and Days columns. Its Status column holds each task's status, as
+// the task's header does. A board that a sprint opened by 1.4.1 or 1.4.2 has none, and is left as it is (MTH-18).
 export function boardOf(text) {
   const board = tablesIn(text).find((table) => table.header.includes('Task') && table.header.includes('Days'));
   if (!board) return null;
@@ -546,7 +547,12 @@ function checkStatuses(files, roles, text, fault, counts) {
       const id = /\b([A-Z]{3}-\d+)\b/.exec(cellText(cells[board.task] ?? ''))?.[1];
       if (!id) continue;
       seen.add(id);
-      if (!own.has(id)) fault(readme, line, 'board row with no file', `${id} has no task file in sprint-${n}`);
+      const entry = own.get(id);
+      if (!entry) fault(readme, line, 'board row with no file', `${id} has no task file in sprint-${n}`);
+      else if (board.status >= 0 && entry.status) {
+        const shown = cellText(cells[board.status] ?? '');
+        if (shown !== entry.status) fault(readme, line, 'status differs', `${id} is ${entry.status} in its file and ${shown || 'blank'} on the board`);
+      }
     }
     for (const [id, entry] of own)
       if (!seen.has(id)) fault(entry.file, entry.line, 'not on the board', readme ? `${id} is missing from sprint-${n}'s board` : `sprint-${n} has no README`);

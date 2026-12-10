@@ -19,12 +19,12 @@ The sprint builds what the rest of the MVP rests on, across four modules: the de
 
 ## Board
 
-| Task | Title | Story | Depends on | Days |
-|---|---|---|---|---|
-| [STO-2](STO-2-device-store.md) | Device store: Dexie schema with sync-ready rows | the MVP | — | 1 |
-| [APP-2](APP-2-offline-app-shell.md) | Offline app shell | M1 | — | 1 |
-| [SHF-3](SHF-3-named-shelves.md) | Shelves the reader names | M2 | STO-2, APP-2 | 1.5 |
-| [BOK-3](BOK-3-add-by-isbn.md) | Add a book by its ISBN | M3 | SHF-3 | 1 |
+| Task | Title | Story | Depends on | Days | Status |
+|---|---|---|---|---|---|
+| [STO-2](STO-2-device-store.md) | Device store: Dexie schema with sync-ready rows | the MVP | — | 1 | `completed` |
+| [APP-2](APP-2-offline-app-shell.md) | Offline app shell | M1 | — | 1 | `completed` |
+| [SHF-3](SHF-3-named-shelves.md) | Shelves the reader names | M2 | STO-2, APP-2 | 1.5 | `completed` |
+| [BOK-3](BOK-3-add-by-isbn.md) | Add a book by its ISBN | M3 | SHF-3 | 1 | `completed` |
 
 ## Log
 

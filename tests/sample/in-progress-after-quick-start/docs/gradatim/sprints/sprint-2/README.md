@@ -15,11 +15,11 @@ The project's own sprint 2, taken over with its ids: SHF-3 in SHF, the shelves (
 
 ## Board
 
-| Task | Title | Story | Depends on | Days |
-|---|---|---|---|---|
-| [SHF-3](SHF-3-shelves.md) | Shelves the reader names | M3 | — | 1.5 |
-| [STO-1](STO-1-books-in-a-file.md) | Keep the books in a file | M4 | SHF-3 | 1 |
-| [BOK-4](BOK-4-books-this-year.md) | The count of books finished this year | M5 | SHF-3 | 1 |
+| Task | Title | Story | Depends on | Days | Status |
+|---|---|---|---|---|---|
+| [SHF-3](SHF-3-shelves.md) | Shelves the reader names | M3 | — | 1.5 | `to-do` |
+| [STO-1](STO-1-books-in-a-file.md) | Keep the books in a file | M4 | SHF-3 | 1 | `to-do` |
+| [BOK-4](BOK-4-books-this-year.md) | The count of books finished this year | M5 | SHF-3 | 1 | `to-do` |
 
 ## Log
 

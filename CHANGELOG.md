@@ -4,6 +4,16 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-10
+
+### Changed
+
+- A sprint's board shows each task's status again, in a Status column that `build-task`, `close-task` and `close-sprint` keep beside the task's header, and the documents' check names a board whose status differs from the task's. A sprint opened under 1.4.1 or 1.4.2 keeps its board as it is; the next sprint has the column. Where each task has a branch of its own, a merge can now stop on those cells.
+
+### Fixed
+
+- `close-sprint` offers the release after a sprint whose closed tasks are only setup work: any change a closed task made to your project's files counts as something to ship.
+
 ## [1.4.2] - 2026-12-09
 
 ### Added

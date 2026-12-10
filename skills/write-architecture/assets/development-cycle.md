@@ -14,7 +14,7 @@ They flow top-down: the concept, the MVP and the phases, the architecture, the s
 ## Ids and statuses
 
 - A decision is `D<n>`, a story `M<n>` or `P<k>.<n>`, and a task its module's code and a number, such as `<CODE>-<n>`. No id is reused.
-- A task is `to-do`, `in-progress`, `completed`, `completed-as-partial` or `deferred`. Its status is in its header alone.
+- A task is `to-do`, `in-progress`, `completed`, `completed-as-partial` or `deferred`. Its status is changed in its header and on its sprint's board together.
 - A task that is `completed`, `completed-as-partial` or `deferred` is sealed, and so is a closed sprint's README: nothing in them is rewritten or added, not even a log row. A later choice that conflicts with a sealed document is recorded above it.
 
 ## The work

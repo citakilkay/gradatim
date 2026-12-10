@@ -14,15 +14,15 @@ The catalogue and the shelves (CAT, SHF), the server and sign-in (INF), and the 
 
 ## Board
 
-| Task | Title | Story | Depends on | Days |
-|---|---|---|---|---|
-| [CAT-1](CAT-1-search-by-isbn.md) | Search by ISBN | M1 | — | 2 |
-| [SHF-1](SHF-1-shelves.md) | Shelves and moving books | M2 | CAT-1 | 2 |
-| [SHF-2](SHF-2-books-added-twice.md) | Fix: a book added twice | M2 | SHF-1 | 0.5 |
-| [INF-1](INF-1-server-sign-in-and-hosting.md) | The server, sign-in and hosting | M4 | — | 3 |
-| [CAT-2](CAT-2-covers-and-the-book-page.md) | Covers and the book page | M1 | CAT-1 | 1.5 |
-| [CAT-3](CAT-3-lookups-within-the-rate-limit.md) | Lookups within the rate limit | M1 | CAT-1 | 1 |
-| [SYN-1](SYN-1-offline-shelves.md) | Offline shelves and the catch-up | M5 | SHF-1, INF-1 | 3 |
+| Task | Title | Story | Depends on | Days | Status |
+|---|---|---|---|---|---|
+| [CAT-1](CAT-1-search-by-isbn.md) | Search by ISBN | M1 | — | 2 | `completed-as-partial` |
+| [SHF-1](SHF-1-shelves.md) | Shelves and moving books | M2 | CAT-1 | 2 | `completed` |
+| [SHF-2](SHF-2-books-added-twice.md) | Fix: a book added twice | M2 | SHF-1 | 0.5 | `to-do` |
+| [INF-1](INF-1-server-sign-in-and-hosting.md) | The server, sign-in and hosting | M4 | — | 3 | `in-progress` |
+| [CAT-2](CAT-2-covers-and-the-book-page.md) | Covers and the book page | M1 | CAT-1 | 1.5 | `to-do` |
+| [CAT-3](CAT-3-lookups-within-the-rate-limit.md) | Lookups within the rate limit | M1 | CAT-1 | 1 | `to-do` |
+| [SYN-1](SYN-1-offline-shelves.md) | Offline shelves and the catch-up | M5 | SHF-1, INF-1 | 3 | `to-do` |
 
 ## Log
 

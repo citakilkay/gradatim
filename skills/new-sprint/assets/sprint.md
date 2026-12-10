@@ -1,6 +1,6 @@
 # The sprint README
 
-*The template of `docs/sprints/sprint-<n>/README.md`, which the new sprint step creates. A task's status is in its own file, and close sprint seals the README. Its Parent line, its header rows, its parts and the five columns of its board are fixed, since `check-sprint` and the sync read them. The Status is `open` in the first draft, as it is once the sprint is listed in the rules.*
+*The template of `docs/sprints/sprint-<n>/README.md`, which the new sprint step creates. Build task, close task and close sprint keep its board's Status column, as each task's header says, and close sprint seals it. Its Parent line, its header rows, its parts and the six columns of its board are fixed, since `check-sprint` and the sync read them. The Status is `open` in the first draft, as it is once the sprint is listed in the rules.*
 
 ````markdown
 # Sprint <n>
@@ -20,9 +20,9 @@ Parent: [the architecture](../../ARCHITECTURE.md)
 
 ## Board
 
-| Task | Title | Story | Depends on | Days |
-|---|---|---|---|---|
-| [<CODE>-<n>](<CODE>-<n>-<slug>.md) | <Title> | <Story ids, or the milestone> | <Task ids, or —> | <days> |
+| Task | Title | Story | Depends on | Days | Status |
+|---|---|---|---|---|---|
+| [<CODE>-<n>](<CODE>-<n>-<slug>.md) | <Title> | <Story ids, or the milestone> | <Task ids, or —> | <days> | `to-do` |
 
 ## Log
 
@@ -31,6 +31,6 @@ Parent: [the architecture](../../ARCHITECTURE.md)
 | YYYY-MM-DD | Opened by the new sprint step: <the tasks, by id>, <days> dev-days |
 ````
 
-- **The board** lists the tasks in the order of work. A task's Story is its story ids joined by ", ", or the milestone for a setup task. Its Days are the plan's estimate, which a design that moves it leaves as it is, and the Capacity's first number is their sum.
+- **The board** lists the tasks in the order of work. A task's Story is its story ids joined by ", ", or the milestone for a setup task. Its Days are the plan's estimate, which a design that moves it leaves as it is, and the Capacity's first number is their sum. Its Status is the one in the task's header: `to-do` at the opening.
 - **The Scope** names only tasks that have files.
 - **The log** holds the sprint's own events: its opening, each task added, as "Add a task" wrote <ID>: <n> dev-days, and its close.
