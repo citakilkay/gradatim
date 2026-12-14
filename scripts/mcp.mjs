@@ -1,9 +1,10 @@
 // The research server that comes with Gradatim (RES-3): Exa's hosted MCP server, free with no key, which research
 // uses for its searches and page reads. It is declared once per kind of host: inline in Claude Code's manifest,
 // .claude-plugin/plugin.json, as an `http` server; in mcp.json at the root, which the Agent Plugins hosts read
-// (Codex, Cursor, GitHub Copilot), as a `streamable-http` server; and in OpenCode's entry, as a `remote` one with
-// OAuth off. The entry keeps its own copy of the address, since scripts/ doesn't ship. scripts/check.mjs holds the
-// three to this list, and scripts/scenario.mjs serves the server to the scenarios that name it.
+// (Codex, Cursor, GitHub Copilot), as a `streamable-http` server; in mcp_config.json at the root, which Antigravity
+// reads, with `url` alone and no `type`; and in OpenCode's entry, as a `remote` one with OAuth off. The entry keeps
+// its own copy of the address, since scripts/ doesn't ship. scripts/check.mjs holds the four to this list, and
+// scripts/scenario.mjs serves the server to the scenarios that name it.
 //
 // Firecrawl was planned beside Exa and stays an outside tool that the user adds: from the owner's machine its
 // keyless server refused every call, and its tools load whole into every Claude Code session.
@@ -14,8 +15,8 @@ export const MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.js
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const SCHEMA_VERSION = (kind) => new RegExp(`^https://agent-plugins\\.org/schemas/(\\d+\\.\\d+\\.\\d+)/${kind}\\.schema\\.json$`);
 
-// What is wrong with one file's servers against the list: each server present, none other, and each exactly
-// { type, url } with the type the file's host reads and the list's address.
+// What is wrong with one file's servers against the list: each server present, none other, and each holding the
+// expected keys ({ type, url } where type is named, or { url } where type is null) with the list's address.
 function serverProblems(servers, type, where, key) {
   if (!isObject(servers)) return [{ where, what: `${key} isn't an object of servers, so its hosts get no research server` }];
   const problems = [];
@@ -31,19 +32,21 @@ function serverProblems(servers, type, where, key) {
       continue;
     }
     const wrong = [];
-    if (server.type !== type) wrong.push(`its type is ${JSON.stringify(server.type)}, not "${type}"`);
+    if (type !== null && server.type !== type) wrong.push(`its type is ${JSON.stringify(server.type)}, not "${type}"`);
     if (server.url !== RESEARCH_SERVERS[name]) wrong.push(`its url is ${JSON.stringify(server.url)}, not ${RESEARCH_SERVERS[name]}`);
-    const extra = Object.keys(server).filter((k) => k !== 'type' && k !== 'url');
-    if (extra.length > 0) wrong.push(`it has ${extra.map((k) => `"${k}"`).join(', ')} beside type and url`);
+    const allowed = type !== null ? ['type', 'url'] : ['url'];
+    const extra = Object.keys(server).filter((k) => !allowed.includes(k));
+    if (extra.length > 0) wrong.push(`it has ${extra.map((k) => `"${k}"`).join(', ')} beside ${allowed.join(' and ')}`);
     if (wrong.length > 0) problems.push({ where, what: `${key}.${name}: ${wrong.join('; ')}` });
   }
   return problems;
 }
 
 // What is wrong with the declarations, each as { where, what }. claudePlugin and agentPlugin are the parsed
-// manifests; agentMcp is the parsed mcp.json, or undefined where the file doesn't exist. A file that is null
-// failed to load, which the check reports by itself, so its checks are skipped here.
-export function researchServerProblems({ claudePlugin, agentPlugin, agentMcp }) {
+// manifests; agentMcp is the parsed mcp.json and antigravityMcp is the parsed mcp_config.json, each undefined where
+// the file doesn't exist. A file that is null failed to load, which the check reports by itself, so its checks are
+// skipped here.
+export function researchServerProblems({ claudePlugin, agentPlugin, agentMcp, antigravityMcp }) {
   const problems = [];
   if (claudePlugin) {
     const where = '.claude-plugin/plugin.json';
@@ -53,15 +56,27 @@ export function researchServerProblems({ claudePlugin, agentPlugin, agentMcp }) 
   if (agentMcp === undefined) problems.push({ where: 'mcp.json', what: `missing, so Codex, Cursor and GitHub Copilot get no research server` });
   else if (agentMcp !== null) {
     const where = 'mcp.json';
-    if (!isObject(agentMcp)) return [...problems, { where, what: `isn't a JSON object` }];
-    for (const key of Object.keys(agentMcp))
-      if (key !== '$schema' && key !== 'mcpServers') problems.push({ where, what: `key "${key}" isn't $schema or mcpServers, the only two its schema allows` });
-    const version = SCHEMA_VERSION('mcp').exec(agentMcp.$schema ?? '')?.[1];
-    const pluginVersion = SCHEMA_VERSION('plugin').exec(agentPlugin?.$schema ?? '')?.[1];
-    if (!version) problems.push({ where, what: `$schema isn't an Agent Plugins MCP schema, such as ${MCP_SCHEMA}` });
-    else if (pluginVersion && version !== pluginVersion)
-      problems.push({ where, what: `$schema's version ${version} differs from plugin.json's ${pluginVersion}, which the hosts require to match` });
-    problems.push(...serverProblems(agentMcp.mcpServers, 'streamable-http', where, 'mcpServers'));
+    if (!isObject(agentMcp)) problems.push({ where, what: `isn't a JSON object` });
+    else {
+      for (const key of Object.keys(agentMcp))
+        if (key !== '$schema' && key !== 'mcpServers') problems.push({ where, what: `key "${key}" isn't $schema or mcpServers, the only two its schema allows` });
+      const version = SCHEMA_VERSION('mcp').exec(agentMcp.$schema ?? '')?.[1];
+      const pluginVersion = SCHEMA_VERSION('plugin').exec(agentPlugin?.$schema ?? '')?.[1];
+      if (!version) problems.push({ where, what: `$schema isn't an Agent Plugins MCP schema, such as ${MCP_SCHEMA}` });
+      else if (pluginVersion && version !== pluginVersion)
+        problems.push({ where, what: `$schema's version ${version} differs from plugin.json's ${pluginVersion}, which the hosts require to match` });
+      problems.push(...serverProblems(agentMcp.mcpServers, 'streamable-http', where, 'mcpServers'));
+    }
+  }
+  if (antigravityMcp === undefined) problems.push({ where: 'mcp_config.json', what: `missing, so Antigravity gets no research server` });
+  else if (antigravityMcp !== null) {
+    const where = 'mcp_config.json';
+    if (!isObject(antigravityMcp)) problems.push({ where, what: `isn't a JSON object` });
+    else {
+      for (const key of Object.keys(antigravityMcp))
+        if (key !== 'mcpServers') problems.push({ where, what: `key "${key}" isn't mcpServers, the only top-level key mcp_config.json allows` });
+      problems.push(...serverProblems(antigravityMcp.mcpServers, null, where, 'mcpServers'));
+    }
   }
   return problems;
 }

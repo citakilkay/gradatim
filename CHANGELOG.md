@@ -4,6 +4,12 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-14
+
+### Added
+
+- Google Antigravity as a sixth supported host (the desktop App, the CLI `agy` and IDE extensions), with `.antigravity-plugin/plugin.json`, `mcp_config.json` declaring Exa's keyless hosted research server (auto-namespaced as `gradatim_exa`), and the Antigravity host map.
+
 ## [1.4.3] - 2026-12-10
 
 ### Changed

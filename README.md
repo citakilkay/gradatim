@@ -4,11 +4,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](docs/guides/install.md#what-you-need)
-[![Hosts: Claude Code, Codex, Copilot, OpenCode, Cursor](https://img.shields.io/badge/Hosts-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20OpenCode%20%C2%B7%20Cursor-111827.svg)](#install)
+[![Hosts: Claude Code, Codex, Copilot, OpenCode, Cursor, Antigravity](https://img.shields.io/badge/Hosts-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20OpenCode%20%C2%B7%20Cursor%20%C2%B7%20Antigravity-111827.svg)](#install)
 
 **One open-source plugin for the entire AI-assisted development cycle.**
 
-Gradatim, Latin for "step by step", takes a software project from its first idea through research, decisions, concept and MVP, architecture, sprints, per-task design and build, draft pull requests, release, periodic reviews, and UI demos. Most AI coding workflows stop at a spec and the code. Gradatim keeps every document true as the work moves, seals completed tasks so their history stays intact, and drops cleanly into existing codebases. It works with Claude Code by default and runs on Codex, GitHub Copilot, OpenCode, and Cursor.
+Gradatim, Latin for "step by step", takes a software project from its first idea through research, decisions, concept and MVP, architecture, sprints, per-task design and build, draft pull requests, release, periodic reviews, and UI demos. Most AI coding workflows stop at a spec and the code. Gradatim keeps every document true as the work moves, seals completed tasks so their history stays intact, and drops cleanly into existing codebases. It works with Claude Code by default and runs on Codex, GitHub Copilot, OpenCode, Cursor, and Antigravity.
 
 [Install](#install) · [Why Gradatim](#why-gradatim) · [Quick start](#quick-start) · [The cycle](#the-cycle) · [Guardrails](#guardrails-and-project-structure) · [Worked example](#see-it-in-action-shelf)
 
@@ -25,7 +25,7 @@ Building with AI coding agents usually breaks down in two places: you stitch tog
 
 ## Install
 
-Requires **Node 20 or later**, **git**, and one of the five supported hosts.
+Requires **Node 20 or later**, **git**, and one of the six supported hosts.
 
 ### Claude Code
 
@@ -35,7 +35,7 @@ claude plugin install gradatim@gradus
 ```
 
 <details>
-<summary><strong>Codex, GitHub Copilot, OpenCode, and Cursor</strong></summary>
+<summary><strong>Codex, GitHub Copilot, OpenCode, Cursor, and Antigravity</strong></summary>
 
 **Codex** (start a new session after installing)
 
@@ -60,6 +60,14 @@ opencode plugin add github:citakilkay/gradatim
 
 ```bash
 git clone https://github.com/citakilkay/gradatim ~/.cursor/plugins/local/gradatim
+```
+
+**Antigravity** (App and IDE extensions: clone into your global plugins folder; or install via the CLI)
+
+```bash
+git clone https://github.com/citakilkay/gradatim ~/.gemini/config/plugins/gradatim
+# or with the Antigravity CLI:
+agy plugin install https://github.com/citakilkay/gradatim
 ```
 
 </details>

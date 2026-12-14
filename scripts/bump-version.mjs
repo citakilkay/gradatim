@@ -39,7 +39,7 @@ const edit =(path, change) => {
   change(manifest);
   writeFileSync(join(root, path), `${JSON.stringify(manifest, null, 2)}\n`);
 };
-for (const path of ['package.json', 'plugin.json', '.claude-plugin/plugin.json']) {
+for (const path of ['package.json', 'plugin.json', '.claude-plugin/plugin.json', '.antigravity-plugin/plugin.json']) {
   edit(path, (manifest) => {
     manifest.version = version;
   });
@@ -57,6 +57,6 @@ const now = new Date();
 const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 writeFileSync(changelogFile, changelog.replace('## [Unreleased]', `## [Unreleased]\n\n## [${version}] - ${today}`));
 
-console.log(`Version ${version} is in the four manifests that carry one, in the install guide's line for the check and in CHANGELOG.md. Checking:`);
+console.log(`Version ${version} is in the five manifests that carry one, in the install guide's line for the check and in CHANGELOG.md. Checking:`);
 const check = spawnSync(process.execPath, [join(root, 'scripts', 'check.mjs')], { stdio: 'inherit' });
 process.exitCode = check.status ?? 1;

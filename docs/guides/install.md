@@ -1,12 +1,12 @@
 # Installing Gradatim
 
-What you need, how to install, update and remove Gradatim on each of its five hosts, how to call a skill there, how to check a project's documents yourself or in CI, and what to do when something goes wrong.
+What you need, how to install, update and remove Gradatim on each of its six hosts, how to call a skill there, how to check a project's documents yourself or in CI, and what to do when something goes wrong.
 
 ## What you need
 
 - **Node 20 or later.** The skills run their checks with it, and need no package installed.
 - **git.** Init sets up a repository, and the build and the close commit their work, unless a rule of yours bars git writes. In a project of several repositories, the build commits in each one it changed.
-- **One of the five hosts:** Claude Code, Codex, GitHub Copilot, OpenCode or Cursor.
+- **One of the six hosts:** Claude Code, Codex, GitHub Copilot, OpenCode, Cursor or Antigravity.
 
 ## Claude Code
 
@@ -84,6 +84,25 @@ On Windows, the folder is `%USERPROFILE%\.cursor\plugins\local\gradatim`. Then r
 - **Update:** `git -C ~/.cursor/plugins/local/gradatim pull`, then reload the window.
 - **Remove:** delete that folder, then reload the window.
 
+## Antigravity
+
+In Antigravity App and IDE extensions (and shared with the CLI), clone the repository into your global plugins folder:
+
+```bash
+git clone https://github.com/citakilkay/gradatim ~/.gemini/config/plugins/gradatim
+```
+
+On Windows, the folder is `%USERPROFILE%\.gemini\config\plugins\gradatim`. Gradatim loads automatically in new sessions and appears under **Customizations > Installed** in the App (restart or reload if a newly cloned folder does not appear right away). For one project only, clone it into `.agents/plugins/gradatim` at that project's root instead.
+
+With the Antigravity CLI (`agy`):
+
+```bash
+agy plugin install https://github.com/citakilkay/gradatim
+```
+
+- **Update:** `git -C ~/.gemini/config/plugins/gradatim pull` (or reinstall with `agy plugin install https://github.com/citakilkay/gradatim`).
+- **Remove:** delete `~/.gemini/config/plugins/gradatim`, uninstall Gradatim from **Customizations > Installed** in the App, or run `agy plugin uninstall gradatim` in the CLI.
+
 ## Exa
 
 Research's searches, and the pages it reads, go through Exa's hosted server, which comes with Gradatim in its free form, with no key and no setup. It gets the topics' words and the pages' addresses, sent from your network as any web request is, and nothing about you. Exa may use the queries to train its models, as [its privacy policy](https://exa.ai/privacy-policy) says; [its terms](https://exa.ai/terms) cover the rest. Its free use is rate-limited and needs a direct IPv4 connection. Research's first reply that uses Exa says so, and how to turn it off.
@@ -95,6 +114,7 @@ Research's searches, and the pages it reads, go through Exa's hosted server, whi
 | GitHub Copilot | In VS Code, the list of MCP servers. The CLI has no switch for one plugin's server: `copilot plugin disable gradatim` turns off the whole plugin |
 | OpenCode | A server of the same name in your `opencode.json`, switched off: `"mcp": {"servers": {"exa": {"type": "remote", "url": "https://mcp.exa.ai/mcp", "disabled": true}}}` |
 | Cursor | Its MCP settings. Cursor asks before it uses an MCP tool |
+| Antigravity | In the App, open **Customizations > Installed > MCP Servers**, click More actions beside `gradatim_exa` and choose **Disable**. In the CLI, run `/mcp` or `agy mcp disable gradatim_exa` |
 
 With a key of your own, add Exa as your own server with its key, as [Exa's MCP page](https://exa.ai/docs/get-started/exa-mcp) shows, and turn Gradatim's off. Firecrawl doesn't come with Gradatim: [its MCP page](https://docs.firecrawl.dev/mcp-server) shows how to add it with a sign-in or a key, and research uses it where you have.
 
@@ -109,13 +129,14 @@ Each skill's guide names it, such as `init-project` for the first step. On every
 | GitHub Copilot | In Copilot CLI, name the skill with a slash in your prompt: "Use the /init-project skill". `/skills info` shows which plugin a skill came from. In VS Code, the skills also appear as slash commands. Copilot may start a skill on its own when your prompt matches its description |
 | OpenCode | Ask for the skill by its name: "Use the init-project skill". OpenCode may also start one on its own from its description |
 | Cursor | Type `/` in the Agent chat and pick the skill, which then applies to that one message. Cursor may also start a skill on its own when its description fits the task |
+| Antigravity | Type `/` and pick the skill (`/<skill>`), or ask in your own words. Antigravity loads skills from their descriptions. A workspace skill in `.agents/skills/` wins over global plugins |
 
 ## Checking the documents yourself, or in CI
 
 Each sync runs one check of the project's documents: their links, ids, statuses and seals, and the checks of the plan, the architecture, the sprints and the designs, the release record and the demos, where those exist. You can run it yourself in the project's folder, with git and Node 20 or later:
 
 ```sh
-npx --yes "github:citakilkay/gradatim#v1.4.3" check
+npx --yes "github:citakilkay/gradatim#v1.5.0" check
 ```
 
 It prints each fault as `<path>:<line>  <kind>  <what>`, then the faults of sealed documents, which no step changes, then its notes, and a last line that names what it checked and ends with the number of faults. It exits with 0 when it finds no fault, 1 when it finds one, and 2 in a folder that holds no Gradatim project, such as the folder above a project's repositories. Name a project's folder after `check` to check one elsewhere. It writes nothing, and reads nothing from the network once it is downloaded.
@@ -129,7 +150,7 @@ In a project's CI, such as a GitHub Actions job:
 - uses: actions/setup-node@v4
   with:
     node-version: 20
-- run: npx --yes "github:citakilkay/gradatim#v1.4.3" check
+- run: npx --yes "github:citakilkay/gradatim#v1.5.0" check
 ```
 
 `fetch-depth: 0` gives the check the whole history. A shallow clone makes the last commit every seal's, so a sealed document changed in an earlier commit would pass unseen. A project begun on an older version of Gradatim may list faults on its first run, in documents of an older shape: the step that owns each document fixes them.
@@ -140,5 +161,6 @@ In a project's CI, such as a GitHub Actions job:
 - **Research doesn't use Exa.** It is turned off, past its free limit, or out of reach: its free use needs a direct IPv4 connection, so behind IPv6, a VPN or a proxy it refuses. Research then goes on with Firecrawl where you added it, then with your host's own web search and fetch, and says so in its reply and in each report. [Exa](#exa) says how to turn it back on, or to use a key of your own. Keys go in your host's MCP settings or in your environment, never in the project's files.
 - **A page isn't published.** Only Claude Code publishes a page, on claude.ai, with a Pro, Max, Ultra, Team or Enterprise plan, once you have run `/login`. A step that makes a page offers to publish it at its closing question, and draft PR publishes its explainer with no question. Only you see a published page until you open it and share it there. Elsewhere, or under a rule of yours against publishing, the page is a file in the project's `docs/artifacts/`: open it in a browser.
 - **A project's hook refuses a write.** Gradatim never goes round it, and changes no hook or setting itself. It names the hook and its file, and asks whether you let the write through or the step stops there. Init asks first, before anything else, about a hook that refuses writes where Gradatim's documents go.
-- **A skill of the same name.** On Claude Code, Gradatim's skill stays apart under its full name, `/gradatim:<skill>`. On GitHub Copilot, a project's or your own skill of the same name wins over Gradatim's, and on OpenCode the two can clash.
+- **A skill of the same name.** On Claude Code, Gradatim's skill stays apart under its full name, `/gradatim:<skill>`. On GitHub Copilot and Antigravity, a project's own skill of the same name wins over Gradatim's, and on OpenCode the two can clash.
+- **Antigravity's terminal sandbox blocks network or a rebase.** Global plugin scripts run inside the sandbox, while checks that reach the web or start a local app server for a browser check run outside it: approve the unsandboxed command when the agent asks. On Windows, a local server for a browser check starts as a background task outside the sandbox, and `git rebase --continue` clears `GIT_EDITOR` outside the sandbox.
 - **A check is refused, or Node is missing.** A step that can't run one of its commands gives you the command to run yourself. Install Node 20 or later where a step's check can't start.

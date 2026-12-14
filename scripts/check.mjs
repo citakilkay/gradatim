@@ -42,6 +42,12 @@ const files = execFileSync('git', ['ls-files', '-z', '-co', '--exclude-standard'
 const AGENT_PLUGINS_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
 const AGENT_PLUGINS_KEYS = ['$schema', 'name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords', 'extensions'];
 const AGENT_PLUGINS_NAME = /^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/;
+const ANTIGRAVITY_SCHEMA = 'https://antigravity.google/schemas/v1/plugin.json';
+const ANTIGRAVITY_KEYS = [
+  '$schema', 'name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository',
+  'license', 'keywords', 'logo', 'suggestedPrompts', 'disabled', 'skills', 'extensions',
+];
+const LOGO_EXT = /\.(?:png|svg|jpe?g|webp)$/i;
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
@@ -62,11 +68,13 @@ function readJson(path) {
 const pkg = readJson('package.json') ?? {};
 const agentPlugin = readJson('plugin.json');
 const claudePlugin = readJson('.claude-plugin/plugin.json');
+const antigravityPlugin = readJson('.antigravity-plugin/plugin.json');
 const claudeMarket = readJson('.claude-plugin/marketplace.json');
 const codexMarket = readJson('.agents/plugins/marketplace.json');
-// mcp.json, beside plugin.json, which declares the research server for the Agent Plugins hosts (RES-3); undefined where
-// it doesn't exist, which its own check reports.
+// mcp.json (Agent Plugins hosts, RES-3) and mcp_config.json (Antigravity, FND-8), each undefined where it doesn't
+// exist, which its own check reports.
 const agentMcp = existsSync(join(root, 'mcp.json')) ? readJson('mcp.json') : undefined;
+const antigravityMcp = existsSync(join(root, 'mcp_config.json')) ? readJson('mcp_config.json') : undefined;
 const { name, version } = pkg;
 
 if (!KEBAB.test(name ?? '') || name.length > 64)
@@ -95,14 +103,16 @@ if (existsSync(join(root, INSTALL_GUIDE)))
     if (tag !== version) error(INSTALL_GUIDE, `the check's line names v${tag}, not package.json's v${version}: npm run bump writes it`);
 
 // One name, one version and one license in every manifest that has the keys. Two descriptions: the root plugin.json
-// says package.json's, and Claude Code's manifest, which says it is a Claude Code plugin, gives its marketplace entry's.
-for (const [path, manifest] of [['plugin.json', agentPlugin], ['.claude-plugin/plugin.json', claudePlugin]]) {
+// and Antigravity's manifest say package.json's, and Claude Code's manifest, which says it is a Claude Code plugin,
+// gives its marketplace entry's.
+for (const [path, manifest] of [['plugin.json', agentPlugin], ['.claude-plugin/plugin.json', claudePlugin], ['.antigravity-plugin/plugin.json', antigravityPlugin]]) {
   if (!manifest) continue;
   if (manifest.name !== name) error(path, `name "${manifest.name}" differs from package.json's "${name}"`);
   if (manifest.version !== version) error(path, `version "${manifest.version}" differs from package.json's "${version}"`);
-  if (path === 'plugin.json' && manifest.description !== pkg.description) warn(path, `the description differs from package.json's`);
+  if ((path === 'plugin.json' || path === '.antigravity-plugin/plugin.json') && manifest.description !== pkg.description)
+    warn(path, `the description differs from package.json's`);
 }
-for (const [path, manifest] of [['package.json', pkg], ['plugin.json', agentPlugin], ['.claude-plugin/plugin.json', claudePlugin]]) {
+for (const [path, manifest] of [['package.json', pkg], ['plugin.json', agentPlugin], ['.claude-plugin/plugin.json', claudePlugin], ['.antigravity-plugin/plugin.json', antigravityPlugin]]) {
   if (!manifest) continue;
   if (manifest.license !== 'MIT') error(path, `license "${manifest.license}" isn't MIT`);
   if (typeof manifest.description !== 'string' || !manifest.description.trim()) error(path, `no description`);
@@ -138,6 +148,56 @@ if (agentPlugin) {
   for (const key of ['displayName', 'shortDescription'])
     if (typeof listing[key] === 'string' && listing[key].length > 30)
       error(at, `the com.openai interface's ${key} is ${listing[key].length} characters; OpenAI's cap is 30`);
+}
+
+// Antigravity's manifest, which takes precedence over root plugin.json in Antigravity App, CLI and IDE.
+if (antigravityPlugin) {
+  const at = '.antigravity-plugin/plugin.json';
+  for (const key of Object.keys(antigravityPlugin))
+    if (!ANTIGRAVITY_KEYS.includes(key)) error(at, `key "${key}" isn't in Antigravity's plugin schema`);
+  if (antigravityPlugin.$schema !== ANTIGRAVITY_SCHEMA) error(at, `$schema isn't ${ANTIGRAVITY_SCHEMA}`);
+  if (!KEBAB.test(antigravityPlugin.name ?? '') || antigravityPlugin.name.length > 64)
+    error(at, `name "${antigravityPlugin.name}" isn't 1 to 64 lowercase letters, digits and single hyphens`);
+  for (const key of ['displayName', 'version', 'description', 'homepage', 'license'])
+    if (key in antigravityPlugin && typeof antigravityPlugin[key] !== 'string') error(at, `${key} isn't a string`);
+  if ('author' in antigravityPlugin) {
+    if (typeof antigravityPlugin.author !== 'string' && !isObject(antigravityPlugin.author))
+      error(at, `author isn't a string or an object`);
+    else if (isObject(antigravityPlugin.author))
+      for (const [key, value] of Object.entries(antigravityPlugin.author))
+        if (!['name', 'url'].includes(key) || typeof value !== 'string')
+          error(at, `author.${key} isn't name or url, as a string`);
+  }
+  if ('repository' in antigravityPlugin) {
+    if (typeof antigravityPlugin.repository !== 'string' && !isObject(antigravityPlugin.repository))
+      error(at, `repository isn't a string or an object`);
+    else if (isObject(antigravityPlugin.repository))
+      for (const [key, value] of Object.entries(antigravityPlugin.repository))
+        if (!['type', 'url'].includes(key) || typeof value !== 'string')
+          error(at, `repository.${key} isn't type or url, as a string`);
+  }
+  if ('keywords' in antigravityPlugin && !(Array.isArray(antigravityPlugin.keywords) && antigravityPlugin.keywords.every((k) => typeof k === 'string')))
+    error(at, `keywords isn't a list of strings`);
+  if ('disabled' in antigravityPlugin && typeof antigravityPlugin.disabled !== 'boolean')
+    error(at, `disabled isn't a boolean`);
+  if ('logo' in antigravityPlugin) {
+    const logo = antigravityPlugin.logo;
+    if (typeof logo !== 'string' || !logo.trim()) error(at, `logo isn't a non-empty relative path`);
+    else if (/^[a-z][a-z0-9+.-]*:/i.test(logo) || logo.startsWith('/') || logo.startsWith('\\'))
+      error(at, `logo "${logo}" must be a relative path, not a URL or absolute path`);
+    else if (!LOGO_EXT.test(logo))
+      error(at, `logo "${logo}" doesn't end in .png, .svg, .jpg, .jpeg or .webp`);
+    else {
+      const target = resolve(root, logo);
+      if (relative(root, target).startsWith('..') || !existsSync(target))
+        error(at, `logo "${logo}" doesn't resolve to an existing file inside the repository`);
+    }
+  }
+  if ('suggestedPrompts' in antigravityPlugin) {
+    const prompts = antigravityPlugin.suggestedPrompts;
+    if (!Array.isArray(prompts) || prompts.length < 1 || prompts.length > 3 || !prompts.every((p) => typeof p === 'string' && p.trim().length > 0))
+      error(at, `suggestedPrompts isn't a list of 1 to 3 non-empty strings`);
+  }
 }
 
 // Claude Code's marketplace, which Copilot also reads, and Codex's: one name, and an entry for
@@ -177,10 +237,13 @@ if (codexMarket) {
   }
 }
 
-// The research server that comes with Gradatim, declared alike in Claude Code's manifest, mcp.json and OpenCode's
-// entry, against the one list in scripts/mcp.mjs (RES-3). npm ships mcp.json, and the outside tools' page names it.
-for (const { where, what } of researchServerProblems({ claudePlugin, agentPlugin, agentMcp })) error(where, what);
+// The research server that comes with Gradatim, declared alike in Claude Code's manifest, mcp.json, mcp_config.json
+// and OpenCode's entry, against the one list in scripts/mcp.mjs (RES-3, FND-8). npm ships the manifests and MCP
+// files, and the outside tools' page names the server.
+for (const { where, what } of researchServerProblems({ claudePlugin, agentPlugin, agentMcp, antigravityMcp })) error(where, what);
 if (!(pkg.files ?? []).includes('mcp.json')) error('package.json', `the files list lacks mcp.json, so an npm install gives Codex, Cursor and GitHub Copilot no research server`);
+if (!(pkg.files ?? []).includes('.antigravity-plugin/')) error('package.json', `the files list lacks .antigravity-plugin/, so an npm install gives Antigravity no manifest`);
+if (!(pkg.files ?? []).includes('mcp_config.json')) error('package.json', `the files list lacks mcp_config.json, so an npm install gives Antigravity no research server`);
 const outsideToolsPath = 'skills/method/references/optional-tools.md';
 const outsideTools = existsSync(join(root, outsideToolsPath)) ? readFileSync(join(root, outsideToolsPath), 'utf8') : '';
 for (const [server, address] of Object.entries(RESEARCH_SERVERS))
@@ -1013,7 +1076,7 @@ for (const target of claudeFound ? ['.', '.claude-plugin/plugin.json'] : []) {
 for (const line of errors) console.log(`error    ${line}`);
 for (const line of warnings) console.log(`warning  ${line}`);
 console.log(
-  `checked 6 manifests, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, ${mapNames.length} host maps, ` +
+  `checked 8 manifests, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, ${mapNames.length} host maps, ` +
     `${steps.length} steps and ${documentCount} documents in the method, ` +
     `${runner ? `${scenarioCount} scenarios` : `no scenarios, since the runner isn't in this tree`}, ` +
     `${linkCount} links in ${markdownFiles.length} Markdown files, ` +

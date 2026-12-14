@@ -65,7 +65,7 @@ export function handedOffKinds(text, kinds) {
 // What a skill's code span may not name (writing rule 12): a model, by its family or its id, a provider, or an
 // effort level. A bare "low", "medium" or "high" is also a severity or a confidence, as in close task's review
 // and research's report, so it counts only on a line that speaks of effort.
-const FAMILIES = /\b(?:haiku|sonnet|opus|fable)\b/i;
+const FAMILIES = /\b(?:haiku|sonnet|opus|fable|gemini(?!\.md\b))\b/i;
 const PROVIDERS = /\b(?:anthropic|bedrock|vertex|openai|deepseek|openrouter)\b/i;
 const EFFORT = /^(?:xhigh|max)$|\beffort\b/i;
 const LEVELS = /^(?:low|medium|high)$/i;

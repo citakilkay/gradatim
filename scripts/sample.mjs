@@ -6,8 +6,8 @@
 // none is read while someone works in this repository; the runner takes the suffix off.
 export const HOST_READ_NAMES = [
   'AGENTS.md', 'AGENTS.override.md', 'CLAUDE.md', 'CLAUDE.local.md', 'GEMINI.md', '.cursorrules',
-  '.gitignore', '.gitattributes', '.gitmodules', '.env', '.mcp.json', 'opencode.json', 'opencode.jsonc',
-  '.claude', '.agents', '.codex', '.cursor', '.opencode', '.github', '.vscode',
+  '.gitignore', '.gitattributes', '.gitmodules', '.env', '.mcp.json', 'mcp_config.json', 'opencode.json', 'opencode.jsonc',
+  '.claude', '.agents', '.agent', '_agents', '_agent', '.codex', '.cursor', '.opencode', '.github', '.vscode',
 ];
 
 // A Git cell's "aside on the base": the layer goes on the repository's base, main or the one "yes, on <base>" names (PRQ-3).
