@@ -48,6 +48,12 @@ At any time, [method](../docs/guides/method.md) tells where a project stands and
 - A one-off script or a change of a few lines: the cycle's planning costs more than it saves there.
 - Work an agent should do unattended: each step asks for your answers, and waits for your yes.
 
+## Questions developers ask
+
+- **Agile:** [Is there an Agile workflow plugin for Claude Code?](agile-workflow-for-claude-code.md) Each job on a team and each event of a sprint, with the step that does it.
+- **Compared:** [Which workflow plugin should I use with Claude Code?](claude-code-workflow-plugins-compared.md) Gradatim beside three other plugins, and where each fits better.
+- **Docs in sync:** [Which Claude Code plugin keeps documentation in sync with the code?](keep-docs-in-sync-with-code.md) How each close brings the documents in line with the code.
+
 ## The source
 
-Gradatim is on GitHub, at [citakilkay/gradatim](https://github.com/citakilkay/gradatim), under the MIT license. [The changelog](../CHANGELOG.md) says what each version changed.
+Gradatim is on GitHub, at [citakilkay/gradatim](https://github.com/citakilkay/gradatim), under the MIT license. [The changelog](../CHANGELOG.md) says what each version changed. Its name is Latin for "step by step".

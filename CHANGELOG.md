@@ -4,6 +4,12 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-17
+
+### Added
+
+- Three pages on the site, each titled as a question developers ask: how Gradatim's cycle maps to an Agile team's jobs and events, how it compares with other plugins for a whole project, and how it keeps a project's documents in sync with the code.
+
 ## [1.5.1] - 2026-12-17
 
 ### Added

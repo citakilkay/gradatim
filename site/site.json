@@ -159,6 +159,29 @@
           "description": "Checks that Gradatim works in your host, from the install to the steps that every skill shares."
         }
       ]
+    },
+    {
+      "name": "Questions",
+      "pages": [
+        {
+          "source": "site/agile-workflow-for-claude-code.md",
+          "label": "Agile",
+          "title": "Is there an Agile workflow plugin for Claude Code?",
+          "description": "How Gradatim, an Agile development cycle with AI agents for Claude Code, gives each team job and sprint event a step of its own, and where its cycle differs."
+        },
+        {
+          "source": "site/claude-code-workflow-plugins-compared.md",
+          "label": "Compared",
+          "title": "Spec Kit vs BMAD Method vs Superpowers vs Gradatim: which should I use with Claude Code?",
+          "description": "When to use Gradatim, Superpowers, Spec Kit or the BMAD Method with Claude Code: what each is built for, where each fits better, and each one's limits."
+        },
+        {
+          "source": "site/keep-docs-in-sync-with-code.md",
+          "label": "Docs in sync",
+          "title": "Which Claude Code plugin keeps documentation in sync with the code?",
+          "description": "How Gradatim keeps a project's architecture, roadmap and other docs in line with the code at each close of a task or a sprint, with a check your CI can run."
+        }
+      ]
     }
   ]
 }
