@@ -21,6 +21,7 @@ import { handOffProblems, handedOffKinds, kindsIn, mapModelProblems, mapModels, 
 import { RESEARCH_SERVERS, opencodeServerProblems, researchServerProblems } from './mcp.mjs';
 import { parseFrontmatter } from './frontmatter.mjs';
 import { GUIDES_DIR, guideProblems } from './guides.mjs';
+import { siteProblems } from './site.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -832,6 +833,20 @@ for (const { where, what } of guideProblems({
 }))
   error(where, what);
 
+// ---- Site -----------------------------------------------------------------------------------
+
+// The site on GitHub Pages, which ./site.mjs builds from site/site.json, site/home.md and the guides: the config and
+// its sources, the cycle's loops nested or apart, the fonts as woff2 files with their licences, every guide a page
+// once, unique addresses, titles and descriptions, a build with no broken link or anchor and nothing its renderer
+// refuses, one h1 a page, no script but the home page's JSON-LD, no on* attribute, nothing loaded from another host,
+// no raw colour in a page, unique ids, the home page linking every page and holding the list its cycle is drawn
+// from, site.css with only the variables it declares, its raw colours in :root and its text at WCAG AA's contrast,
+// and every manifest's homepage the site. A description past 160 characters, and fonts past 60 KB, warn. It reads no
+// network and no git. The rules are in ./site.mjs, which its tests cover.
+const site = siteProblems(root);
+for (const { where, what } of site.errors) error(where, what);
+for (const { where, what } of site.warnings) warn(where, what);
+
 // ---- Tests ----------------------------------------------------------------------------------
 
 // Each state of the sample has its row and its folder, and a name that a host or git reads ends in ".sample" there;
@@ -1076,7 +1091,7 @@ for (const target of claudeFound ? ['.', '.claude-plugin/plugin.json'] : []) {
 for (const line of errors) console.log(`error    ${line}`);
 for (const line of warnings) console.log(`warning  ${line}`);
 console.log(
-  `checked 8 manifests, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, ${mapNames.length} host maps, ` +
+  `checked 8 manifests, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, the site's ${site.pageCount} pages, ${mapNames.length} host maps, ` +
     `${steps.length} steps and ${documentCount} documents in the method, ` +
     `${runner ? `${scenarioCount} scenarios` : `no scenarios, since the runner isn't in this tree`}, ` +
     `${linkCount} links in ${markdownFiles.length} Markdown files, ` +

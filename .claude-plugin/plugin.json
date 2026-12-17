@@ -1,12 +1,12 @@
 {
   "name": "gradatim",
   "displayName": "Gradatim",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "A Claude Code plugin that takes a software project from its first idea to release, step by step, and keeps every document true as the work moves.",
   "author": {
     "name": "Ilkay Citak"
   },
-  "homepage": "https://github.com/citakilkay/gradatim",
+  "homepage": "https://citakilkay.github.io/gradatim/",
   "repository": "https://github.com/citakilkay/gradatim",
   "privacyPolicyUrl": "https://github.com/citakilkay/gradatim#privacy",
   "license": "MIT",

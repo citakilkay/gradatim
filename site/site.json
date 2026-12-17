@@ -1,0 +1,164 @@
+{
+  "url": "https://citakilkay.github.io/gradatim/",
+  "repository": "https://github.com/citakilkay/gradatim",
+  "image": {
+    "source": "site/social-preview.png",
+    "alt": "Gradatim, a Claude Code plugin: from idea to release, no drift. Open source, MIT."
+  },
+  "icon": ".claude-plugin/icon.png",
+  "indexNowKey": "adc942e63bbd5f521cfdc89190201d07",
+  "fonts": [
+    { "source": "site/fonts/space-grotesk-latin-wght.woff2", "licence": "site/fonts/space-grotesk-OFL.txt", "preload": true },
+    { "source": "site/fonts/geist-mono-latin-wght.woff2", "licence": "site/fonts/geist-mono-OFL.txt" }
+  ],
+  "verification": [
+    { "name": "google-site-verification", "content": "RsDllVcGCZxxLvacpwEGE1FuU9syWagE8YZdM8jewJk" },
+    { "name": "msvalidate.01", "content": "FE1913640DD42C5560F6341B0319750D" }
+  ],
+  "home": {
+    "source": "site/home.md",
+    "title": "Gradatim: an Agile development cycle with AI agents, a Claude Code plugin",
+    "description": "A Claude Code plugin built around an Agile development cycle with AI agents: it takes a software project from its first idea to release, step by step."
+  },
+  "notFound": {
+    "source": "site/404.md",
+    "title": "Page not found · Gradatim"
+  },
+  "sections": [
+    {
+      "name": "Start here",
+      "pages": [
+        {
+          "source": "docs/guides/install.md",
+          "label": "Install",
+          "title": "Install Gradatim on Claude Code, Codex, GitHub Copilot, OpenCode, Cursor or Antigravity",
+          "description": "How to install, update and remove Gradatim on each of its six hosts, call a skill there, and check a project's documents in CI."
+        },
+        {
+          "source": "docs/guides/example.md",
+          "label": "Worked example",
+          "title": "A worked example: one project from its idea to its release with Gradatim",
+          "description": "Shelf, a made-up book tracker, taken through every step of the cycle, with the files that each step wrote for it."
+        }
+      ]
+    },
+    {
+      "name": "The cycle",
+      "numbered": true,
+      "loops": [
+        { "name": "The sprint loop", "from": "docs/guides/new-sprint.md", "to": "docs/guides/close-sprint.md" },
+        { "name": "The task loop", "from": "docs/guides/design-task.md", "to": "docs/guides/draft-pr.md" },
+        { "from": "docs/guides/record-demo.md", "to": "docs/guides/fix-merge-conflict.md" }
+      ],
+      "pages": [
+        {
+          "source": "docs/guides/init-project.md",
+          "label": "Init",
+          "title": "Init: start a project with an AI coding agent, from an idea or from existing code",
+          "description": "Sets up git and an AGENTS.md with your idea, who works on the project and the order of its documents, or a quick start on code you have."
+        },
+        {
+          "source": "docs/guides/research-topics.md",
+          "label": "Research",
+          "title": "Research: an AI agent researches your idea's options, risks and trade-offs",
+          "description": "Researches the topics your idea raises in cited reports that set out the options, risks and trade-offs, and decides nothing for you."
+        },
+        {
+          "source": "docs/guides/decide-direction.md",
+          "label": "Decide",
+          "title": "Decide: settle a project's direction with an AI agent, and record each decision",
+          "description": "Asks you about the choices your idea and its research left open, in rounds, until you agree, then records each decision."
+        },
+        {
+          "source": "docs/guides/write-concept.md",
+          "label": "Concept",
+          "title": "Concept: plan the MVP, the roadmap and the phases as estimated stories",
+          "description": "Writes the concept, the MVP, the roadmap and the phases from your decisions, as stories with estimates, and an overview page."
+        },
+        {
+          "source": "docs/guides/write-architecture.md",
+          "label": "Architecture",
+          "title": "Architecture: write the architecture, the runbook and the agent docs from your stack",
+          "description": "Writes the architecture, the runbook and the docs your AI agent reads, from the stack and structure you choose, and records each choice."
+        },
+        {
+          "source": "docs/guides/new-sprint.md",
+          "label": "New sprint",
+          "title": "New sprint: plan a sprint's backlog of tasks for AI agents, in the order of work",
+          "description": "Plans the next sprint as a board of tasks in the order of work, sized to the sprint, or adds a task to the open sprint."
+        },
+        {
+          "source": "docs/guides/design-task.md",
+          "label": "Design task",
+          "title": "Design task: brainstorm a task with an AI agent before any code is written",
+          "description": "Brainstorms a task with you, one question at a time, and writes its design: a guide for the build, step by step."
+        },
+        {
+          "source": "docs/guides/build-task.md",
+          "label": "Build task",
+          "title": "Build task: build a designed task with an AI agent, criterion by criterion",
+          "description": "Builds a task of the open sprint from its design, and shows each acceptance criterion with its evidence."
+        },
+        {
+          "source": "docs/guides/close-task.md",
+          "label": "Close task",
+          "title": "Close task: check the acceptance criteria, review the code and update stale docs",
+          "description": "Shows each acceptance criterion, runs a code review you pick fixes from, brings stale documents in line, and seals the task."
+        },
+        {
+          "source": "docs/guides/draft-pr.md",
+          "label": "Draft PR",
+          "title": "Draft PR: open a draft pull request, with an explainer page for a large change",
+          "description": "Opens a draft pull request for a task or for any two branches, with a description, and an explainer page when the change is large."
+        },
+        {
+          "source": "docs/guides/close-sprint.md",
+          "label": "Close sprint",
+          "title": "Close sprint: wrap up a sprint, defer what is left and bring the docs in line",
+          "description": "Closes the open sprint: shows its critical changes again, defers what is left, brings the main documents in line, and seals it."
+        },
+        {
+          "source": "docs/guides/ship-release.md",
+          "label": "Release",
+          "title": "Release: ship by the runbook, check the release, and roll it back when it fails",
+          "description": "Ships a release by the project's runbook, checks it once it is out, records it, and rolls it back when the check fails."
+        },
+        {
+          "source": "docs/guides/review-project.md",
+          "label": "Review",
+          "title": "Review: rank improvements to a built project's architecture, UX and features",
+          "description": "Reviews the project as built and ranks improvements to its architecture, UX and features in one report, whose picks become stories."
+        },
+        {
+          "source": "docs/guides/record-demo.md",
+          "label": "Demo",
+          "title": "Demo: record a paced video walkthrough of a feature in your app's UI",
+          "description": "Records a short, paced video of the feature you ask for, or of the whole UI, with your project's own Playwright."
+        },
+        {
+          "source": "docs/guides/fix-merge-conflict.md",
+          "label": "Fix conflict",
+          "title": "Fix conflict: resolve merge and rebase conflicts by what each side meant",
+          "description": "Resolves the conflicts of a merge or a rebase by what each side meant, checks the result, and commits it."
+        }
+      ]
+    },
+    {
+      "name": "At any time",
+      "pages": [
+        {
+          "source": "docs/guides/method.md",
+          "label": "Method",
+          "title": "Method: where a project stands, and the step to run next",
+          "description": "Tells where a Gradatim project stands and the step to run next, and answers what the method holds."
+        },
+        {
+          "source": "docs/guides/hello.md",
+          "label": "Hello",
+          "title": "Hello: check that Gradatim works in your host",
+          "description": "Checks that Gradatim works in your host, from the install to the steps that every skill shares."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "gradatim",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Takes a software project from its first idea to release with an AI coding agent, step by step, and keeps every document true as the work moves.",
   "keywords": [
@@ -13,7 +13,7 @@
   ],
   "license": "MIT",
   "author": "Ilkay Citak",
-  "homepage": "https://github.com/citakilkay/gradatim",
+  "homepage": "https://citakilkay.github.io/gradatim/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/citakilkay/gradatim.git"
@@ -37,7 +37,8 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "bump": "node scripts/bump-version.mjs",
-    "guides": "node scripts/guides.mjs"
+    "guides": "node scripts/guides.mjs",
+    "site": "node scripts/site.mjs"
   },
   "engines": {
     "node": ">=20"

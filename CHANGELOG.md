@@ -4,6 +4,12 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-17
+
+### Added
+
+- [Gradatim's site](https://citakilkay.github.io/gradatim/), with a page for each step's guide, the install guide and the worked example, each also in Markdown, with a sitemap and an `llms.txt`. The manifests' homepage is now the site.
+
 ## [1.5.0] - 2026-12-14
 
 ### Added
