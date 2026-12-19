@@ -2,7 +2,7 @@
 
 Architecture docs and a roadmap that go stale after a few AI coding tasks are what Gradatim fixes: a Claude Code plugin built around an Agile development cycle with AI agents. Each time a task or a sprint closes, it brings every document the work made stale in line with the code, and a check that your CI can run keeps them that way.
 
-It is free and open source, and it runs on Codex, GitHub Copilot, OpenCode, Cursor and Antigravity too.
+It is free and open source, and it runs on Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build) and Antigravity too.
 
 ## Why the documents go stale with an agent
 

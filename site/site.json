@@ -31,7 +31,7 @@
         {
           "source": "docs/guides/install.md",
           "label": "Install",
-          "title": "Install Gradatim on Claude Code, Codex, GitHub Copilot, OpenCode, Cursor or Antigravity",
+          "title": "Install Gradatim on Claude Code, Codex, GitHub Copilot, OpenCode, Cursor (Grok Build) or Antigravity",
           "description": "How to install, update and remove Gradatim on each of its six hosts, call a skill there, and check a project's documents in CI."
         },
         {

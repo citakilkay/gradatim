@@ -90,7 +90,7 @@ It also reads the project's code, and any document the task or its design points
    ```
 
    Stage by path: each file the build wrote, or a folder that holds only files it wrote, and never the whole tree or a draft. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. In a project of several repositories, commit in each that the task changed, with the same message. Under a rule that bars git writes, run neither, and show them. Done when the rows are written, the check ends with "0 faults", and the commit is made or its commands shown.
-6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: close task, for this task. End in plain text, since a dialog would cover the summary: first what was built, where, and why, each step with what shows its Done when, and each marked change; each criterion with its evidence, or what is open; and what came up: each change, each issue by its file name, the user's answers, the calls you made, and what you noticed outside the task. Then:
+6. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: close task, for this task. End in plain text, since a dialog would cover the summary: first what was built, where, and why, each step with what shows its Done when, and each marked change; each of the task's criteria, one by one, with its evidence or what is open; and what came up: each change, each issue by its file name, the user's answers, the calls you made, and what you noticed outside the task. Then:
 
    ```
    **Build task: done.**
@@ -106,7 +106,7 @@ It also reads the project's code, and any document the task or its design points
    3. Not yet: say what to change
    ```
 
-   Offer only a skill whose `../<skill>/SKILL.md` exists; else say it isn't installed, and keep only "Yes" and "Not yet". Under a rule that asks first, options 1 and 2 open "Yes: commit it, and". "Not yet", or the user's word on what is theirs to check: make the change, with its rows, run the gate and the check again, amend the commit with `git commit --amend --no-edit` while git shows no push of it, and end with this reply again, saying what changed. Start `close-task` here only at "2". Done when the reply ends.
+   Offer only a skill whose `../<skill>/SKILL.md` exists; else say it isn't installed, and keep only "Yes" and "Not yet". Under a rule that asks first, options 1 and 2 open "Yes: commit it, and". "Not yet", or the user's word on what is theirs to check, even beside a yes: make the change, with its rows, run the gate and the check again, amend the commit with `git commit --amend --no-edit` while git shows no push of it, and end with this reply again, saying what changed, with no question after a yes. Start `close-task` here only at "2". Done when the reply ends.
 
 ## Stop
 

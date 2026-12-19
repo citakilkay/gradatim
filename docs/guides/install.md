@@ -5,8 +5,8 @@ What you need, how to install, update and remove Gradatim on each of its six hos
 ## What you need
 
 - **Node 20 or later.** The skills run their checks with it, and need no package installed.
-- **git.** Init sets up a repository, and the build and the close commit their work, unless a rule of yours bars git writes. In a project of several repositories, the build commits in each one it changed.
-- **One of the six hosts:** Claude Code, Codex, GitHub Copilot, OpenCode, Cursor or Antigravity.
+- **git.** Init sets up a repository, and the build and the close commit their work, unless a rule of yours bars git writes. In a project of several repositories, the build commits in each one it changed. Fix conflict needs git 2.38 or later.
+- **One of the six hosts:** Claude Code, Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build) or Antigravity.
 
 ## Claude Code
 
@@ -47,13 +47,23 @@ Start a new session to use its skills. In a session, `/plugins` opens Codex's pl
 - **Update:** `codex plugin marketplace upgrade gradus`, which reads the repository again, then start a new session.
 - **Remove:** `codex plugin remove gradatim@gradus`, then `codex plugin marketplace remove gradus`.
 
+On Codex:
+
+- **Questions come as plain text** outside Plan mode, since Codex shows its question dialog only there. Answer with an option's number, or in your own words. A `codex exec` run ends its turn at a question, and `codex exec resume <session id> "<answer>"` answers it.
+- **A commit asks for your approval.** Codex's sandbox keeps `.git` read-only, so the build's and the close's commits run only once you approve them. A `codex exec` run needs `--approve-for-me`, or a sandbox that lets it write, to change anything at all.
+- **A long skill arrives cut short** when you call it with `$`, and Codex warns that it "exceeded the main prompt context limit and was truncated". The session then reads the skill's own file whole, so the warning needs nothing from you.
+- **With DeepSeek's models, set the subagent protocol first.** The model catalog that DeepSeek's setup for Codex gives you selects Codex's newer subagent protocol, under which a subagent never gets its job. It asks what to do, or takes up the project's next step by itself, and may write and commit while the session waits for it. In that catalog file, set `"multi_agent_version"` to `"v1"` for each model, before a step that hands work to a subagent, such as research, close task, close sprint or review. `$gradatim:hello` shows which you have: where its Subagent line says `inline`, the job didn't reach the subagent.
+
 ## GitHub Copilot
 
 In Copilot CLI:
 
 ```bash
-copilot plugin install citakilkay/gradatim
+copilot plugin marketplace add citakilkay/gradatim
+copilot plugin install gradatim@gradus
 ```
+
+In a session, the same is `/plugin marketplace add citakilkay/gradatim`, then `/plugin install gradatim@gradus`.
 
 - **Update:** `copilot plugin update gradatim`.
 - **Remove:** `copilot plugin uninstall gradatim`.
@@ -71,17 +81,17 @@ Or clone the repository, and list its folder under `plugins` in your `opencode.j
 - **Update:** `opencode plugin update`, which installs a newer version of each plugin that has one. A plugin added from a repository stays on the version it installed until then.
 - **Remove:** `opencode plugin remove github:citakilkay/gradatim`, or take the folder's line out of `opencode.json`.
 
-## Cursor
+## Cursor (now Grok Build)
 
-Clone the repository into Cursor's folder of local plugins, in your home folder:
+Clone the repository into the editor's folder of local plugins, in your home folder:
 
 ```bash
 git clone https://github.com/citakilkay/gradatim ~/.cursor/plugins/local/gradatim
 ```
 
-On Windows, the folder is `%USERPROFILE%\.cursor\plugins\local\gradatim`. Then restart Cursor, or run **Developer: Reload Window**. On an Enterprise plan, an admin may keep local plugins off.
+On Windows, the folder is `%USERPROFILE%\.cursor\plugins\local\gradatim`. Then restart the editor, or run **Developer: Reload Window**. The older `cursor-agent` command reads the same folder. The `grok` command in a terminal reads `~/.grok/plugins/` instead, or `.grok/plugins/` in a project: clone into `~/.grok/plugins/gradatim` for it. On an Enterprise plan, local plugins stay off until an admin allows them.
 
-- **Update:** `git -C ~/.cursor/plugins/local/gradatim pull`, then reload the window.
+- **Update:** `git -C ~/.cursor/plugins/local/gradatim pull`, or the same in `~/.grok/plugins/gradatim`, then reload the window.
 - **Remove:** delete that folder, then reload the window.
 
 ## Antigravity
@@ -111,9 +121,9 @@ Research's searches, and the pages it reads, go through Exa's hosted server, whi
 |---|---|
 | Claude Code | `/mcp`, for one project. For all of them, `"deniedMcpServers": [{"serverUrl": "https://mcp.exa.ai/mcp"}]` in `~/.claude/settings.json`, which also blocks a server of your own at that address |
 | Codex | `enabled = false` under `[plugins."gradatim@gradus".mcp_servers.exa]` in `~/.codex/config.toml` |
-| GitHub Copilot | In VS Code, the list of MCP servers. The CLI has no switch for one plugin's server: `copilot plugin disable gradatim` turns off the whole plugin |
+| GitHub Copilot | In VS Code, the list of MCP servers. In Copilot CLI, `/mcp disable <server>`, with the name that `/mcp list` gives Gradatim's Exa |
 | OpenCode | A server of the same name in your `opencode.json`, switched off: `"mcp": {"servers": {"exa": {"type": "remote", "url": "https://mcp.exa.ai/mcp", "disabled": true}}}` |
-| Cursor | Its MCP settings. Cursor asks before it uses an MCP tool |
+| Cursor (now Grok Build) | **Customize**, which switches each MCP server on and off. It asks before it uses an MCP tool |
 | Antigravity | In the App, open **Customizations > Installed > MCP Servers**, click More actions beside `gradatim_exa` and choose **Disable**. In the CLI, run `/mcp` or `agy mcp disable gradatim_exa` |
 
 With a key of your own, add Exa as your own server with its key, as [Exa's MCP page](https://exa.ai/docs/get-started/exa-mcp) shows, and turn Gradatim's off. Firecrawl doesn't come with Gradatim: [its MCP page](https://docs.firecrawl.dev/mcp-server) shows how to add it with a sign-in or a key, and research uses it where you have.
@@ -125,10 +135,10 @@ Each skill's guide names it, such as `init-project` for the first step. On every
 | Host | How you call a skill |
 |---|---|
 | Claude Code | `/gradatim:<skill>`, such as `/gradatim:init-project`. A project's own skill of the same name stays apart, as `/<skill>`. Where no other skill or command holds the name, a bare `/<skill>` starts Gradatim's too |
-| Codex | Type `$` and pick the skill, or open the `/skills` picker. Codex may also start a skill on its own when the task matches its description |
+| Codex | Type `$` and pick the skill, as `$gradatim:<skill>`, or open the `/skills` picker. Codex may also start a skill on its own when the task matches its description |
 | GitHub Copilot | In Copilot CLI, name the skill with a slash in your prompt: "Use the /init-project skill". `/skills info` shows which plugin a skill came from. In VS Code, the skills also appear as slash commands. Copilot may start a skill on its own when your prompt matches its description |
 | OpenCode | Ask for the skill by its name: "Use the init-project skill". OpenCode may also start one on its own from its description |
-| Cursor | Type `/` in the Agent chat and pick the skill, which then applies to that one message. Cursor may also start a skill on its own when its description fits the task |
+| Cursor (now Grok Build) | Type `/` in the chat and pick the skill, as `/<skill>`, which then applies to that one message. It may also start a skill on its own when its description fits the task |
 | Antigravity | Type `/` and pick the skill (`/<skill>`), or ask in your own words. Antigravity loads skills from their descriptions. A workspace skill in `.agents/skills/` wins over global plugins |
 
 ## Checking the documents yourself, or in CI
@@ -136,7 +146,7 @@ Each skill's guide names it, such as `init-project` for the first step. On every
 Each sync runs one check of the project's documents: their links, ids, statuses and seals, and the checks of the plan, the architecture, the sprints and the designs, the release record and the demos, where those exist. You can run it yourself in the project's folder, with git and Node 20 or later:
 
 ```sh
-npx --yes "github:citakilkay/gradatim#v1.5.2" check
+npx --yes "github:citakilkay/gradatim#v1.5.3" check
 ```
 
 It prints each fault as `<path>:<line>  <kind>  <what>`, then the faults of sealed documents, which no step changes, then its notes, and a last line that names what it checked and ends with the number of faults. It exits with 0 when it finds no fault, 1 when it finds one, and 2 in a folder that holds no Gradatim project, such as the folder above a project's repositories. Name a project's folder after `check` to check one elsewhere. It writes nothing, and reads nothing from the network once it is downloaded.
@@ -150,7 +160,7 @@ In a project's CI, such as a GitHub Actions job:
 - uses: actions/setup-node@v4
   with:
     node-version: 20
-- run: npx --yes "github:citakilkay/gradatim#v1.5.2" check
+- run: npx --yes "github:citakilkay/gradatim#v1.5.3" check
 ```
 
 `fetch-depth: 0` gives the check the whole history. A shallow clone makes the last commit every seal's, so a sealed document changed in an earlier commit would pass unseen. A project begun on an older version of Gradatim may list faults on its first run, in documents of an older shape: the step that owns each document fixes them.

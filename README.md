@@ -8,7 +8,7 @@
 
 **One open-source plugin for the entire AI-assisted development cycle.**
 
-Gradatim, Latin for "step by step", takes a software project from its first idea through research, decisions, concept and MVP, architecture, sprints, per-task design and build, draft pull requests, release, periodic reviews, and UI demos. Most AI coding workflows stop at a spec and the code. Gradatim keeps every document true as the work moves, seals completed tasks so their history stays intact, and drops cleanly into existing codebases. It works with Claude Code by default and runs on Codex, GitHub Copilot, OpenCode, Cursor, and Antigravity.
+Gradatim, Latin for "step by step", takes a software project from its first idea through research, decisions, concept and MVP, architecture, sprints, per-task design and build, draft pull requests, release, periodic reviews, and UI demos. Most AI coding workflows stop at a spec and the code. Gradatim keeps every document true as the work moves, seals completed tasks so their history stays intact, and drops cleanly into existing codebases. It works with Claude Code by default and runs on Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build), and Antigravity.
 
 [Install](#install) · [Why Gradatim](#why-gradatim) · [Quick start](#quick-start) · [The cycle](#the-cycle) · [Guardrails](#guardrails-and-project-structure) · [Worked example](#see-it-in-action-shelf)
 
@@ -35,7 +35,7 @@ claude plugin install gradatim@gradus
 ```
 
 <details>
-<summary><strong>Codex, GitHub Copilot, OpenCode, Cursor, and Antigravity</strong></summary>
+<summary><strong>Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build), and Antigravity</strong></summary>
 
 **Codex** (start a new session after installing)
 
@@ -47,7 +47,8 @@ codex plugin add gradatim@gradus
 **GitHub Copilot CLI** (or in VS Code, run **Chat: Install Plugin from Source** with `https://github.com/citakilkay/gradatim`)
 
 ```bash
-copilot plugin install citakilkay/gradatim
+copilot plugin marketplace add citakilkay/gradatim
+copilot plugin install gradatim@gradus
 ```
 
 **OpenCode**
@@ -56,7 +57,7 @@ copilot plugin install citakilkay/gradatim
 opencode plugin add github:citakilkay/gradatim
 ```
 
-**Cursor** (clone into your local plugins folder, then reload the window)
+**Cursor (now Grok Build)** (clone into your local plugins folder, then reload the window)
 
 ```bash
 git clone https://github.com/citakilkay/gradatim ~/.cursor/plugins/local/gradatim

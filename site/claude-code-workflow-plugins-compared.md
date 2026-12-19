@@ -49,4 +49,4 @@ claude plugin marketplace add citakilkay/gradatim
 claude plugin install gradatim@gradus
 ```
 
-Then run `/gradatim:init-project` in your project's folder. [The install guide](../docs/guides/install.md) gives the lines for Codex, GitHub Copilot, OpenCode, Cursor and Antigravity.
+Then run `/gradatim:init-project` in your project's folder. [The install guide](../docs/guides/install.md) gives the lines for Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build) and Antigravity.

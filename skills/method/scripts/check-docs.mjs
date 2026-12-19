@@ -119,6 +119,27 @@ export function caseMismatch(root, target) {
   return null;
 }
 
+// A file system that tells case apart, as Linux's does, finds no file where only the case differs. The first
+// name that differs, as it is on disk, where the path exists but for its case; or null.
+export function caseTwin(root, target) {
+  let dir = root;
+  let first = null;
+  for (const part of relative(root, target).split(sep).filter(Boolean)) {
+    if (part === '..' || part === '.') return null;
+    let names;
+    try {
+      names = readdirSync(dir);
+    } catch {
+      return null;
+    }
+    const name = names.includes(part) ? part : names.find((n) => n.toLowerCase() === part.toLowerCase());
+    if (!name) return null;
+    if (name !== part) first ??= name;
+    dir = resolve(dir, name);
+  }
+  return first;
+}
+
 // Each relative link outside code: its line, the link as written, its path and its #fragment.
 // A link with a scheme, such as https:, is left out.
 export function* relativeLinks(text) {
@@ -147,7 +168,10 @@ export const linkTarget = (root, file, path) =>
 
 // What is wrong with a link's target, or null: a missing file, a wrong case, or a broken anchor.
 export function targetFault(root, target, fragment) {
-  if (!existsSync(target)) return 'missing file';
+  if (!existsSync(target)) {
+    const twin = caseTwin(root, target);
+    return twin ? `wrong case (GitHub sees "${twin}")` : 'missing file';
+  }
   const actual = caseMismatch(root, target);
   if (actual) return `wrong case (GitHub sees "${actual}")`;
   if (fragment === null || fragment === '' || statSync(target).isDirectory()) return null;

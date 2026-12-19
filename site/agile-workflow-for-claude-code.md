@@ -2,7 +2,7 @@
 
 Yes: Gradatim is a Claude Code plugin built around an Agile development cycle with AI agents. Each job on an Agile team and each event of a sprint is a step with a skill of its own, from the backlog to the release, and you stay the product owner.
 
-It is free and open source, and it runs on Codex, GitHub Copilot, OpenCode, Cursor and Antigravity too.
+It is free and open source, and it runs on Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build) and Antigravity too.
 
 ## Who does each job
 

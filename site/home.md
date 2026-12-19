@@ -7,7 +7,7 @@ claude plugin marketplace add citakilkay/gradatim
 claude plugin install gradatim@gradus
 ```
 
-It runs on Codex, GitHub Copilot, OpenCode, Cursor and Antigravity too: [the install guide](../docs/guides/install.md) gives each host's lines. Gradatim is free and open source, under the MIT license.
+It runs on Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build) and Antigravity too: [the install guide](../docs/guides/install.md) gives each host's lines. Gradatim is free and open source, under the MIT license.
 
 ## The cycle
 

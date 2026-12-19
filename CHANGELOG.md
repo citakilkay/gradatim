@@ -4,6 +4,23 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-19
+
+### Changed
+
+- On Codex, a step asks in plain text outside Plan mode and in a `codex exec` run, expects a commit to need your approval in Codex's sandbox, and does a subagent's job itself when the job doesn't reach the subagent. The install guide's Codex part says what to expect, and what to set first with DeepSeek's models.
+- On OpenCode, a step that waits for a subagent's reply no longer starts it in the background, where an `opencode run` cut it off.
+- The user docs name Cursor as "Cursor (now Grok Build)", and the install guide gives the plugin folders of the `grok` command.
+- GitHub Copilot installs Gradatim from its marketplace, in two lines, since a direct install from a repository is deprecated there.
+- The install guide says which git fix conflict needs, and how to turn the research server off on Copilot's CLI and in Cursor.
+
+### Fixed
+
+- The documents' check no longer calls a link of the wrong case a missing file on Linux: it says the case is wrong, and names the file GitHub sees.
+- Build task lists each of the task's criteria with its evidence or what is open, and records your word on what is yours to check even when you give it with a yes, amending its commit.
+- Decide gives a reason for every recommended option.
+- Concept offers its recommended cut first.
+
 ## [1.5.2] - 2026-12-17
 
 ### Added

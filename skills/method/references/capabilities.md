@@ -165,7 +165,7 @@ Tell the user which skill you started.
 - [Codex](host-codex.md)
 - [GitHub Copilot](host-copilot.md): the CLI and VS Code
 - [OpenCode](host-opencode.md)
-- [Cursor](host-cursor.md)
+- [Cursor, now Grok Build](host-cursor.md): the editor, and the `grok` command in a terminal
 - [Antigravity](host-antigravity.md): the App, the CLI and IDE extensions
 
 On any other host, read no map: use your tool list, and what "Without it" says.

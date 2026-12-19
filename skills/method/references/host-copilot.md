@@ -1,6 +1,6 @@
 # GitHub Copilot
 
-*The map from each capability in [capabilities.md](capabilities.md) to the tools of Copilot CLI and of Copilot in VS Code. Checked on 2026-10-28, from GitHub's and VS Code's docs and Copilot CLI's changelog, as FND-1's research found them; MCP servers on 2026-12-02, from their docs. Not tried here: neither is installed on the owner's machine.*
+*The map from each capability in [capabilities.md](capabilities.md) to the tools of Copilot CLI and of Copilot in VS Code. Checked on 2026-10-28, from GitHub's and VS Code's docs and Copilot CLI's changelog, as FND-1's research found them; MCP servers on 2026-12-02, and the CLI's MCP switch and its runs with nobody to answer on 2026-12-17, from their docs. From the docs alone: not tried.*
 
 | Capability | CLI | VS Code | Notes |
 |---|---|---|---|
@@ -25,8 +25,8 @@ Copilot reads `AGENTS.md` together with `.github/copilot-instructions.md`, and i
 
 ## MCP servers
 
-Gradatim's `mcp.json` declares Exa, which comes with the plugin: Copilot reads the root `plugin.json` and its `mcp.json`, not the manifest in `.claude-plugin/`. In VS Code, the list of MCP servers turns it off. The CLI's docs give no switch for one plugin's server, and `copilot plugin disable gradatim` turns off the whole plugin. To add a server: in the CLI, `.copilot/mcp-config.json` in the user's home folder, or the project's `.mcp.json`; in VS Code, the project's `.vscode/mcp.json`.
+Gradatim's `mcp.json` declares Exa, which comes with the plugin: Copilot reads the root `plugin.json` and its `mcp.json`, not the manifest in `.claude-plugin/`. In VS Code, the list of MCP servers turns it off. In the CLI, `/mcp disable <server>` turns one server off, and `/mcp list` gives its name. To add a server: in the CLI, `.copilot/mcp-config.json` in the user's home folder, or the project's `.mcp.json`; in VS Code, the project's `.vscode/mcp.json`.
 
 ## When nobody can answer
 
-Not tried here. Ask in plain text and end the reply.
+From the docs: a `copilot -p` run has nobody to answer, `--no-ask-user` turns the question tool off, and a request that needs approval is denied unless the run's own options allow it. Ask in plain text and end the reply.

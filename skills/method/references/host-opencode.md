@@ -1,11 +1,11 @@
 # OpenCode
 
-*The map from each capability in [capabilities.md](capabilities.md) to OpenCode's tools. Checked on 2026-10-28. OpenCode 2.x: the 2.0.32 CLI that OpenCode Desktop bundles, tried here, and [OpenCode's v2 docs](https://opencode.ai/v2/docs/permissions). OpenCode 1.x: from its docs, as FND-1's research found them, not tried here. MCP servers on 2026-12-02, on the 2.0.32 CLI.*
+*The map from each capability in [capabilities.md](capabilities.md) to OpenCode's tools. Checked on 2026-10-28. OpenCode 2.x: the 2.0.32 CLI that OpenCode Desktop bundles, tried here, on 2026-12-17 from init to a sprint's close with DeepSeek Flash, and [OpenCode's v2 docs](https://opencode.ai/v2/docs/permissions). OpenCode 1.x: from its docs, as FND-1's research found them, not tried here. MCP servers on 2026-12-02, on the 2.0.32 CLI.*
 
 | Capability | 2.x | 1.x | Notes |
 |---|---|---|---|
 | Ask the user | `question` | `question` | An `opencode run` cancels a question and tells the model to go on without an answer. Don't: ask in plain text. The General subagent can't ask |
-| Hand work to a subagent | `subagent`, with the agents `general` and `explore` | `task`, with the same agents | In 2.x the General agent can't start a subagent of its own |
+| Hand work to a subagent | `subagent`, with the agents `general` and `explore` | `task`, with the same agents | In 2.x the General agent can't start a subagent of its own. Where the step waits for the subagent's reply, leave `background` off: an `opencode run` ends with your reply, and cuts a background subagent off |
 | Search the web | `websearch` | `websearch` | 1.x has it only with the OpenCode or OpenCode Go provider, or with `OPENCODE_ENABLE_EXA` set. 2.x lists it with DeepSeek's models, and how it searches isn't tried here |
 | Fetch a page | `webfetch` | `webfetch` | |
 | Research tools | Exa, which Gradatim's entry adds, and the MCP servers the user added | The same | In 2.x an MCP server's tools aren't in the tool list: they sit behind Code Mode's tool that runs code, under the server's name, found with its search |
