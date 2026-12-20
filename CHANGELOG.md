@@ -4,6 +4,12 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-20
+
+### Changed
+
+- Skills name the files they read from another skill by path, not by link, so every link in a skill stays in its own folder, as GitHub Copilot's marketplace asks.
+
 ## [1.5.3] - 2026-12-19
 
 ### Changed

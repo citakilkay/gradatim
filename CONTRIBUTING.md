@@ -19,7 +19,7 @@ You need Node 20 or later and git. There is nothing to install: the scripts use 
 
 ## Before you open a pull request
 
-- Run `npm run check`. It checks the manifests, each skill's shape, the guides, every relative link and the sample project.
+- Run `npm run check`. It checks the manifests, each skill's shape, the guides, every relative link, each path a skill names in code, and the sample project.
 - After changing a skill's description, its "When to use" or its "Reads and writes", run `npm run guides`, which writes the skill's guide and the README's table again.
 - A skill starts from [the template](skills/method/assets/skill-template.md), and keeps to [the contract](skills/method/references/contract.md), [the writing rules](skills/method/references/writing-rules.md) and [the document map](skills/method/references/documents.md). [The checklist](skills/method/references/checklist.md) lists what each skill passes; its items on runs are the maintainer's, who runs each skill's scenarios before a release.
 - Write the text and the code yourself: copy nothing from another plugin.

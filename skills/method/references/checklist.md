@@ -8,9 +8,9 @@
 2. **The name** is in [cycle.md](cycle.md)'s Skill column, or is `method` or `hello`.
 3. **The description** holds "Use when", in under 300 characters.
 4. **The sections** come in [the writing rules](writing-rules.md#the-skill-file)' order: the size line under the title, then When to use, Reads and writes, Steps, Stop, and Red flags if there are any.
-5. **The fixed steps:** Start comes first and links the capabilities and [the contract](contract.md), to read when a step needs them. No Agree step: Next step comes last, links cycle.md unless the skill is `hello`, and ends with the closing question unless the skill is `init-project` or `method`.
+5. **The fixed steps:** Start comes first and names the capabilities and [the contract](contract.md) by their paths, to read when a step needs them. No Agree step: Next step comes last, names cycle.md by its path unless the skill is `hello`, and ends with the closing question unless the skill is `init-project` or `method`.
 6. **Reads and writes:** each path is a row of [documents.md](documents.md), and the skill creates or changes it only as that row lets its step.
-7. **Portable:** no host's tool names or syntax, no model, effort or provider, no link that leaves `skills/`, and no other plugin's skill.
+7. **Portable:** no host's tool names or syntax, no model, effort or provider, no link that leaves the skill's folder, since another skill's file is named by its path in code, and no other plugin's skill.
 8. **Small:** the `SKILL.md` is under 500 lines and 20,000 bytes.
 
 ## Read and run

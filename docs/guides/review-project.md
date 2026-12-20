@@ -40,6 +40,6 @@
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads |
 | Review report | `docs/artifacts/NN-review-sprint-<n>.html` | reads, creates |
 
-It reads the code, and runs the project's own commands to see the app. It writes none of the project's own files and no `CLAUDE.md`, and makes no git write. A pick's change to a decision goes through [the change](../../skills/method/references/change.md). It never changes a sealed document.
+It reads the code, and runs the project's own commands to see the app. It writes none of the project's own files and no `CLAUDE.md`, and makes no git write. A pick's change to a decision goes through the change ([`skills/method/references/change.md`](../../skills/method/references/change.md)). It never changes a sealed document.
 
 <!-- end of the generated block -->

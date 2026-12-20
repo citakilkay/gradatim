@@ -38,7 +38,7 @@ It also reads git: each side's commits, and each conflicted file's three version
    - **The base:** the pull request's, from `gh pr list --head <branch> --json baseRefName`; else the one the development cycle's Pull requests line names; else the remote's default branch, from `git ls-remote --symref origin HEAD`.
    - **Rules:** the user's rules about git, in `AGENTS.md`, the agent docs and their own words. One that bars git writes leaves every git write to them, so the run resolves only what git already stopped on; one that asks first holds the commit for the closing yes.
 
-   [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when you know what is under way, or that nothing is, with the two sides and the base, and nothing stops the run.
+   The capabilities (`../method/references/capabilities.md`), the contract (`../method/references/contract.md`) and the documents (`../method/references/documents.md`) hold the details: read one when a step needs it. Done when you know what is under way, or that nothing is, with the two sides and the base, and nothing stops the run.
 2. **Merge the base in,** only where nothing is under way, exact:
 
    ```
@@ -71,7 +71,7 @@ It also reads git: each side's commits, and each conflicted file's three version
    ```
 
    A rebase: `git add <each path you wrote or deleted>`, then `git -c core.editor=true rebase --continue`, which opens no editor in any shell. At each stop after it, Resolve and run check-merge again. Never run `git merge --abort`, `git rebase --abort` or `--skip`, `git checkout --ours` or `--theirs`, `git restore` or a reset but at the user's own words. Where a rule of the user's bars git writes, run none: the closing reply gives these commands. Where it asks first, the commit waits for the closing yes. Done when the merge is committed or the rebase has ended, or, under the user's rule, its commands are ready.
-7. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column: the step the user was on, by the project's state, such as build task for a task that is `in-progress` with no "Built by" row. With no Gradatim project there is none. End in plain text, since a dialog would cover the summary:
+7. **Next step.** Take the next step from the cycle's Next column (`../method/references/cycle.md`): the step the user was on, by the project's state, such as build task for a task that is `in-progress` with no "Built by" row. With no Gradatim project there is none. End in plain text, since a dialog would cover the summary:
 
    ```
    **Fix conflict: done.**

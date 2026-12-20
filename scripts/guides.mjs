@@ -12,7 +12,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cellText, relativeLinks, tablesIn, unfencedLines } from '../skills/method/scripts/check-docs.mjs';
+import { cellText, codeSpanPaths, relativeLinks, tablesIn, unfencedLines } from '../skills/method/scripts/check-docs.mjs';
 import { parseFrontmatter } from './frontmatter.mjs';
 
 export const GUIDES_DIR = 'docs/guides';
@@ -90,7 +90,9 @@ function relativePath(fromDir, to) {
 }
 
 // A line whose relative links, written in a file of fromDir, are written again to point at the same files from toDir.
-// A link inside a code span, or with a scheme, stays as it is; a link to a #fragment alone points into fromFile.
+// A link inside a code span, or with a scheme, stays as it is; a link to a #fragment alone points into fromFile. A path
+// named in code, as a skill names another skill's file (MTH-20), becomes a link to that file from toDir, with the
+// file's path from the plugin's root as its text, unless the span is already a link's text.
 export function rebasedLine(line, fromDir, toDir = GUIDES_DIR, fromFile = posix.join(fromDir, 'SKILL.md')) {
   const masked = line.replace(CODE_SPAN, (span) => '\0'.repeat(span.length));
   const changes = [];
@@ -107,6 +109,15 @@ export function rebasedLine(line, fromDir, toDir = GUIDES_DIR, fromFile = posix.
     const moved = relativePath(toDir, file) + fragment;
     changes.push({ start, end: start + raw.length, text: bracketed ? `<${moved}>` : moved });
   }
+  for (const m of line.matchAll(CODE_SPAN)) {
+    const [named] = codeSpanPaths(m[0]);
+    const isLinkText = line[m.index - 1] === '[' && line.startsWith('](', m.index + m[0].length);
+    if (!named || isLinkText) continue;
+    const file = posix.normalize(posix.join(fromDir, named.path));
+    const target = relativePath(toDir, file) + (named.fragment === null ? '' : `#${named.fragment}`);
+    changes.push({ start: m.index, end: m.index + m[0].length, text: `[\`${file}\`](${target})` });
+  }
+  changes.sort((a, b) => a.start - b.start);
   let out = line;
   for (const change of changes.reverse()) out = out.slice(0, change.start) + change.text + out.slice(change.end);
   return out;

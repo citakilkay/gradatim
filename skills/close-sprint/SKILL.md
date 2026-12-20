@@ -35,7 +35,7 @@ This skill writes only what "Reads and writes" lists, and makes only the git and
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, changes |
 | Deferred item | `docs/deferred-items/YYYY-MM-DD-<origin>-<topic>.md` | reads, creates, changes |
 
-It deletes an issue or a deferred item at its end, as the map says. It runs the project's gate, in the check, and writes none of the project's own files, and no `CLAUDE.md`. The map's other documents change only through [the sync](../method/references/sync.md), at its write. It never changes a sealed document: one that differs from its seal is put back as it was sealed, at the user's word.
+It deletes an issue or a deferred item at its end, as the map says. It runs the project's gate, in the check, and writes none of the project's own files, and no `CLAUDE.md`. The map's other documents change only through the sync (`../method/references/sync.md`), at its write. It never changes a sealed document: one that differs from its seal is put back as it was sealed, at the user's word.
 
 ## Steps
 
@@ -45,7 +45,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
      - **the branch HEAD is on,** where tasks go through pull requests, HEAD is on the last task's branch, and `gh pr list --head <branch> --json url,state` lists its pull request open. The commit is pushed at the closing yes, so that the sprint's last pull request carries the close;
      - **a branch of its own,** `close-sprint-<n>`, where tasks go through pull requests, in every other case: HEAD on the base, that pull request merged or closed, or a command that can't tell. It is made at the write, and not pushed.
 
-   [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when the sprint is known, and where the commit goes, or that a rule of the user's bars it.
+   The capabilities (`../method/references/capabilities.md`), the contract (`../method/references/contract.md`) and the documents (`../method/references/documents.md`) hold the details: read one when a step needs it. Done when the sprint is known, and where the commit goes, or that a rule of the user's bars it.
 2. **Gate.** Read the sprint's README, with its board and its log; each task's header, criteria and last rows; the issues and the deferred items; and the sprint rules. Then run, in this order:
 
    ```
@@ -63,7 +63,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
      ```
 
      On 1, run the first command again with `--put-back` after the folder, which writes each sealed text back, and go on. On 2, stop, as "Stop" says.
-   - **A task that is built and not closed:** `in-progress`, with a row that opens "Built by the build task step". And **a closed task whose pull request is due,** as [the cycle](../method/references/cycle.md) says, and isn't up or merged, as [the documents](../method/references/documents.md) say. Stop once for all of them, as "Stop" says, with its way on.
+   - **A task that is built and not closed:** `in-progress`, with a row that opens "Built by the build task step". And **a closed task whose pull request is due,** as the cycle (`../method/references/cycle.md`) says, and isn't up or merged, as the documents (`../method/references/documents.md`) say. Stop once for all of them, as "Stop" says, with its way on.
    - **The tasks left,** `to-do` or `in-progress`:
 
      ```
@@ -101,7 +101,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
    3. **The statuses,** together: `deferred` in each such task's header and on the board; and `closed YYYY-MM-DD` in the README's header and in the rules' row, with the rules' change-log row, and a rule that what it taught changes. This seals the README, and each deferred task with its design.
    4. **The items:** each new one from [its template](assets/deferred-item.md); each file whose task is `completed`, deleted as a plain file, not by `git rm`; and each other taken file back to `Status: open`, with its row.
    5. **The plan:** `delivered` on each story's line, where the story sits whole, with a change-log row; and the roadmap's Progress line, with its row.
-   6. **The sync:** run [the sync](../method/references/sync.md) here for the closed sprint, with the main documents as its list: the concept, the MVP, the roadmap, the phases, the architecture, the runbook, `AGENTS.md` and the agent docs. Keep its report as the sync wrote it.
+   6. **The sync:** run the sync (`../method/references/sync.md`) here for the closed sprint, with the main documents as its list: the concept, the MVP, the roadmap, the phases, the architecture, the runbook, `AGENTS.md` and the agent docs. Keep its report as the sync wrote it.
    7. **The checks:** check-design once more, then `node <this skill's folder>/../method/scripts/check-plan.mjs <the project's folder>`, and fix what they name in a living document.
    8. **The commit,** last, so that it holds the rest, unless a rule of the user's bars git writes:
 
@@ -113,7 +113,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
       On a branch of its own, `git switch -c close-sprint-<n>` comes first. On a task's branch whose pull request is open, `git push origin <branch>` waits for the closing yes. Stage each path by name, a deleted file too: never the whole tree, or a pattern such as `*.md`. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. Under a rule that bars git writes, run none of them, and show them.
 
    Done when the marks are written, the checks end with "0 faults", and the commit is made or its commands shown.
-5. **Next step.** Take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. There is something to ship where a task closed `completed` or `completed-as-partial` that no release's Holds line names changed the project's own files, a setup task too: it needs no story. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End in plain text, since a dialog would cover the summary: first each change of the check, shown, deferred, or left with the user's reason; and what the sprint taught. Then:
+5. **Next step.** Take the next step from the cycle's Next column (`../method/references/cycle.md`) and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. There is something to ship where a task closed `completed` or `completed-as-partial` that no release's Holds line names changed the project's own files, a setup task too: it needs no story. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End in plain text, since a dialog would cover the summary: first each change of the check, shown, deferred, or left with the user's reason; and what the sprint taught. Then:
 
    ```
    **Close sprint: done.**

@@ -29,6 +29,6 @@
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads |
 
-It also reads the project's code and the task's diff. It writes the project's own files that the task made wrong or stale, outside the map, as documents.md's rule 4 says: its code, its tests, its README and a changelog. The map's other documents change only through [the sync](../../skills/method/references/sync.md) and [the change](../../skills/method/references/change.md), at its write. Work split off goes through new sprint's "add a task", which writes the new task. It writes no issue, no deferred item and no `CLAUDE.md`.
+It also reads the project's code and the task's diff. It writes the project's own files that the task made wrong or stale, outside the map, as documents.md's rule 4 says: its code, its tests, its README and a changelog. The map's other documents change only through the sync ([`skills/method/references/sync.md`](../../skills/method/references/sync.md)) and the change ([`skills/method/references/change.md`](../../skills/method/references/change.md)), at its write. Work split off goes through new sprint's "add a task", which writes the new task. It writes no issue, no deferred item and no `CLAUDE.md`.
 
 <!-- end of the generated block -->

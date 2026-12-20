@@ -48,7 +48,7 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
    - **What it shows:** the criteria of the task the user names, or of the one draft PR started this step for; else of the task closed last, by the closing rows in its sprint's task files; else the stories the closed sprints delivered. The user's own words win. Ask nothing else before the recording but the data's question in Write.
    - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs that bars git writes makes the commit theirs.
 
-   [The capabilities](../method/references/capabilities.md), [the contract](../method/references/contract.md) and [the documents](../method/references/documents.md) hold the details: read one when a step needs it. Done when Playwright is ready, and what the demo shows is known.
+   The capabilities (`../method/references/capabilities.md`), the contract (`../method/references/contract.md`) and the documents (`../method/references/documents.md`) hold the details: read one when a step needs it. Done when Playwright is ready, and what the demo shows is known.
 2. **Write.** The walkthrough, from [the template](assets/walkthrough.mjs):
    - Where `git check-ignore -v docs/demos/x.webm` prints nothing, add the line `docs/demos/*.webm` to `.gitignore`, creating it where there is none.
    - Name it `docs/demos/YYYY-MM-DD-<topic>.mjs`: today's date, and a topic of one to three lower-case words that no demo holds. To record a topic again after a change, copy its final walkthrough under today's date, with the draft mark, and fix what moved: the old pair stays as it is.
@@ -74,7 +74,7 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
    2. **The commit:** `git add` each path by name: the walkthrough, `.gitignore` where you changed it, and the final Gradatim documents no commit holds yet, never the video. Then `git commit -m "<one or two sentences>"`. Under a rule of the user's that bars git writes, run none: show the commands as theirs.
 
    Done when the mark is written, and the commit made or shown.
-6. **Next step.** The step the user was on: the one that started this step, such as draft PR, which then finds the demo. Else take the next step from [the cycle](../method/references/cycle.md)'s Next column and the project's state. End in plain text, since a dialog would cover it:
+6. **Next step.** The step the user was on: the one that started this step, such as draft PR, which then finds the demo. Else take the next step from the cycle's Next column (`../method/references/cycle.md`) and the project's state. End in plain text, since a dialog would cover it:
 
    ```
    **Demo: done.**

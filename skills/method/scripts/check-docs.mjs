@@ -161,6 +161,21 @@ export function* relativeLinks(text) {
   }
 }
 
+// Each path a line names in code, from its own file's folder (MTH-20): a code span that starts with ./ or ../ and
+// holds no space and no "<…>" slot, such as `../method/references/sync.md#the-steps`, with its path and its
+// #fragment, as relativeLinks gives a link's. A skill names another skill's files this way, since GitHub Copilot's
+// marketplace refuses a skill whose link leaves its folder, and reads no code.
+export function codeSpanPaths(line) {
+  const found = [];
+  for (const m of line.matchAll(/(`+)((?:(?!\1).)+?)\1/g)) {
+    const raw = m[2].trim();
+    if (!/^\.\.?\//.test(raw) || /[\s<>]/.test(raw)) continue;
+    const hash = raw.indexOf('#');
+    found.push({ raw, path: hash < 0 ? raw : raw.slice(0, hash), fragment: hash < 0 ? null : raw.slice(hash + 1) });
+  }
+  return found;
+}
+
 // The file a link points to, from the linking file: an absolute path counts from root, and an empty
 // one is the file itself.
 export const linkTarget = (root, file, path) =>

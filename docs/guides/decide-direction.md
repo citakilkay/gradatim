@@ -35,6 +35,6 @@
 | Architecture's records | `docs/decisions/architecture.md` | reads, changes |
 | Review report | `docs/artifacts/NN-review-sprint-<n>.html` | reads |
 
-In the architecture's records it adds only a forward note. [The sync](../../skills/method/references/sync.md) changes what its own table lists. It writes nothing to git.
+In the architecture's records it adds only a forward note. The sync ([`skills/method/references/sync.md`](../../skills/method/references/sync.md)) changes what its own table lists. It writes nothing to git.
 
 <!-- end of the generated block -->

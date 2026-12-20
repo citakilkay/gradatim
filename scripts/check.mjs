@@ -16,7 +16,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { HOST_READ_NAMES, parseSample } from './sample.mjs';
-import { linkPattern, linkTarget, relativeLinks, targetFault, unfencedLines, withoutCodeSpans } from '../skills/method/scripts/check-docs.mjs';
+import { codeSpanPaths, linkPattern, linkTarget, relativeLinks, targetFault, unfencedLines, withoutCodeSpans } from '../skills/method/scripts/check-docs.mjs';
 import { handOffProblems, handedOffKinds, kindsIn, mapModelProblems, mapModels, modelWordsIn } from './models.mjs';
 import { RESEARCH_SERVERS, opencodeServerProblems, researchServerProblems } from './mcp.mjs';
 import { parseFrontmatter } from './frontmatter.mjs';
@@ -346,8 +346,16 @@ function linkFromSkills(file, path) {
   const target = linkTarget(root, join(placed, inTests[2]), path);
   return relative(placed, target).startsWith('..') ? target : join(testSkillsRoot, inTests[1], relative(placed, target));
 }
+// A skill's SKILL.md, in skills/ or in tests/skills/: the folder it sits in, as the runner places it, or null.
+const SKILL_FILE = /^(?:tests\/)?skills\/([^/]+)\/SKILL\.md$/;
+const ownFolderOf = (file) => {
+  const name = SKILL_FILE.exec(shown(file))?.[1];
+  return name ? join(skillsRoot, name) : null;
+};
 let linkCount = 0;
+let pathCount = 0;
 for (const file of markdownFiles) {
+  const ownFolder = ownFolderOf(file);
   for (const { lineNo, raw, path, fragment } of relativeLinks(readFileSync(file, 'utf8'))) {
     linkCount++;
     const target = linkFromSkills(file, path);
@@ -356,7 +364,14 @@ for (const file of markdownFiles) {
       report('outside the repository');
       continue;
     }
-    // A host may install only the skills, so a skill's links stay inside skills/.
+    // A link in a skill's SKILL.md stays in the skill's folder, since GitHub Copilot's marketplace refuses a skill whose
+    // link leaves it: another skill's file is named by its path in code (MTH-20). The skill's other files keep the
+    // older rule: a host may install only the skills, so their links stay inside skills/.
+    const placed = ownFolder && TEST_SKILL_FILE.test(shown(file)) ? join(skillsRoot, relative(testSkillsRoot, target)) : target;
+    if (ownFolder && relative(ownFolder, placed).startsWith('..')) {
+      report("leaves the skill's folder, which GitHub Copilot's marketplace refuses: name the file by its path in code, as `../method/references/cycle.md`");
+      continue;
+    }
     const isSkill = shown(file).startsWith('skills/') || TEST_SKILL_FILE.test(shown(file));
     if (isSkill && relative(skillsRoot, target).startsWith('..') && relative(testSkillsRoot, target).startsWith('..')) {
       report('leaves skills/, which a host may install alone');
@@ -364,6 +379,28 @@ for (const file of markdownFiles) {
     }
     const fault = targetFault(root, target, fragment);
     if (fault) report(fault);
+  }
+  if (!ownFolder) continue;
+  // Each path a skill names in code from its folder, as `../method/references/sync.md`, and each path its commands
+  // give from "<this skill's folder>/": the file exists, with the case GitHub will see, and a #fragment names a real
+  // heading (MTH-20). A path with a "<…>" slot in it names no one file, and is left alone.
+  const lines = readFileSync(file, 'utf8').split(/\r?\n/);
+  for (const [index, line] of lines.entries()) {
+    const named = [
+      ...codeSpanPaths(line),
+      ...[...line.matchAll(/<this skill's folder>\/([^\s`<>]+)/g)].map((m) => ({ raw: `<this skill's folder>/${m[1]}`, path: m[1], fragment: null })),
+    ];
+    for (const { raw, path, fragment } of named) {
+      pathCount++;
+      const target = linkFromSkills(file, path);
+      const report = (kind) => error(`${shown(file)}:${index + 1}`, `${kind}  ${raw}`);
+      if (relative(root, target).startsWith('..')) report('outside the repository');
+      else if (relative(skillsRoot, target).startsWith('..') && relative(testSkillsRoot, target).startsWith('..')) report('leaves skills/, which a host may install alone');
+      else {
+        const fault = targetFault(root, target, fragment);
+        if (fault) report(fault);
+      }
+    }
   }
 }
 
@@ -687,10 +724,11 @@ else {
   if (bytes > CONTRACT_BYTES) warn(shown(contractFile), `${bytes} bytes; it stays under ${CONTRACT_BYTES}: its hard lines, with the rest in the skills' own steps`);
 }
 
-// The files that the relative links in some lines point to.
+// The files that the relative links in some lines point to, and the paths they name in code (MTH-20).
 function linkTargets(lines, fromDir) {
   const targets = new Set();
-  for (const line of lines)
+  for (const line of lines) {
+    for (const { path } of codeSpanPaths(line)) targets.add(resolve(fromDir, path));
     for (const m of withoutCodeSpans(line).matchAll(linkPattern)) {
       const raw = (m[1] ?? m[2] ?? '').replace(/^<|>$/g, '').split('#')[0];
       if (!raw || /^[a-z][a-z0-9+.-]*:/i.test(raw)) continue;
@@ -700,6 +738,7 @@ function linkTargets(lines, fromDir) {
         targets.add(resolve(fromDir, raw));
       }
     }
+  }
   return targets;
 }
 
@@ -753,12 +792,12 @@ for (const skill of [...skillNames, ...testSkillNames]) {
   if (leads[0] !== 'Start') error(at, `the first step isn't **Start.**`);
   else
     for (const [target, what] of [[capabilitiesFile, 'capabilities.md'], [contractFile, 'contract.md']])
-      if (!links(items[0]).has(target)) error(`${at}:${items[0].lineNo}`, `Start doesn't link ${what}, which it reads when a step needs it`);
+      if (!links(items[0]).has(target)) error(`${at}:${items[0].lineNo}`, `Start doesn't name ${what} by its path, which it reads when a step needs it`);
   if (leads[0] === 'Start' && !isTest && !OWN_PROJECT_WORDING.includes(skill) && !items[0].lines.join(' ').includes(PROJECT_SENTENCE))
     error(`${at}:${items[0].lineNo}`, `Start doesn't say where the project's AGENTS.md is, word for word: "${PROJECT_SENTENCE} …" (INI-2)`);
   if (leads.at(-1) !== 'Next step') error(at, `the last step isn't **Next step.**`);
   else if (skill !== 'hello' && !links(items.at(-1)).has(cycleFile))
-    error(`${at}:${items.at(-1).lineNo}`, `Next step doesn't link cycle.md, which gives the next step`);
+    error(`${at}:${items.at(-1).lineNo}`, `Next step doesn't name cycle.md by its path, which gives the next step`);
   if (skill === 'init-project' && leads.includes('Agree'))
     error(at, `an **Agree.** step in init-project, the one step that asks for no agreement (N.2)`);
   else if (!NO_AGREEMENT.includes(skill) && !isTest) {
@@ -1094,7 +1133,7 @@ console.log(
   `checked 8 manifests, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, the site's ${site.pageCount} pages, ${mapNames.length} host maps, ` +
     `${steps.length} steps and ${documentCount} documents in the method, ` +
     `${runner ? `${scenarioCount} scenarios` : `no scenarios, since the runner isn't in this tree`}, ` +
-    `${linkCount} links in ${markdownFiles.length} Markdown files, ` +
+    `${linkCount} links in ${markdownFiles.length} Markdown files and ${pathCount} paths in the skills' files, ` +
     `${textFiles.length} files for machine paths, and the OpenCode entry; claude plugin validate ${claudeResult}. ` +
     `${errors.length} errors, ${warnings.length} warnings.`,
 );

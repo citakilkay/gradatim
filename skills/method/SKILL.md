@@ -6,7 +6,7 @@ license: MIT
 
 # Gradatim's method
 
-This skill holds the method every Gradatim skill shares: its documents in [references/](references/README.md), its templates in `assets/`, and the scripts several skills run in `scripts/`. The other skills read them through relative links, such as `../method/references/cycle.md`. Run on its own, it tells the user where their project stands, and offers the next step.
+This skill holds the method every Gradatim skill shares: its documents in [references/](references/README.md), its templates in `assets/`, and the scripts several skills run in `scripts/`. The other skills name them by relative paths, such as `../method/references/cycle.md`. Run on its own, it tells the user where their project stands, and offers the next step.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
 
