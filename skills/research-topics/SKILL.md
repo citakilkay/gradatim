@@ -6,6 +6,8 @@ license: MIT
 
 # Research topics
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The second step of Gradatim's cycle, and one that runs any time. It researches the topics the user picks, each in a cited report under `docs/research/`, and sets ideas for one choice side by side. It decides nothing: choosing is the decide step's work.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

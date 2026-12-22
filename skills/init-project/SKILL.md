@@ -6,6 +6,8 @@ license: MIT
 
 # Init a project
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The first step of Gradatim's cycle. It takes the user's idea and sets up the project's folder, this one or a new one, with git and `AGENTS.md`. Then it shows the cycle and offers research, or, in a project that already has code and work under way, runs the quick start to the first task's design. Every other file, such as `docs/` or a stack's files, is the later steps' work.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

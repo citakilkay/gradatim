@@ -6,6 +6,8 @@ license: MIT
 
 # Review
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The thirteenth step of Gradatim's cycle, every two or three sprints. It looks at the project as built: the code's structure, the UI as a user meets it, and the features against the plan. What it finds comes as one list, ranked from the strongest down, each item badged strong or optional, in a report the user opens in a browser. The user's picks become stories in the plan. A pick that changes the direction is decide's, or architecture's for the stack and the modules, and building a story the sprints'.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

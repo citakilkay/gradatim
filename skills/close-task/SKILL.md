@@ -6,6 +6,8 @@ license: MIT
 
 # Close task
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The ninth step of Gradatim's cycle, and the third of the task loop. It closes a built task: each acceptance criterion shown with its evidence, one code review whose findings the user picks from, the documents the task made stale brought in line, and the task sealed as `completed` or `completed-as-partial`. The build is build task's, a new task new sprint's "add a task", and the pull request draft PR's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

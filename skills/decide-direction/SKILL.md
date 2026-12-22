@@ -6,6 +6,8 @@ license: MIT
 
 # Decide direction
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The third step of Gradatim's cycle, and the one that runs again whenever the direction changes. It grills the user on the choices the idea and the research leave open, until nothing is blurry, records each decision under `docs/decisions/`, and writes the change through the documents. Finding facts is the research step's job; a new stack and new modules are the architecture step's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

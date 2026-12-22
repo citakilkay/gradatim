@@ -1,0 +1,25 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Start here",
+      "description": "Gradatim's skills need each other, so take the whole set: npx skills add citakilkay/gradatim --skill \"*\" -g. Then hello checks the install, and method says where your project stands and which step comes next.",
+      "skills": ["hello", "method"]
+    },
+    {
+      "title": "Foundation",
+      "description": "Once a project: the idea, cited research, your decisions, the concept with its MVP and roadmap, and the architecture.",
+      "skills": ["init-project", "research-topics", "decide-direction", "write-concept", "write-architecture"]
+    },
+    {
+      "title": "Delivery loop",
+      "description": "An Agile development cycle with AI agents, every sprint: a board of tasks, each one designed with you, built, reviewed and closed, with a draft pull request where one is due.",
+      "skills": ["new-sprint", "design-task", "build-task", "close-task", "draft-pr", "close-sprint"]
+    },
+    {
+      "title": "Ship and evolve",
+      "description": "A release with its check and its rollback, a ranked review of what to improve, a short demo video, and merge conflicts resolved by what each side meant.",
+      "skills": ["ship-release", "review-project", "record-demo", "fix-merge-conflict"]
+    }
+  ]
+}

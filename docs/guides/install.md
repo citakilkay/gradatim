@@ -1,12 +1,12 @@
 # Installing Gradatim
 
-What you need, how to install, update and remove Gradatim on each of its six hosts, how to call a skill there, how to check a project's documents yourself or in CI, and what to do when something goes wrong.
+What you need, how to install, update and remove Gradatim on each of its six hosts, or on another agent that reads skills, how to call a skill there, how to check a project's documents yourself or in CI, and what to do when something goes wrong.
 
 ## What you need
 
 - **Node 20 or later.** The skills run their checks with it, and need no package installed.
 - **git.** Init sets up a repository, and the build and the close commit their work, unless a rule of yours bars git writes. In a project of several repositories, the build commits in each one it changed. Fix conflict needs git 2.38 or later.
-- **One of the six hosts:** Claude Code, Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build) or Antigravity.
+- **One of the six hosts:** Claude Code, Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build) or Antigravity. Or [another agent that reads skills](#another-agent-that-reads-skills).
 
 ## Claude Code
 
@@ -113,6 +113,22 @@ agy plugin install https://github.com/citakilkay/gradatim
 - **Update:** `git -C ~/.gemini/config/plugins/gradatim pull` (or reinstall with `agy plugin install https://github.com/citakilkay/gradatim`).
 - **Remove:** delete `~/.gemini/config/plugins/gradatim`, uninstall Gradatim from **Customizations > Installed** in the App, or run `agy plugin uninstall gradatim` in the CLI.
 
+## Another agent that reads skills
+
+Vercel's `skills` command copies Gradatim's skills to where your agent reads them. It needs Node 22.20 or later. Run it yourself in a terminal:
+
+```bash
+npx skills add citakilkay/gradatim --skill "*" -g
+```
+
+Take the whole set: a skill installed alone stops and sends you to the README. `-g` installs for all your projects; without it, the skills go into the folder you are in. The command shows the security ratings [skills.sh](https://skills.sh) has for each skill, and asks before it installs.
+
+- **Update:** run the same line again, which also brings new skills. `npx skills update -g` updates only those you have.
+- **Remove:** `npx skills remove citakilkay/gradatim -g`.
+- **What a plugin install adds:** updates through your host and, on some hosts, names kept apart from other skills'. On the six hosts, install the plugin, and only one of the two: with both, a skill can be listed twice.
+- **A skill of the same name:** the command replaces it and keeps no copy. Its summary says "overwrites" under such a skill before it asks, so answer No to keep yours.
+- **What it reports:** the command tells skills.sh which skills were installed and for which agents. `DISABLE_TELEMETRY=1` turns that off, and the security ratings with it. Gradatim itself collects nothing.
+
 ## Exa
 
 While research runs, its searches, and the pages it reads, go through Exa, a hosted search service, in its free form, with no key and no setup. Research's own script reaches it. Gradatim adds no MCP server to your host, so no other step and no other session sends Exa anything.
@@ -158,13 +174,14 @@ Each skill's guide names it, such as `init-project` for the first step. On every
 | OpenCode | Ask for the skill by its name: "Use the init-project skill". OpenCode may also start one on its own from its description |
 | Cursor (now Grok Build) | Type `/` in the chat and pick the skill, as `/<skill>`, which then applies to that one message. It may also start a skill on its own when its description fits the task |
 | Antigravity | Type `/` and pick the skill (`/<skill>`), or ask in your own words. Antigravity loads skills from their descriptions. A workspace skill in `.agents/skills/` wins over global plugins |
+| Another agent that reads skills | By its bare name, such as `init-project`, the way your agent starts a skill, or in your own words. Skills that the `skills` command installed have no `gradatim:` in front: on Claude Code they are `/<skill>` |
 
 ## Checking the documents yourself, or in CI
 
 Each sync runs one check of the project's documents: their links, ids, statuses and seals, and the checks of the plan, the architecture, the sprints and the designs, the release record and the demos, where those exist. You can run it yourself in the project's folder, with git and Node 20 or later:
 
 ```sh
-npx --yes "github:citakilkay/gradatim#v1.6.0" check
+npx --yes "github:citakilkay/gradatim#v1.6.1" check
 ```
 
 It prints each fault as `<path>:<line>  <kind>  <what>`, then the faults of sealed documents, which no step changes, then its notes, and a last line that names what it checked and ends with the number of faults. It exits with 0 when it finds no fault, 1 when it finds one, and 2 in a folder that holds no Gradatim project, such as the folder above a project's repositories. Name a project's folder after `check` to check one elsewhere. It writes nothing, and reads nothing from the network once it is downloaded.
@@ -178,7 +195,7 @@ In a project's CI, such as a GitHub Actions job:
 - uses: actions/setup-node@v4
   with:
     node-version: 20
-- run: npx --yes "github:citakilkay/gradatim#v1.6.0" check
+- run: npx --yes "github:citakilkay/gradatim#v1.6.1" check
 ```
 
 `fetch-depth: 0` gives the check the whole history. A shallow clone makes the last commit every seal's, so a sealed document changed in an earlier commit would pass unseen. A project begun on an older version of Gradatim may list faults on its first run, in documents of an older shape: the step that owns each document fixes them.
@@ -189,6 +206,6 @@ In a project's CI, such as a GitHub Actions job:
 - **Research doesn't use Exa.** It is kept from it by your project's `AGENTS.md` or by `GRADATIM_EXA`, past its free limit, or out of reach: its free use needs a direct IPv4 connection, so behind IPv6, a VPN or a proxy it refuses, and a sandbox with no network keeps research's script from it. A host that asks before each command asks before each of the script's calls. Research then goes on with Firecrawl where you added it, then with your host's own web search and fetch, and says so in its reply and in each report. [Exa](#exa) gives the two ways to keep research from it, and how to use a key of your own. Keys go in your host's MCP settings or in your environment, never in the project's files.
 - **A page isn't published.** Only Claude Code publishes a page, on claude.ai, with a Pro, Max, Ultra, Team or Enterprise plan, once you have run `/login`. A step that makes a page offers to publish it at its closing question, and draft PR publishes its explainer with no question. Only you see a published page until you open it and share it there. Elsewhere, or under a rule of yours against publishing, the page is a file in the project's `docs/artifacts/`: open it in a browser.
 - **A project's hook refuses a write.** Gradatim never goes round it, and changes no hook or setting itself. It names the hook and its file, and asks whether you let the write through or the step stops there. Init asks first, before anything else, about a hook that refuses writes where Gradatim's documents go.
-- **A skill of the same name.** On Claude Code, Gradatim's skill stays apart under its full name, `/gradatim:<skill>`. On GitHub Copilot and Antigravity, a project's own skill of the same name wins over Gradatim's, and on OpenCode the two can clash.
+- **A skill of the same name.** On Claude Code, Gradatim's skill stays apart under its full name, `/gradatim:<skill>`. On GitHub Copilot and Antigravity, a project's own skill of the same name wins over Gradatim's, and on OpenCode the two can clash. The `skills` command replaces a skill of the same name where it installs, as [its section](#another-agent-that-reads-skills) says.
 - **Antigravity's terminal sandbox blocks network or a rebase.** Global plugin scripts run inside the sandbox, while checks that reach the web or start a local app server for a browser check run outside it: approve the unsandboxed command when the agent asks. On Windows, a local server for a browser check starts as a background task outside the sandbox, and `git rebase --continue` clears `GIT_EDITOR` outside the sandbox.
 - **A check is refused, or Node is missing.** A step that can't run one of its commands gives you the command to run yourself. Install Node 20 or later where a step's check can't start.

@@ -6,6 +6,8 @@ license: MIT
 
 # Release
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The twelfth step of Gradatim's cycle, after a sprint's close, or whenever the user asks. It ships what the closed sprints built, by the project's runbook: the version, the release's steps, and the check once it is out. It records the release, rolls it back when the check fails, and adds to the runbook what it taught. The fix for a failed release is new sprint's, and a change to how the project deploys is architecture's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

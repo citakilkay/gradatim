@@ -1,5 +1,5 @@
-// Checks the plugin: the manifests agree and follow their formats, each skill's frontmatter is
-// valid, every relative Markdown link resolves, the skills name capabilities rather than a host's
+// Checks the plugin: the manifests agree and follow their formats, skills.sh's groups hold every skill once, each
+// skill's frontmatter is valid, every relative Markdown link resolves, the skills name capabilities rather than a host's
 // tools and each host map lists every capability, the skills name no model and each hand-off names its
 // kind, which Claude Code's map gives a model (MTH-7), each document in the method's map has one step
 // that creates it, each skill follows the contract's shape, each skill's guide and the README's table of
@@ -73,6 +73,7 @@ const claudePlugin = readJson('.claude-plugin/plugin.json');
 const antigravityPlugin = readJson('.antigravity-plugin/plugin.json');
 const claudeMarket = readJson('.claude-plugin/marketplace.json');
 const codexMarket = readJson('.agents/plugins/marketplace.json');
+const skillsSh = readJson('skills.sh.json');
 const { name, version } = pkg;
 
 if (!KEBAB.test(name ?? '') || name.length > 64)
@@ -324,6 +325,48 @@ for (const [entry, base, names] of skillFolders) {
   if (lineCount > 500) warn(at, `${lineCount} lines; a SKILL.md stays under 500`);
 }
 if (skillNames.length === 0) error('skills/', `no skill`);
+
+// skills.sh.json groups the skills on Gradatim's page of skills.sh (MKT-7), and the `skills` CLI reads it too. Its keys
+// and its caps are its schema's, as read on 2026-12-22, and every skill that ships is in exactly one group: the page puts
+// one in none under "Other skills". No host reads the file, so npm doesn't ship it.
+const SKILLS_SH_SCHEMA = 'https://skills.sh/schemas/skills.sh.schema.json';
+const SKILLS_SH_KEYS = ['$schema', 'schema', 'notGrouped', 'groupings', 'paths'];
+const GROUP_KEYS = ['title', 'description', 'skills'];
+const GROUP_CAPS = { title: 120, description: 500 };
+let groupCount = 0;
+if (skillsSh) {
+  const at = 'skills.sh.json';
+  for (const key of Object.keys(skillsSh)) if (!SKILLS_SH_KEYS.includes(key)) error(at, `key "${key}" isn't in skills.sh's schema, which allows no other`);
+  if (skillsSh.$schema !== SKILLS_SH_SCHEMA) error(at, `$schema isn't ${SKILLS_SH_SCHEMA}`);
+  const groups = Array.isArray(skillsSh.groupings) ? skillsSh.groupings : [];
+  if (groups.length < 1 || groups.length > 50) error(at, `groupings isn't a list of 1 to 50 groups`);
+  groupCount = groups.length;
+  const groupOf = new Map();
+  for (const [index, group] of groups.entries()) {
+    const where = `${at}, group ${index + 1}`;
+    if (!isObject(group)) {
+      error(where, `isn't an object`);
+      continue;
+    }
+    for (const key of Object.keys(group)) if (!GROUP_KEYS.includes(key)) error(where, `key "${key}" isn't in skills.sh's schema, which allows no other`);
+    if (typeof group.title !== 'string' || !group.title.trim()) error(where, `no title`);
+    for (const [key, cap] of Object.entries(GROUP_CAPS)) {
+      if (!(key in group)) continue;
+      if (typeof group[key] !== 'string') error(where, `${key} isn't a string`);
+      else if (group[key].length > cap) error(where, `the ${key} is ${group[key].length} characters; skills.sh's cap is ${cap}`);
+    }
+    if (!Array.isArray(group.skills) || group.skills.length === 0) {
+      error(where, `no list of skills`);
+      continue;
+    }
+    for (const skill of group.skills) {
+      if (!skillNames.includes(skill)) error(where, `names "${skill}", which isn't a skill in skills/`);
+      else if (groupOf.has(skill)) error(where, `names "${skill}", which group ${groupOf.get(skill)} holds: a skill is in one group`);
+      else groupOf.set(skill, index + 1);
+    }
+  }
+  for (const skill of skillNames) if (!groupOf.has(skill)) error(at, `no group holds "${skill}", which its page would put under "Other skills"`);
+}
 
 // ---- Links ----------------------------------------------------------------------------------
 
@@ -698,6 +741,12 @@ const CONTRACT_BYTES = 2000; // its hard lines only (MTH-5)
 const SIZE_LINE = '**A usual run:**'; // under the fixed line: a run's size, and when to check in (MTH-5)
 // Under the title, the same in every skill and the template (writing rule 17; TSK-2's git rules).
 const FIXED_LINE = 'This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.';
+// The first paragraph under the title, the same in every skill that ships but method, and in the template (writing rule
+// 17; MKT-7): a directory such as skills.sh gives each skill's page a command for that one skill, and a skill without
+// the method beside it can't run. So its page opens with this line, and a skill installed alone stops at it. It names
+// the README and not the command, since a command in a skill's text lowers its rating there.
+const WHOLE_SET_LINE = "**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.";
+const NO_WHOLE_SET_LINE = ['method'];
 const DESCRIPTION_CHARS = 300;
 const SKILL_SECTIONS = ['When to use', 'Reads and writes', 'Steps', 'Stop'];
 const LAST_SECTION = 'Red flags'; // only where a run showed a model skipping a rule
@@ -714,6 +763,8 @@ const OWN_PROJECT_WORDING = ['init-project', 'method', 'draft-pr', 'hello'];
 const skillTemplate = join(referencesDir, '..', 'assets', 'skill-template.md');
 if (existsSync(skillTemplate) && !readFileSync(skillTemplate, 'utf8').includes(PROJECT_SENTENCE))
   error(shown(skillTemplate), `Start doesn't say where the project's AGENTS.md is, word for word: "${PROJECT_SENTENCE} …" (INI-2)`);
+if (existsSync(skillTemplate) && !readFileSync(skillTemplate, 'utf8').includes(`\n\n${WHOLE_SET_LINE}\n\n`))
+  error(shown(skillTemplate), `no paragraph under the title on the whole set, word for word: "${WHOLE_SET_LINE}" (writing rule 17)`);
 const USES = ['reads', 'creates', 'changes'];
 const OTHER_PLUGIN_SKILL = /^\/?([a-z0-9][a-z0-9-]*):[a-z0-9][a-z0-9-]*$/;
 
@@ -769,6 +820,9 @@ for (const skill of [...skillNames, ...testSkillNames]) {
     if (heading !== undefined) sections.push({ heading, lines: [] });
     else (sections.at(-1)?.lines ?? intro).push([lineNo, line]);
   }
+  const underTitle = intro.slice(intro.findIndex(([, line]) => /^#\s/.test(line)) + 1).find(([, line]) => line.trim());
+  if (!isTest && !NO_WHOLE_SET_LINE.includes(skill) && underTitle?.[1].trim() !== WHOLE_SET_LINE)
+    error(underTitle ? `${at}:${underTitle[0]}` : at, `the first paragraph under the title isn't the one on the whole set, word for word: "${WHOLE_SET_LINE}" (writing rule 17)`);
   if (!intro.some(([, line]) => line.trim() === FIXED_LINE))
     error(at, `no fixed line above "## When to use", word for word: "${FIXED_LINE}" (writing rule 17)`);
   if (!intro.some(([, line]) => line.startsWith(SIZE_LINE)))
@@ -1129,7 +1183,7 @@ for (const target of claudeFound ? ['.', '.claude-plugin/plugin.json'] : []) {
 for (const line of errors) console.log(`error    ${line}`);
 for (const line of warnings) console.log(`warning  ${line}`);
 console.log(
-  `checked 6 manifests, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, the site's ${site.pageCount} pages, ${mapNames.length} host maps, ` +
+  `checked 6 manifests, skills.sh's ${groupCount} groups, ${skillNames.length} skills${testSkillNames.length ? ` and ${testSkillNames.length} that only the tests load` : ''} against the contract, ${guideCount} guides, the site's ${site.pageCount} pages, ${mapNames.length} host maps, ` +
     `${steps.length} steps and ${documentCount} documents in the method, ` +
     `${runner ? `${scenarioCount} scenarios` : `no scenarios, since the runner isn't in this tree`}, ` +
     `${linkCount} links in ${markdownFiles.length} Markdown files and ${pathCount} paths in the skills' files, ` +

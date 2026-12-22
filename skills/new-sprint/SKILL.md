@@ -6,6 +6,8 @@ license: MIT
 
 # New sprint
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The sixth step of Gradatim's cycle, and the first of the delivery loop. From the plan, the architecture and the work left open, it agrees a sprint's scope with the user and writes the sprint: its rules on first use, a README whose board lists the tasks in the order of work, and a file for each task. It also adds a task to the open sprint, with the story or the change it needs. Otherwise the plan's stories, cut, order and estimates are the concept step's, the modules and their codes are architecture's, and designing a task is design task's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

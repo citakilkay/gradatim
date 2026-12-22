@@ -6,6 +6,8 @@ license: MIT
 
 # Fix conflict
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 A step of Gradatim's cycle for any time. Where git stopped a merge or a rebase on conflicts, or a branch can't merge into its base, it resolves each conflict by what each side's task meant, shows that no side's change was dropped, and finishes the merge. Opening the pull request is draft PR's, and merging it is the user's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

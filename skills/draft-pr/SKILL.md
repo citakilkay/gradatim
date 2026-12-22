@@ -6,6 +6,8 @@ license: MIT
 
 # Draft PR
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The tenth step of Gradatim's cycle, and the last of the task loop. For a closed task whose pull request is due, or two branches the user names, it writes the pull request's description, and an explainer page when the change is large, pushes the branch, and opens a draft pull request. The review is close task's, the merge is the user's, and the release is release's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

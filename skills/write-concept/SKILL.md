@@ -6,6 +6,8 @@ license: MIT
 
 # Write concept
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The fourth step of Gradatim's cycle, and the one that runs again whenever the plan changes. From the decisions that hold, it writes the concept, the MVP, the roadmap and the phases, as stories a sprint can name, with an overview page, written final before it asks whether the user is satisfied. The choices are decide's, the stack is the architecture step's, and the sprints are new sprint's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

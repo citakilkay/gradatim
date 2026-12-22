@@ -25,7 +25,7 @@ Building with AI coding agents usually breaks down in two places: you stitch tog
 
 ## Install
 
-Requires **Node 20 or later**, **git**, and one of the six supported hosts.
+Requires **Node 20 or later**, **git**, and one of the six supported hosts, or another agent that reads skills.
 
 ### Claude Code
 
@@ -72,6 +72,14 @@ agy plugin install https://github.com/citakilkay/gradatim
 ```
 
 </details>
+
+**Another agent that reads skills**, through the [skills CLI](https://skills.sh), with Node 22.20 or later:
+
+```bash
+npx skills add citakilkay/gradatim --skill "*" -g
+```
+
+Take the whole set: the skills need each other.
 
 See [the install guide](docs/guides/install.md) for updates, removal, [calling a skill on each host](docs/guides/install.md#calling-a-skill), subagent model routing, and [when something goes wrong](docs/guides/install.md#when-something-goes-wrong).
 

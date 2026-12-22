@@ -6,6 +6,8 @@ license: MIT
 
 # Write architecture
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The fifth step of Gradatim's cycle, and the one that runs again whenever the stack, the structure or the agent docs change. From the concept, the plan and the decisions, it agrees the stack and the structure with the user, records each choice, and writes the architecture, the runbook and the agent docs, so that any agent keeps the cycle. What the project does is decide's, the plan's stories are the concept step's, and the sprints are new sprint's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

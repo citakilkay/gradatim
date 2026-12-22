@@ -6,6 +6,8 @@ license: MIT
 
 # Design task
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The seventh step of Gradatim's cycle, and the first of the task loop. It settles a task's main ideas with the user, one question at a time, and writes the task's design: a step-by-step guide that the build follows. For new work that no task holds, it adds the task to the open sprint with its design. A change of direction is decide's, or architecture's for the stack and the modules; planning a sprint is new sprint's, and the build is build task's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

@@ -4,6 +4,16 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-22
+
+### Added
+
+- Another way to install, for an agent that reads skills: `npx skills add citakilkay/gradatim --skill "*" -g` adds the whole set. [The install guide](docs/guides/install.md#another-agent-that-reads-skills) says how to update and remove it, and what a plugin install adds.
+
+### Changed
+
+- A skill installed without the others says so, names where the whole set is, and stops.
+
 ## [1.6.0] - 2026-12-22
 
 ### Changed

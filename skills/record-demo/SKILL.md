@@ -6,6 +6,8 @@ license: MIT
 
 # Demo
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The fourteenth step of Gradatim's cycle, any time the project has a UI. It records a paced video of the project's UI, a card at each beat and captions near the top, with the project's own Playwright, from a walkthrough it keeps beside the video, so that a later demo records it again after the UI changes. The video stays on the user's machine. Checking that a page works is the project's tests', and a pull request is draft PR's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

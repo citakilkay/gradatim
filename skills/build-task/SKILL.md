@@ -6,6 +6,8 @@ license: MIT
 
 # Build task
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The eighth step of Gradatim's cycle, and the second of the task loop. It builds a task from its final design, makes sure the work works, and shows each acceptance criterion with its evidence. The design is design task's, the board new sprint's, a change of direction decide's or architecture's, and the review, the seal and the documents the task made stale close task's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

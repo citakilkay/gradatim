@@ -6,6 +6,8 @@ license: MIT
 
 # Close sprint
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 The eleventh step of Gradatim's cycle, and the last of the delivery loop. It closes the open sprint: the tasks left to do are deferred at the user's word, the sprint's critical changes are shown again by what runs, the issues and deferred items it took are ended, the stories it delivered are marked, and the sprint is sealed, with the main documents brought in line. A task's close is close task's, its pull request draft PR's, the release release's, and the review review's.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.

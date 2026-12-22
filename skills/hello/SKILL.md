@@ -6,6 +6,8 @@ license: MIT
 
 # Hello
 
+**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.
+
 A check that Gradatim works in this host. One run reads the host's map, asks the user a question and hands a small job to a subagent. It also runs the two steps every Gradatim skill shares, Start, and Next step with its closing question, so it shows the contract on this host too.
 
 This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name.
@@ -63,4 +65,4 @@ It also reads the host's map and one of the method's own files. It writes nothin
 
 ## Stop
 
-- If a file can't be read, answer `Gradatim is installed, but the method can't be read: <the path you tried>`, and stop.
+- If a file of the method can't be read though `../method/` is there, answer `Gradatim is installed, but the method can't be read: <the path you tried>`, and stop.

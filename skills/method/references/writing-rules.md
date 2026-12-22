@@ -29,7 +29,8 @@
 15. **The description gives the use case in a clause, then "Use when" and the user's words for each branch.** Name Gradatim or the step, so that the skill answers a Gradatim ask. Leave out the workflow: a model that finds the steps there follows them and skips the body. Every session holds the description, so keep it under 300 characters. *Checked:* "Use when", and a warning over 300.
 16. **The frontmatter also holds `license: MIT`**, since some installers copy a skill on its own.
 17. **The body comes in this order.** *Checked.*
-    - The title, then one or two lines on the step's place in the cycle.
+    - The title, then the line on the whole set, the same in every skill but `method`, as the template gives it. A directory's page for a skill opens with it, above a command that installs that one skill, and a skill with no `../method/` beside it stops there. It names the README and not the command, since a command in a skill's text lowers its security rating in such a directory (MKT-7).
+    - One or two lines on the step's place in the cycle.
     - The fixed line: "This skill writes only what "Reads and writes" lists, and makes only the git and GitHub writes its steps name."
     - The size line, as rule 28 says.
     - `## When to use`: the asks the skill answers, and the cases it doesn't, each with the skill to use instead.
