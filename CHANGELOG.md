@@ -4,6 +4,14 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-22
+
+### Changed
+
+- A demo no longer says yes by itself when the app asks something, such as "Delete this book?". Its walkthrough names each question it may say yes to, with `demo.accept`. Any other gets a no, and the run stops and shows the question. An older walkthrough that relied on the yes needs that line before it records again.
+- A demo signs in only with a throwaway account made for it, never a real one, since the password is committed with the walkthrough.
+- On Google Antigravity, a step asks you before a command leaves the terminal's sandbox, and says why.
+
 ## [1.6.1] - 2026-12-22
 
 ### Added

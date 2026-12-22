@@ -7,7 +7,8 @@ export const size = { width: 1280, height: 720 };
 // the top of the video, under 120 characters: the first right after the card, and one at each action that matters,
 // on what the viewer sees and why. Only locators that discover printed; a select by its label; one tab.
 // The helpers: chapter(title), caption(text), goto(path), click(locator), fill(locator, text), choose(locator, label),
-// see(locator), scroll(locator), pause(ms), and end(), which holds the last screen.
+// see(locator), scroll(locator), accept(words), the yes to the app's next question that holds them, pause(ms), and
+// end(), which holds the last screen.
 export default async (page, demo) => {
   // Entry: where a user starts.
   await demo.chapter('<a title>');

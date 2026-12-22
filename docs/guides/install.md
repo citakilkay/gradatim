@@ -181,7 +181,7 @@ Each skill's guide names it, such as `init-project` for the first step. On every
 Each sync runs one check of the project's documents: their links, ids, statuses and seals, and the checks of the plan, the architecture, the sprints and the designs, the release record and the demos, where those exist. You can run it yourself in the project's folder, with git and Node 20 or later:
 
 ```sh
-npx --yes "github:citakilkay/gradatim#v1.6.1" check
+npx --yes "github:citakilkay/gradatim#v1.6.2" check
 ```
 
 It prints each fault as `<path>:<line>  <kind>  <what>`, then the faults of sealed documents, which no step changes, then its notes, and a last line that names what it checked and ends with the number of faults. It exits with 0 when it finds no fault, 1 when it finds one, and 2 in a folder that holds no Gradatim project, such as the folder above a project's repositories. Name a project's folder after `check` to check one elsewhere. It writes nothing, and reads nothing from the network once it is downloaded.
@@ -195,7 +195,7 @@ In a project's CI, such as a GitHub Actions job:
 - uses: actions/setup-node@v4
   with:
     node-version: 20
-- run: npx --yes "github:citakilkay/gradatim#v1.6.1" check
+- run: npx --yes "github:citakilkay/gradatim#v1.6.2" check
 ```
 
 `fetch-depth: 0` gives the check the whole history. A shallow clone makes the last commit every seal's, so a sealed document changed in an earlier commit would pass unseen. A project begun on an older version of Gradatim may list faults on its first run, in documents of an older shape: the step that owns each document fixes them.
@@ -207,5 +207,5 @@ In a project's CI, such as a GitHub Actions job:
 - **A page isn't published.** Only Claude Code publishes a page, on claude.ai, with a Pro, Max, Ultra, Team or Enterprise plan, once you have run `/login`. A step that makes a page offers to publish it at its closing question, and draft PR publishes its explainer with no question. Only you see a published page until you open it and share it there. Elsewhere, or under a rule of yours against publishing, the page is a file in the project's `docs/artifacts/`: open it in a browser.
 - **A project's hook refuses a write.** Gradatim never goes round it, and changes no hook or setting itself. It names the hook and its file, and asks whether you let the write through or the step stops there. Init asks first, before anything else, about a hook that refuses writes where Gradatim's documents go.
 - **A skill of the same name.** On Claude Code, Gradatim's skill stays apart under its full name, `/gradatim:<skill>`. On GitHub Copilot and Antigravity, a project's own skill of the same name wins over Gradatim's, and on OpenCode the two can clash. The `skills` command replaces a skill of the same name where it installs, as [its section](#another-agent-that-reads-skills) says.
-- **Antigravity's terminal sandbox blocks network or a rebase.** Global plugin scripts run inside the sandbox, while checks that reach the web or start a local app server for a browser check run outside it: approve the unsandboxed command when the agent asks. On Windows, a local server for a browser check starts as a background task outside the sandbox, and `git rebase --continue` clears `GIT_EDITOR` outside the sandbox.
+- **Antigravity's terminal sandbox blocks network or a rebase.** Global plugin scripts run inside the sandbox. A step asks you before a command leaves it, and says why: to reach the web, to start a local app server for a browser check, or, on Windows, to run `git rebase --continue` with `GIT_EDITOR` cleared. Without your yes it stays inside, and says what it couldn't check.
 - **A check is refused, or Node is missing.** A step that can't run one of its commands gives you the command to run yourself. Install Node 20 or later where a step's check can't start.

@@ -1,6 +1,6 @@
 // Research's own way to Exa, as research-topics' SKILL.md says: a search of the web and a page's text
 // through Exa's hosted service, free with no key, reached only while a research run calls this script.
-// No manifest of Gradatim's declares the service, so no other session of the host lists it.
+// Only research uses it: no other step, and no other session of the host, sends Exa anything.
 //
 // What it sends: the search's words or the page's address, in one request to Exa's address alone,
 // over a direct IPv4 connection, which the keyless service asks for. No key, no cookie, no file and

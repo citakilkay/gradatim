@@ -26,7 +26,7 @@ Done when the wrap prints "no fault". Where a command is refused, give the user 
 
 - Give the file's path with the step's summary, and say to open it in a browser.
 - Where your host's map says it can publish, the closing reply gains a line, "**To publish it,** say so: <what the map says publishing makes>", not an option. Publish the file as it is, under its `<title>`, and only at the user's word.
-- **A PR's explainer** takes no such option. Where your host's map says it can publish, and no rule of the user's bars it, write it outside the project, in your host's scratch folder, and publish it once it is wrapped, with no question: its step gives the page's address, and the project keeps no file. Else it stays at its path in `docs/artifacts/`, on the pull request's branch, where its step writes the sprint's row; any other pull request gets none.
+- **A PR's explainer** takes no such option. Where your host's map says that only the user sees a published page until they share it, and no rule of theirs bars it, write it outside the project, in your host's scratch folder, and publish it once it is wrapped: the page is the user's alone, so this needs no question. Its step gives the page's address, and the project keeps no file. Else it stays at its path in `docs/artifacts/`, on the pull request's branch, where its step writes the sprint's row; any other pull request gets none.
 
 ## Keeping it current
 

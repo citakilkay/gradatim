@@ -285,12 +285,33 @@ export const CAPTION_SCRIPT = `(() => {
 // Whether a target's box meets the caption's, within the caption's margin.
 const meets = (a, b, margin = CAPTION.margin) => a.x < b.x + b.width + margin && b.x - margin < a.x + a.width && a.y < b.y + b.height + margin && b.y - margin < a.y + a.height;
 
+// The app's own dialogs while a demo plays. A question, a confirm or a prompt, gets a yes only where the walkthrough
+// named its words, by demo.accept(words), once for each call. Any other gets a no, and is kept for the step under way
+// to fault on, so that nobody's "Delete?" is answered unseen (MKT-7). An alert asks nothing and is closed, and a page
+// that asks before it is left is left, as Playwright does with no one listening.
+const oneLine = (words) => String(words).replace(/\s+/g, ' ').trim();
+export function dialogsOf(page) {
+  const named = [];
+  const refused = [];
+  page.on('dialog', async (dialog) => {
+    const words = oneLine(dialog.message());
+    const asks = dialog.type() === 'confirm' || dialog.type() === 'prompt';
+    const at = asks ? named.findIndex((some) => words.includes(some)) : -1;
+    if (asks && at < 0) refused.push(words);
+    if (at >= 0) named.splice(at, 1);
+    await (asks && at < 0 ? dialog.dismiss() : dialog.accept()).catch(() => {});
+  });
+  return { accept: (words) => named.push(oneLine(words)), refused: () => refused.shift() ?? null };
+}
+const NO_DIALOGS = { accept: () => {}, refused: () => null };
+
 // The helpers a walkthrough calls, for one mode: in "rehearse" they act with no pause and no decoration, and fault on a
 // part of the page that isn't visible within 5 seconds, a card's title of 40 characters or more, a caption or a card's
-// line of 120 or more, a beat that ends with no caption, or a new tab; in "record" they also glide the mouse to each
+// line of 120 or more, a beat that ends with no caption, a question of the app's that the walkthrough didn't name, or a
+// new tab; in "record" they also glide the mouse to each
 // target, hold the pauses, show the cards and the captions, and send a caption aside while a step works under it. Each
 // adds an entry to the timeline.
-export function makeDemo(page, { mode, app, href = null, wait = null, now = () => Date.now(), opened = () => 0, firstUrl = null }) {
+export function makeDemo(page, { mode, app, href = null, wait = null, now = () => Date.now(), opened = () => 0, firstUrl = null, dialogs = NO_DIALOGS }) {
   const recording = mode === 'record';
   const hold = (key) => (recording ? PACE[key] : 0);
   const waitFor = wait ?? ((ms) => page.waitForTimeout(ms));
@@ -397,6 +418,11 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
       throw new DemoFault({ line, helper, target: named(locator), reason: /Timeout/i.test(String(error?.name) + firstLine(error)) ? `not visible within ${VISIBLE_WITHIN / 1000} s` : firstLine(error) });
     }
   }
+  // A question the app asked that no accept() had named: it got a no, which is a fault, and the reason for any other.
+  function answered(line, helper, target) {
+    const words = dialogs.refused();
+    if (words !== null) throw new DemoFault({ line, helper, target, reason: `the app asked ${JSON.stringify(words)}, and got a no. A yes needs demo.accept(…) with its words before this step, and only where it changes data made for this demo: else ask the user, or leave the action out` });
+  }
   async function step(helper, target, held, line, act) {
     if (state.ended) throw new DemoFault({ line, helper, target, reason: 'it comes after demo.end(), which holds the last screen' });
     const at = now() - start;
@@ -404,9 +430,11 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
     try {
       await act?.();
     } catch (error) {
+      answered(line, helper, target);
       if (error instanceof DemoFault) throw error;
       throw new DemoFault({ line, helper, target, reason: firstLine(error) });
     }
+    answered(line, helper, target);
     if (opened() > 0) throw new DemoFault({ line, helper, target, reason: 'a new tab opened: a demo keeps to one tab, since a pop-up makes a video of its own' });
     // A new address may be a new page: the caption is sent to it again, as it stood.
     if (recording && up.text && urlOf() !== before) up.box = (await send({ text: up.text, hidden: up.hidden }, line)) ?? up.box;
@@ -507,6 +535,12 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
         await locator.selectOption({ label: String(label) });
       });
     },
+    // The yes to the app's next question that holds these words.
+    async accept(words) {
+      const line = where();
+      if (typeof words !== 'string' || !words.trim()) throw new DemoFault({ line, helper: 'accept', reason: "it needs the question's own words" });
+      await step('accept', JSON.stringify(words), 0, line, () => dialogs.accept(words));
+    },
     async see(locator) {
       const line = where();
       await step('see', named(locator), hold('see'), line, async () => {
@@ -541,7 +575,7 @@ export function makeDemo(page, { mode, app, href = null, wait = null, now = () =
       state.ended = true;
     },
   };
-  return { helpers, timeline, chapters, captions, state };
+  return { helpers, timeline, chapters, captions, state, answered };
 }
 
 // Plays a walkthrough on a page: the helpers for the mode, a new tab watched, and an end it must reach.
@@ -553,10 +587,12 @@ export async function play(walkthrough, page, options) {
   const demo = makeDemo(page, { ...options, app: walkthrough.app, href: walkthrough.href, opened: () => tabs.length });
   try {
     await walkthrough.play(page, demo.helpers);
+    demo.answered(null, 'walkthrough');
     if (tabs.length > 0) throw new DemoFault({ helper: 'walkthrough', reason: 'a new tab opened: a demo keeps to one tab' });
     if (!demo.state.ended) throw new DemoFault({ helper: 'end', reason: "the walkthrough doesn't end with demo.end(), which holds the last screen" });
   } catch (error) {
     if (error instanceof DemoFault) throw error;
+    demo.answered(lineIn(error?.stack, walkthrough.href), 'walkthrough');
     throw new DemoFault({ line: lineIn(error?.stack, walkthrough.href), helper: 'walkthrough', reason: firstLine(error) });
   } finally {
     context.off('page', onPage);
@@ -728,15 +764,14 @@ async function ready(dir, say) {
 async function newPage(browser, size) {
   const context = await browser.newContext({ viewport: size, deviceScaleFactor: 1 });
   const page = await context.newPage();
-  page.on('dialog', (dialog) => dialog.accept().catch(() => {}));
-  return page;
+  return { page, dialogs: dialogsOf(page) };
 }
 
 async function rehearsal(walkthrough, browser, say) {
-  const page = await newPage(browser, walkthrough.size);
+  const { page, dialogs } = await newPage(browser, walkthrough.size);
   const began = Date.now();
   try {
-    const demo = await play(walkthrough, page, { mode: 'rehearse' });
+    const demo = await play(walkthrough, page, { mode: 'rehearse', dialogs });
     say(`rehearsed: no fault, ${demo.state.steps} steps in ${((Date.now() - began) / 1000).toFixed(1)} s`);
     return true;
   } catch (error) {
@@ -775,12 +810,13 @@ export function pageAddress(path, base) {
 async function discover(walkthrough, paths, say) {
   const urls = (paths.length ? paths : ['.']).map((path) => pageAddress(path, walkthrough.app.url));
   return withApp(walkthrough, say, async ({ browser }) => {
-    const page = await newPage(browser, walkthrough.size);
+    const { page, dialogs } = await newPage(browser, walkthrough.size);
     for (const url of urls) {
       await page.goto(url);
       await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
       say(`the page at ${url} shows:`);
       for (const line of capped(await treeOf(page), DISCOVER_LINES)) say(line);
+      for (let words = dialogs.refused(); words !== null; words = dialogs.refused()) say(`the app asked ${JSON.stringify(words)}, and got a no`);
     }
     return 0;
   });
@@ -793,7 +829,7 @@ async function rehearse(walkthrough, say) {
 async function record(walkthrough, say) {
   return withApp(walkthrough, say, async ({ tmp, browser, server }) => {
     if (!(await rehearsal(walkthrough, browser, say))) return 1;
-    const page = await newPage(browser, walkthrough.size);
+    const { page, dialogs } = await newPage(browser, walkthrough.size);
     if (!screencastOf(page)) {
       say(`not ready: this Playwright has no screencast with chapter cards, which needs ${MIN_PLAYWRIGHT} or later`);
       return 1;
@@ -807,7 +843,7 @@ async function record(walkthrough, say) {
     await page.screencast.start({ path: raw, size: walkthrough.size, fps: 25 });
     let demo;
     try {
-      demo = await play(walkthrough, page, { mode: 'record', firstUrl: page.url() });
+      demo = await play(walkthrough, page, { mode: 'record', firstUrl: page.url(), dialogs });
     } catch (error) {
       await page.screencast.stop().catch(() => {});
       const fault = error instanceof DemoFault ? error : new DemoFault({ helper: 'walkthrough', reason: firstLine(error) });

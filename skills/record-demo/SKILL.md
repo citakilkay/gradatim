@@ -66,7 +66,8 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
      ```
 
      On 2, `app.url` takes that address, which the script uses as it finds it and never stops.
-   - Write the beats in this order: entry, context, action, variation, result, each opening with its card, a title under 40 characters. Then captions, each under 120 characters, on what the viewer sees and why it matters: the first right after the card, and one at each action that matters. In about 90 seconds at most. Use only locators that discover printed, a select by its label, one tab, and a sign-in only with an account the user gave for the demo.
+   - Write the beats in this order: entry, context, action, variation, result, each opening with its card, a title under 40 characters. Then captions, each under 120 characters, on what the viewer sees and why it matters: the first right after the card, and one at each action that matters. In about 90 seconds at most. Use only locators that discover printed, a select by its label, and one tab. Sign in only with a throwaway account made for the demo, such as the seed's, and never a real one, since its password is committed with the walkthrough.
+   - **Where the app asks,** as with "Delete this book?", the script says no, and the step is a fault. Give the question's words to `demo.accept` before that step only where the yes changes data made for this demo. Where it would change anything else, such as a staging site's data, ask the user first, or leave the action out.
 
    Done when the walkthrough holds no slot of the template.
 3. **Rehearse.** Run `node <this skill's folder>/scripts/demo.mjs rehearse <the walkthrough>`. A fault names the walkthrough's line and prints what the page shows: fix the walkthrough, never the app, and run it again. Done when it prints "rehearsed: no fault".
