@@ -4,6 +4,14 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-22
+
+### Changed
+
+- Gradatim no longer adds Exa to your host as an MCP server, so no session lists Exa's tools because Gradatim is installed. The plugin ships no `mcp.json` and no `mcp_config.json`, and its OpenCode entry adds no server.
+- Research still searches and reads pages through Exa's free service, with no key or setup, on all six hosts. It now reaches Exa through a script of its own, only while research runs: no other step and no other session sends Exa anything. A host that asks before each command asks before each of these calls.
+- To keep research from Exa: the line `Research doesn't use Exa.` in your project's `AGENTS.md`, or `GRADATIM_EXA=off` in your environment. A switch that you set in your host for Gradatim's Exa server, on 1.3.0 to 1.5.4, no longer applies: use one of these two instead, as [the install guide](docs/guides/install.md#exa) shows.
+
 ## [1.5.4] - 2026-12-20
 
 ### Changed

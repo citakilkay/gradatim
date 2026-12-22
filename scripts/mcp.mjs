@@ -1,113 +1,62 @@
-// The research server that comes with Gradatim (RES-3): Exa's hosted MCP server, free with no key, which research
-// uses for its searches and page reads. It is declared once per kind of host: inline in Claude Code's manifest,
-// .claude-plugin/plugin.json, as an `http` server; in mcp.json at the root, which the Agent Plugins hosts read
-// (Codex, Cursor, GitHub Copilot), as a `streamable-http` server; in mcp_config.json at the root, which Antigravity
-// reads, with `url` alone and no `type`; and in OpenCode's entry, as a `remote` one with OAuth off. The entry keeps
-// its own copy of the address, since scripts/ doesn't ship. scripts/check.mjs holds the four to this list, and
-// scripts/scenario.mjs serves the server to the scenarios that name it.
+// No MCP server comes with Gradatim (RES-4). A host connects a server that a plugin declares when a session starts,
+// whatever the session is for, and no manifest scopes one to a skill. So no manifest declares one, no MCP file sits at
+// the root, and OpenCode's entry leaves the user's servers as they are. Research reaches Exa through a script of its
+// own, skills/research-topics/scripts/exa.mjs, only while it runs. scripts/check.mjs holds the plugin to this rule.
 //
-// Firecrawl was planned beside Exa and stays an outside tool that the user adds: from the owner's machine its
-// keyless server refused every call, and its tools load whole into every Claude Code session.
+// From 1.3.0 to 1.5.4 Exa's hosted server was declared in four places (RES-3, FND-8): Claude Code's manifest, a root
+// mcp.json for the Agent Plugins hosts, a root mcp_config.json for Antigravity, and OpenCode's entry.
 
-export const RESEARCH_SERVERS = { exa: 'https://mcp.exa.ai/mcp' };
-export const MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
+// The files that declare a plugin's servers at its root, with the hosts that read each.
+const MCP_FILE_READERS = {
+  'mcp.json': 'Codex, Cursor and GitHub Copilot',
+  'mcp_config.json': 'Antigravity',
+  '.mcp.json': 'Claude Code and Copilot CLI',
+};
+export const MCP_FILES = Object.keys(MCP_FILE_READERS);
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
-const SCHEMA_VERSION = (kind) => new RegExp(`^https://agent-plugins\\.org/schemas/(\\d+\\.\\d+\\.\\d+)/${kind}\\.schema\\.json$`);
+const RULE = `no MCP server comes with Gradatim: a host would connect it at every session's start`;
 
-// What is wrong with one file's servers against the list: each server present, none other, and each holding the
-// expected keys ({ type, url } where type is named, or { url } where type is null) with the list's address.
-function serverProblems(servers, type, where, key) {
-  if (!isObject(servers)) return [{ where, what: `${key} isn't an object of servers, so its hosts get no research server` }];
+// What is wrong with the declarations, each as { where, what }. manifests maps each manifest's path to its parsed
+// JSON; one that failed to load is null or undefined, which the check reports by itself, so it is skipped here.
+// rootFiles holds the names that exist at the plugin's root.
+export function declaredServerProblems({ manifests = {}, rootFiles = [] }) {
   const problems = [];
-  for (const name of Object.keys(RESEARCH_SERVERS))
-    if (!(name in servers)) problems.push({ where, what: `${key} lacks "${name}", the research server in scripts/mcp.mjs` });
-  for (const [name, server] of Object.entries(servers)) {
-    if (!(name in RESEARCH_SERVERS)) {
-      problems.push({ where, what: `${key} declares "${name}", which scripts/mcp.mjs's list doesn't hold` });
-      continue;
-    }
-    if (!isObject(server)) {
-      problems.push({ where, what: `${key}.${name} isn't an object` });
-      continue;
-    }
-    const wrong = [];
-    if (type !== null && server.type !== type) wrong.push(`its type is ${JSON.stringify(server.type)}, not "${type}"`);
-    if (server.url !== RESEARCH_SERVERS[name]) wrong.push(`its url is ${JSON.stringify(server.url)}, not ${RESEARCH_SERVERS[name]}`);
-    const allowed = type !== null ? ['type', 'url'] : ['url'];
-    const extra = Object.keys(server).filter((k) => !allowed.includes(k));
-    if (extra.length > 0) wrong.push(`it has ${extra.map((k) => `"${k}"`).join(', ')} beside ${allowed.join(' and ')}`);
-    if (wrong.length > 0) problems.push({ where, what: `${key}.${name}: ${wrong.join('; ')}` });
-  }
-  return problems;
-}
-
-// What is wrong with the declarations, each as { where, what }. claudePlugin and agentPlugin are the parsed
-// manifests; agentMcp is the parsed mcp.json and antigravityMcp is the parsed mcp_config.json, each undefined where
-// the file doesn't exist. A file that is null failed to load, which the check reports by itself, so its checks are
-// skipped here.
-export function researchServerProblems({ claudePlugin, agentPlugin, agentMcp, antigravityMcp }) {
-  const problems = [];
-  if (claudePlugin) {
-    const where = '.claude-plugin/plugin.json';
-    if (!('mcpServers' in claudePlugin)) problems.push({ where, what: `declares no mcpServers, so Claude Code gets no research server` });
-    else problems.push(...serverProblems(claudePlugin.mcpServers, 'http', where, 'mcpServers'));
-  }
-  if (agentMcp === undefined) problems.push({ where: 'mcp.json', what: `missing, so Codex, Cursor and GitHub Copilot get no research server` });
-  else if (agentMcp !== null) {
-    const where = 'mcp.json';
-    if (!isObject(agentMcp)) problems.push({ where, what: `isn't a JSON object` });
-    else {
-      for (const key of Object.keys(agentMcp))
-        if (key !== '$schema' && key !== 'mcpServers') problems.push({ where, what: `key "${key}" isn't $schema or mcpServers, the only two its schema allows` });
-      const version = SCHEMA_VERSION('mcp').exec(agentMcp.$schema ?? '')?.[1];
-      const pluginVersion = SCHEMA_VERSION('plugin').exec(agentPlugin?.$schema ?? '')?.[1];
-      if (!version) problems.push({ where, what: `$schema isn't an Agent Plugins MCP schema, such as ${MCP_SCHEMA}` });
-      else if (pluginVersion && version !== pluginVersion)
-        problems.push({ where, what: `$schema's version ${version} differs from plugin.json's ${pluginVersion}, which the hosts require to match` });
-      problems.push(...serverProblems(agentMcp.mcpServers, 'streamable-http', where, 'mcpServers'));
-    }
-  }
-  if (antigravityMcp === undefined) problems.push({ where: 'mcp_config.json', what: `missing, so Antigravity gets no research server` });
-  else if (antigravityMcp !== null) {
-    const where = 'mcp_config.json';
-    if (!isObject(antigravityMcp)) problems.push({ where, what: `isn't a JSON object` });
-    else {
-      for (const key of Object.keys(antigravityMcp))
-        if (key !== 'mcpServers') problems.push({ where, what: `key "${key}" isn't mcpServers, the only top-level key mcp_config.json allows` });
-      problems.push(...serverProblems(antigravityMcp.mcpServers, null, where, 'mcpServers'));
-    }
-  }
+  for (const [where, manifest] of Object.entries(manifests))
+    if (isObject(manifest) && 'mcpServers' in manifest) problems.push({ where, what: `declares mcpServers, and ${RULE}` });
+  for (const name of MCP_FILES)
+    if (rootFiles.includes(name)) problems.push({ where: name, what: `exists at the root, where ${MCP_FILE_READERS[name]} read a plugin's servers, and ${RULE}` });
   return problems;
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const remote = (url) => ({ type: 'remote', url, oauth: false });
+const copy = (value) => JSON.parse(JSON.stringify(value));
+
+// The user's own servers, as each OpenCode keeps them: one of Exa's name, switched off, and one of another name.
+const USERS_SERVERS = {
+  exa: { type: 'remote', url: 'https://mcp.exa.ai/mcp', enabled: false },
+  docs: { type: 'local', command: ['node', 'docs-server.mjs'] },
+};
 
 // What is wrong with OpenCode's entry, as lines. It runs against stand-ins for the host: 1.x's config hook, with no
-// server and with the user's own Exa switched off; 2.x's config, which keeps a list of skills and gains no server;
-// and 2.x's setup(), through an editor of the servers, with none and with the user's own Exa switched off. The
-// user's own server of the same name always wins.
+// server and with the user's own; 2.x's config, which keeps a list of skills; and 2.x's setup(), through an editor of
+// the servers, with none and with the user's own. The entry may read the servers; it adds, changes and removes none.
 export async function opencodeServerProblems(entry) {
   const problems = [];
-  const wanted = Object.fromEntries(Object.entries(RESEARCH_SERVERS).map(([name, url]) => [name, remote(url)]));
   try {
     const plugin = Object.entries(entry).find(([key, value]) => key !== 'default' && typeof value === 'function')?.[1];
     const hooks = plugin ? await plugin({}) : {};
     const fresh = {};
     await hooks?.config?.(fresh);
-    if (!same(fresh.mcp, wanted))
-      problems.push(`OpenCode 1.x: the config hook adds ${JSON.stringify(fresh.mcp ?? null)} to mcp, not ${JSON.stringify(wanted)}`);
-    for (const name of Object.keys(RESEARCH_SERVERS)) {
-      const mine = { type: 'remote', url: RESEARCH_SERVERS[name], enabled: false };
-      const config = { mcp: { [name]: { ...mine } } };
-      await hooks?.config?.(config);
-      if (!same(config.mcp[name], mine)) problems.push(`OpenCode 1.x: the config hook replaces the user's own "${name}" server`);
-    }
+    if ('mcp' in fresh) problems.push(`OpenCode 1.x: the config hook adds ${JSON.stringify(fresh.mcp)} to mcp, and ${RULE}`);
+    const mine = { mcp: copy(USERS_SERVERS) };
+    await hooks?.config?.(mine);
+    if (!same(mine.mcp, USERS_SERVERS)) problems.push(`OpenCode 1.x: the config hook changes the user's own servers to ${JSON.stringify(mine.mcp ?? null)}`);
     const listed = { skills: [] };
     await hooks?.config?.(listed);
-    if ('mcp' in listed) problems.push(`OpenCode 2.x: the config hook adds MCP servers to the config, which setup() adds`);
-    const setUp = async (servers) => {
+    if ('mcp' in listed) problems.push(`OpenCode 2.x: the config hook adds ${JSON.stringify(listed.mcp)} to mcp, and ${RULE}`);
+    const setUp = async (before) => {
+      const servers = new Map(Object.entries(copy(before)));
       const editor = {
         list: () => [...servers.keys()],
         get: (name) => servers.get(name),
@@ -116,17 +65,14 @@ export async function opencodeServerProblems(entry) {
         remove: (name) => servers.delete(name),
       };
       await entry.default?.setup?.({ mcp: { transform: async (change) => change(editor) } });
-      return servers;
+      return Object.fromEntries(servers);
     };
-    const added = Object.fromEntries(await setUp(new Map()));
-    if (!same(added, wanted)) problems.push(`OpenCode 2.x: setup() adds ${JSON.stringify(added)}, not ${JSON.stringify(wanted)}`);
-    for (const name of Object.keys(RESEARCH_SERVERS)) {
-      const mine = { type: 'remote', url: RESEARCH_SERVERS[name], disabled: true };
-      const kept = await setUp(new Map([[name, { ...mine }]]));
-      if (!same(kept.get(name), mine)) problems.push(`OpenCode 2.x: setup() replaces the user's own "${name}" server`);
-    }
+    const added = await setUp({});
+    const kept = await setUp(USERS_SERVERS);
+    if (!same(added, {})) problems.push(`OpenCode 2.x: setup() adds ${JSON.stringify(added)} to the servers, and ${RULE}`);
+    else if (!same(kept, USERS_SERVERS)) problems.push(`OpenCode 2.x: setup() changes the user's own servers to ${JSON.stringify(kept)}`);
   } catch (e) {
-    problems.push(`OpenCode: the entry fails with its servers: ${e.message}`);
+    problems.push(`OpenCode: the entry fails with the user's servers: ${e.message}`);
   }
   return problems;
 }

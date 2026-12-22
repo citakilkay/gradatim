@@ -8,7 +8,7 @@
 | Hand work to a subagent | The Task tool: the built-in Explore and Browser, `general-purpose` in a terminal, or custom ones | Two levels deep: a subagent that another subagent started can't start its own |
 | Search the web | Web | |
 | Fetch a page | None found in the editor | Fetch it with a command, or ask the user for the text |
-| Research tools | Gradatim's Exa, and the MCP servers the user added | |
+| Research tools | Exa through research's own script, and the MCP servers the user added | |
 | Drive a browser | Browser | Built in, in a pane of the editor |
 | Run a command | Run shell commands | In a sandbox where possible; the user's Run Mode decides what asks first |
 | Show an artifact | The Browser pane | Canvases show Cursor's own components, not any HTML file: open the file in the Browser pane, or give its path |
@@ -25,7 +25,7 @@ The host reads `AGENTS.md` at the root and in subfolders, where the closer file 
 
 ## MCP servers
 
-Gradatim's `mcp.json` declares Exa, which comes with the plugin. The host asks the user before it uses an MCP tool, unless the user changed that, and **Customize** switches each server on and off. To add a server: `.cursor/mcp.json` in the project, or the same file in the user's home folder.
+Gradatim declares none. To add a server: `.cursor/mcp.json` in the project, or the same file in the user's home folder.
 
 ## When nobody can answer
 

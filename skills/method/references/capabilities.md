@@ -1,6 +1,6 @@
 # Capabilities
 
-*What a Gradatim skill may ask of the host it runs in, how to tell whether the host can do it, and what to do when it can't. Written by FND-4 on 2026-10-28; the kinds of a subagent's job by MTH-7 on 2026-11-13; the work here by default by MTH-13 on 2026-11-29; the research server that comes with Gradatim by RES-3 on 2026-12-02. A skill reads the map of its host in its first step, and this file when a capability is missing, fails or is refused (MTH-5).*
+*What a Gradatim skill may ask of the host it runs in, how to tell whether the host can do it, and what to do when it can't. Written by FND-4 on 2026-10-28; the kinds of a subagent's job by MTH-7 on 2026-11-13; the work here by default by MTH-13 on 2026-11-29; the research tools by RES-3 on 2026-12-02, and research's own way to Exa by RES-4 on 2026-12-21. A skill reads the map of its host in its first step, and this file when a capability is missing, fails or is refused (MTH-5).*
 
 | Capability | Without it |
 |---|---|
@@ -91,11 +91,11 @@
 
 ## Research tools
 
-**For** research that the host's search and fetch do less well. Exa searches by meaning and returns the pages' content, and reads the pages it is given. Firecrawl searches, and scrapes and parses pages, PDFs too, including pages that block a plain fetch. Gradatim declares Exa's keyless server where the host takes a plugin's MCP servers, as its map says, and the user may turn it off. Firecrawl is the user's to add.
+**For** research that the host's search and fetch do less well. Exa searches by meaning and returns the pages' content, and reads the pages it is given. Firecrawl searches, and scrapes and parses pages, PDFs too, including pages that block a plain fetch. Research reaches Exa's keyless service through a script of its own, only while it runs: no session lists it as a tool, and no other step uses it. Firecrawl, or Exa with a key, is the user's to add as an MCP server.
 
-**You have it when** your tool list has tools named after one of them.
+**You have it when** research's script says that Exa is on, or your tool list has tools named after one of them.
 
-**Use it well:** only a search's words and a page's address go to them, never anything about the user or a file of theirs. Past a limit, a refusal or an error from one, go on with the other, then with search and fetch.
+**Use it well:** only a search's words and a page's address go to them, never anything about the user or a file of theirs. Past a limit, a refusal or an error from one, go on with another, then with search and fetch.
 
 **Without them:** search the web and fetch pages. Say once, in one line, which is missing and why, what it would have added, and point to how to turn it on in [optional-tools.md](optional-tools.md).
 

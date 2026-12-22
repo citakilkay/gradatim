@@ -8,7 +8,7 @@
 | Hand work to a subagent | `Agent` | Work here unless the step hands the job off, or leaves the choice to you. It runs in the background by default, so wait for its result. To give a subagent an answer, continue it by its id with `SendMessage`, which may need loading first |
 | Search the web | `WebSearch` | Not on Amazon Bedrock |
 | Fetch a page | `WebFetch`, or the `web-fetch` agent through `Agent` | A session may have no `WebFetch`, as on 2.1.332: its `web-fetch` agent fetches, on Haiku, and a subagent has `WebFetch`. A second model summarises the page, so where exact text matters, fetch it with a command |
-| Research tools | Gradatim's Exa, and the MCP servers the user added | Their tools may be listed by name only: load them with `ToolSearch` |
+| Research tools | Exa through research's own script, and the MCP servers the user added | A server's tools may be listed by name only: load them with `ToolSearch` |
 | Drive a browser | The desktop app's Browser pane, or an MCP server such as Playwright MCP; Claude in Chrome last | The Browser pane, in the desktop app's local sessions, has a clean profile with none of the user's logins. Claude in Chrome drives the user's own Chrome and logins: use it only for a check that needs their signed-in session, at their yes. It needs a direct Anthropic plan and `/login`, starts with `claude --chrome`, and doesn't run in WSL |
 | Run a command | `Bash`, and `PowerShell` on Windows | The user's permission mode decides which commands ask first |
 | Show an artifact | `Artifact` | Publishing makes a page on claude.ai that only the user sees, until they open it and share it there, with their organization or as a public link. It has no prompt of its own, so publish only where a step says, and the file as it is. It needs a Pro, Max, Ultra, Team or Enterprise plan and `/login`. A page is updated from its address: in a later session, find it by its title in the tool's list, or a new page is made. Relative links don't resolve there |
@@ -51,7 +51,7 @@ A project's hooks and settings are in `.claude/settings.json` and `.claude/setti
 
 ## MCP servers
 
-Gradatim's Exa starts with each session as `plugin:gradatim:exa`. To turn it off: `/mcp` for a project, or `"deniedMcpServers": [{"serverUrl": "https://mcp.exa.ai/mcp"}]` in `~/.claude/settings.json` for all. `claude mcp add <name> <command> [arguments]` adds a server on the user's machine, and `claude mcp add --transport http <name> <url>` a hosted one, for this project and user only, unless `--scope project` writes it to the project's `.mcp.json` or `--scope user` adds it to all their projects.
+Gradatim declares none. `claude mcp add <name> <command> [arguments]` adds a server on the user's machine, and `claude mcp add --transport http <name> <url>` a hosted one, for this project and user only, unless `--scope project` writes it to the project's `.mcp.json` or `--scope user` adds it to all their projects.
 
 ## When nobody can answer
 

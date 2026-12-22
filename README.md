@@ -77,7 +77,7 @@ See [the install guide](docs/guides/install.md) for updates, removal, [calling a
 
 ## Privacy
 
-Gradatim collects nothing: its skills run on your machine, through your host's own tools. Research's searches and page reads go through Exa, a hosted search service that comes with Gradatim in its free form, with no key or setup. Exa gets the topics' words and the pages' addresses, nothing about you, and may use the queries to train its models, as [Exa's privacy policy](https://exa.ai/privacy-policy) says. On Claude Code, `/mcp` turns Exa off for a project; [the install guide](docs/guides/install.md#exa) gives each host's way.
+Gradatim collects nothing: its skills run on your machine, through your host's own tools, and it adds no MCP server to your sessions. One step reaches an outside service. While research runs, its own script sends each search's words and each page's address to Exa, a hosted search service, in its free form, with no key or setup. Nothing about you goes with them, and Exa may use the queries to train its models, as [Exa's privacy policy](https://exa.ai/privacy-policy) says. No other step and no other session sends Exa anything. To keep research from Exa, add the line `Research doesn't use Exa.` to your project's `AGENTS.md`, or set `GRADATIM_EXA=off` in your environment, as [the install guide](docs/guides/install.md#exa) shows.
 
 ## Quick start
 

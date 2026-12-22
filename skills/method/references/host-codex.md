@@ -7,8 +7,8 @@
 | Ask the user | `request_user_input` | Only in Plan mode: 1 to 3 questions, each with 2 to 3 options. Outside Plan mode, ask in plain text |
 | Hand work to a subagent | `spawn_agent`, then the wait tool beside it | The user's settings cap how many run at once. See "A subagent's job" |
 | Search the web | `web_search` | From the docs: cached results by default, live ones with `--search`. Among DeepSeek's models only `deepseek-v4-pro` has it, at search prices |
-| Fetch a page | None | Use a research tool's fetch, or ask the user for the text |
-| Research tools | Gradatim's Exa, and the MCP servers the user added | |
+| Fetch a page | None | Fetch it with a command, or ask the user for the text |
+| Research tools | Exa through research's own script, and the MCP servers the user added | |
 | Drive a browser | The desktop app's browser | Not in Codex CLI or the IDE extension: there, the project's own Playwright through the shell, or an MCP server such as Playwright MCP |
 | Run a command | The shell, in a sandbox | It writes only in the workspace, and `.git` is read-only there: a git write needs the command's approval |
 | Show an artifact | The desktop app's HTML preview | The CLI has no preview: give the file's path |
@@ -29,7 +29,7 @@ Codex reads `AGENTS.md`: first the one in the user's Codex folder, then each fro
 
 ## MCP servers
 
-Gradatim's `mcp.json` declares Exa, which comes with the plugin and needs no setup or sign-in. To turn it off, set `enabled = false` under `[plugins."gradatim@gradus".mcp_servers.exa]` in the user's `config.toml`. To add a server: `codex mcp add <name> <command> [arguments]`, or an entry under `[mcp_servers]` in `config.toml`.
+Gradatim declares none. To add a server: `codex mcp add <name> <command> [arguments]`, or an entry under `[mcp_servers]` in `config.toml`.
 
 ## When nobody can answer
 
