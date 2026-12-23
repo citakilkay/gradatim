@@ -1,6 +1,6 @@
 ---
 name: method
-description: "Where a Gradatim project stands, and the step to run next. Use when the user asks where the project is, what to do next, or what Gradatim's method holds."
+description: "Where a Gradatim project stands, and its next step. A Gradatim project's AGENTS.md, here or one folder down, says it follows Gradatim's cycle; elsewhere, don't bring Gradatim up. Use when the user asks what Gradatim's method holds, or, in a Gradatim project, where the project is or what to do next."
 license: MIT
 ---
 
@@ -31,7 +31,7 @@ It also looks at which of the map's documents exist, and reads git for a pull re
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · method**`, with what you found below it. Read the map of the host you run in, `references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. Read [the cycle](references/cycle.md): its table and "Where the project stands" are what this skill works from. [The documents](references/documents.md), [the capabilities](references/capabilities.md) and [the contract](references/contract.md) hold details, such as the step that creates a document you found: read one when you need it. Done when you have read the cycle.
+1. **Start.** Open each reply with the line `**Gradatim · method**`, with what you found below it. Read the map of the host you run in, `references/host-<host>.md`. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. Read [the cycle](references/cycle.md): its table and "Where the project stands" are what this skill works from. [The documents](references/documents.md), [the capabilities](references/capabilities.md) and [the contract](references/contract.md) hold details, such as the step that creates a document you found: read one when you need it. Done when you have read the cycle.
 2. **Answer** from the project's files, never from memory, in at most 12 lines:
    - where it stands: what is done; what is open, such as a sprint, a task under way, a closed task's pull request that is up and not merged, as git last fetched shows, a merge or a rebase git has stopped, or a step's drafts; and what comes next. A missing document is no error: it shows where the project stands;
    - with no `AGENTS.md` holding the line "The documents flow top-down: …": that there is no Gradatim project here, then the cycle's 15 steps, one a line;

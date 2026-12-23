@@ -748,6 +748,11 @@ const FIXED_LINE = 'This skill writes only what "Reads and writes" lists, and ma
 const WHOLE_SET_LINE = "**Gradatim's skills need each other, so take the whole set:** the command is in the README of `citakilkay/gradatim` on GitHub. If there is no `../method/` folder beside this skill's own, it was installed alone: write nothing, tell the user that and where the command is, and stop.";
 const NO_WHOLE_SET_LINE = ['method'];
 const DESCRIPTION_CHARS = 300;
+// After the ask that names Gradatim comes the limit, and only then the user's own words (writing rule 15; MTH-21): every
+// session on a user's machine holds each description, those in projects that don't use Gradatim among them. Init's asks
+// and hello's all name Gradatim.
+const PROJECT_LIMIT = /Use when the user asks [^,.]*\bGradatim's [^,.]*, or, in a Gradatim project, /;
+const NO_PROJECT_LIMIT = ['init-project', 'hello'];
 const SKILL_SECTIONS = ['When to use', 'Reads and writes', 'Steps', 'Stop'];
 const LAST_SECTION = 'Red flags'; // only where a run showed a model skipping a rule
 const OWN_SKILLS = ['method', 'hello']; // the skills that run no step of the cycle
@@ -807,6 +812,8 @@ for (const skill of [...skillNames, ...testSkillNames]) {
   const description = skillDescriptions[skill];
   if (typeof description === 'string') {
     if (!description.includes('Use when')) error(at, `the description has no "Use when", which says what starts the skill`);
+    else if (!isTest && !NO_PROJECT_LIMIT.includes(skill) && !PROJECT_LIMIT.test(description))
+      error(at, `the description doesn't go on "or, in a Gradatim project, …" right after the ask that names Gradatim, so its plain words start the skill in any project (writing rule 15)`);
     if (description.length > DESCRIPTION_CHARS)
       warn(at, `the description is ${description.length} characters; it stays under ${DESCRIPTION_CHARS}, since every session holds it`);
   }

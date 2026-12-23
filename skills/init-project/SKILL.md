@@ -30,7 +30,7 @@ It also runs `git init` where no repository holds the folder or a folder just be
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · init**`, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. If the user didn't ask for this step, answer what they did ask, then say in a line that it would run `git init` and write `AGENTS.md` with their idea, and wait for the yes. The capabilities (`../method/references/capabilities.md`), the contract (`../method/references/contract.md`) and the documents (`../method/references/documents.md`) hold the details: read one when a step needs it. Done when the user asked for this step, or said yes.
+1. **Start.** Open each reply with the line `**Gradatim · init**`, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`. If the user didn't ask for this step, answer what they did ask, then say in a line that it would run `git init` and write `AGENTS.md` with their idea, and wait for the yes. The capabilities (`../method/references/capabilities.md`), the contract (`../method/references/contract.md`) and the documents (`../method/references/documents.md`) hold the details: read one when a step needs it. Done when the user asked for this step, or said yes.
 2. **Look** at the folder, writing nothing, until you know:
    - whether a repository holds it, that repository's top folder, and its base branch; where none does, the repositories just below it;
    - what it holds, at the top and in `docs/`, with the project's own plan of work under way, such as a sprint or a task list;

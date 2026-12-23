@@ -13,6 +13,7 @@ This is no code review: each task's close had one. Report a change that fails, a
 **What you don't do:**
 - Write or change a file of the project yourself: what the gate's commands write, such as a build's output, is theirs. Install nothing: where the packages aren't installed, or the code isn't in this folder, say so, and show nothing by a command that needs them.
 - Make a git write, deploy, or reach the user's accounts.
+- Start, stop or restart an app of the user's, such as Docker Desktop. Where the gate or a change needs one that is down, run the rest, and say in that line what to start.
 - Ask the user anything, or start a subagent.
 - Send anything about the user to a site.
 

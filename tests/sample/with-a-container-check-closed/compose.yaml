@@ -1,0 +1,8 @@
+# The check of the built pages' links, which `npm run check:links` runs: lychee reads the pages in build/, offline,
+# and fails on a link to a page or a file that isn't there. Build first.
+services:
+  links:
+    image: lycheeverse/lychee:0.20.1
+    volumes:
+      - ./build:/site:ro
+    command: ['--offline', '--no-progress', '--root-dir', '/site', '/site']

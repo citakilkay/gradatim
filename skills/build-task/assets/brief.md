@@ -21,6 +21,7 @@ What you don't do:
 - Ask the user anything, or start a subagent. A question you can't settle from the files is your report's Question.
 - Run a git command that writes: no add, commit, branch, switch, stash, reset or push.
 - Write `AGENTS.md`, or any file under `docs/`. Say in your report what a document needs.
+- Start, stop or restart an app of the user's, such as Docker Desktop. Where the step needs one that is down, do all that doesn't need it, and say in your report what to start.
 - Send anything about the user to a site.
 
 Your report, and nothing after it:

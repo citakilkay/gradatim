@@ -57,3 +57,5 @@ At any time, [method](../docs/guides/method.md) tells where a project stands and
 ## The source
 
 Gradatim is on GitHub, at [citakilkay/gradatim](https://github.com/citakilkay/gradatim), under the MIT license. [The changelog](../CHANGELOG.md) says what each version changed. Its name is Latin for "step by step".
+
+Found a problem, or have an idea? [Open an issue](https://github.com/citakilkay/gradatim/issues). For a question, use [Discussions](https://github.com/citakilkay/gradatim/discussions).

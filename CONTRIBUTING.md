@@ -4,9 +4,9 @@ Thank you for helping. Gradatim is developed in a private repository, and each r
 
 ## Reporting a problem or proposing a change
 
-Open an issue. Say which host and model you ran, which skill, what you asked, what happened and what you expected. A step's reply and the documents it wrote help most. Leave out keys, private paths and anything else you wouldn't publish.
+[Open an issue](https://github.com/citakilkay/gradatim/issues): **New issue** offers a form for a problem and one for an idea. For a problem, say which host and model you ran, which skill, what you asked, what happened and what you expected. A step's reply and the documents it wrote help most. Leave out keys, private paths and anything else you wouldn't publish.
 
-To report a vulnerability, see [SECURITY.md](SECURITY.md) instead.
+For a question, ask in [Discussions](https://github.com/citakilkay/gradatim/discussions). To report a vulnerability, see [SECURITY.md](SECURITY.md) instead.
 
 ## Trying a change from a clone
 

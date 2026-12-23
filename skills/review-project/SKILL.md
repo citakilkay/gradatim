@@ -1,6 +1,6 @@
 ---
 name: review-project
-description: "Reviews a Gradatim project as built and ranks improvements to its architecture, UX and features in one badged report, whose picks become stories. Use when the user asks for Gradatim's review step, or to review the project, its code, its UX or its features."
+description: "Reviews a Gradatim project as built and ranks improvements to its architecture, UX and features in one badged report, whose picks become stories. Use when the user asks for Gradatim's review step, or, in a Gradatim project, to review the project, its code, its UX or its features."
 license: MIT
 ---
 
@@ -47,7 +47,7 @@ It reads the code, and runs the project's own commands to see the app. It writes
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · review**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on the code or a screen, answer what they did say, then say in a line that it would review the project and write a report in `docs/artifacts/`, and wait for the yes. With no sprint `closed` in `docs/sprints/README.md`, stop, since a report is named after the last closed sprint. Then, each in a reply of its own:
+1. **Start.** Open each reply with the line `**Gradatim · review**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark on the code or a screen, answer what they did say, then say in a line that it would review the project and write a report in `docs/artifacts/`, and wait for the yes. With no sprint `closed` in `docs/sprints/README.md`, stop, since a report is named after the last closed sprint. Then, each in a reply of its own:
    - **A draft:** a `docs/artifacts/NN-review-sprint-<n>.html` that no row of the rules' `## Reviews` links is a stopped run's. Ask first:
 
      ```

@@ -10,7 +10,7 @@
 
 Gradatim, Latin for "step by step", takes a software project from its first idea through research, decisions, concept and MVP, architecture, sprints, per-task design and build, draft pull requests, release, periodic reviews, and UI demos. Most AI coding workflows stop at a spec and the code. Gradatim keeps every document true as the work moves, seals completed tasks so their history stays intact, and drops cleanly into existing codebases. It works with Claude Code by default and runs on Codex, GitHub Copilot, OpenCode, Cursor (now Grok Build), and Antigravity.
 
-[Install](#install) · [Why Gradatim](#why-gradatim) · [Quick start](#quick-start) · [The cycle](#the-cycle) · [Guardrails](#guardrails-and-project-structure) · [Worked example](#see-it-in-action-shelf)
+[Install](#install) · [Why Gradatim](#why-gradatim) · [Quick start](#quick-start) · [The cycle](#the-cycle) · [Guardrails](#guardrails-and-project-structure) · [Worked example](#see-it-in-action-shelf) · [Feedback](#feedback-and-contributing)
 
 ## Why Gradatim
 
@@ -102,7 +102,7 @@ Run `/gradatim:hello` ([guide](docs/guides/hello.md)) to verify your install, or
 # Asks about your project's direction until you both agree, then records the decisions
 ```
 
-You can also ask for any step in your own words, such as "research these topics": a step that writes asks before it writes. On the other hosts, call skills by name as [the install guide](docs/guides/install.md#calling-a-skill) shows.
+In a project set up with Gradatim, you can also ask for any step in your own words, such as "research these topics": a step that writes asks before it writes. On the other hosts, call skills by name as [the install guide](docs/guides/install.md#calling-a-skill) shows.
 
 ### New project or existing codebase
 
@@ -215,9 +215,14 @@ your-project/
 - **Architecture and sprint execution:** [Architecture](tests/sample/after-architecture/docs/ARCHITECTURE.md), [Sprint 1 board](tests/sample/after-new-sprint/docs/sprints/sprint-1/README.md), and [OPS-1 closed and sealed](tests/sample/after-close-task/docs/sprints/sprint-1/OPS-1-project-setup.md).
 - **PR explainer, periodic review, and UI demo:** [PR explainer artifact](tests/sample/after-draft-pr/docs/artifacts/02-pr-project-setup.html), [ranked Sprint 2 review report](tests/sample/after-review/docs/artifacts/02-review-sprint-2.html), and [Playwright walkthrough script](tests/sample/after-demo/docs/demos/2026-11-14-add-by-isbn.mjs).
 
-## Contributing
+## Feedback and contributing
 
-To report a problem or propose a change, see [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+- **A problem or an idea:** [open an issue](https://github.com/citakilkay/gradatim/issues). There is a short form for each.
+- **A question:** ask in [Discussions](https://github.com/citakilkay/gradatim/discussions).
+- **A change to Gradatim itself:** see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **A vulnerability:** see [SECURITY.md](SECURITY.md).
+
+Gradatim collects nothing, so its maker knows only what you write there.
 
 ## License
 

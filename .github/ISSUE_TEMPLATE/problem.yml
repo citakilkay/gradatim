@@ -1,0 +1,51 @@
+name: "A problem"
+description: "Something went wrong, or a step did something other than what its guide says."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public, so leave out keys, private paths and anything else you wouldn't publish.
+
+        A vulnerability goes to the [security policy](https://github.com/citakilkay/gradatim/security/policy), not here.
+  - type: dropdown
+    id: host
+    attributes:
+      label: "Where did you run Gradatim?"
+      options:
+        - "Claude Code"
+        - "Codex"
+        - "GitHub Copilot"
+        - "OpenCode"
+        - "Cursor (now Grok Build)"
+        - "Antigravity"
+        - "Another agent that reads skills"
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: "Which step was it?"
+      description: "Its skill's name, such as close-task, or the install."
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: "What happened?"
+      description: "What you asked, and what you got. The step's reply, or a document it wrote, helps most."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect?"
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: "Which model, and which version of Gradatim?"
+      description: "If you know them. Your host's list of plugins shows the version."
+    validations:
+      required: false

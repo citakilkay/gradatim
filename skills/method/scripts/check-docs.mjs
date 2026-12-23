@@ -1,6 +1,7 @@
 // Checks the documents of a Gradatim project, as the sync in ../references/sync.md says:
 // - every relative link resolves, and none points into docs/issues/ or docs/deferred-items/, whose
-//   files are deleted at their end;
+//   files are deleted at their end; a link inside a research report's quote is the quoted file's own,
+//   and is left out (FND-10);
 // - each id names something: a task, a decision, a story;
 // - each task has a known status in its header, and a row on its sprint's board, whose Status column, where the
 //   board has one, says the same (MTH-18);
@@ -175,6 +176,12 @@ export function codeSpanPaths(line) {
   }
   return found;
 }
+
+// A research report's quote line: `> "<the sentence>" [n]`, or with an inline link in a note:
+// `> "<the sentence>" ([<Title>](<url>))`. Anything after the citation is kept, such as a mark.
+export const QUOTE = /^(\s*>\s*)"(.*)"\s*(\[(\d+)\]|\(\[[^\]]*\]\((https?:\/\/[^)\s]+)\)\))(.*)$/;
+// The report's text with what it quotes left out, line for line, so that its own links are what is left.
+const withoutQuotes = (text) => text.split(/\r?\n/).map((line) => line.replace(QUOTE, '$1"" $3$6')).join('\n');
 
 // The file a link points to, from the linking file: an absolute path counts from root, and an empty
 // one is the file itself.
@@ -791,7 +798,7 @@ export function checkDocs(dir) {
 
   for (const [file, body] of text) {
     const from = join(root, file);
-    for (const { lineNo, raw, path, fragment } of relativeLinks(body)) {
+    for (const { lineNo, raw, path, fragment } of relativeLinks(roles.report.test(file) ? withoutQuotes(body) : body)) {
       result.counts.links++;
       const target = linkTarget(root, from, path);
       const rel = relative(root, target);

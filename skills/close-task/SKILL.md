@@ -1,6 +1,6 @@
 ---
 name: close-task
-description: "Closes a built task of a Gradatim project's open sprint, with each acceptance criterion shown, a code review to pick fixes from, and the documents it made stale brought in line. Use when the user asks for Gradatim's close task step, or to close, finish or wrap up a built task."
+description: "Closes a built task of a Gradatim project's open sprint, with each acceptance criterion shown, a code review to pick fixes from, and stale documents brought in line. Use when the user asks for Gradatim's close task step, or, in a Gradatim project, to close, finish or wrap up a built task."
 license: MIT
 ---
 
@@ -36,7 +36,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · close task**`, the reply to the user's last answer too, and while you follow "add a task", with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark that a task looks done, answer what they did say, then say in a line what it would write, and wait for the yes. The open sprint is the one `docs/sprints/README.md` lists `open`; with none, stop.
+1. **Start.** Open each reply with the line `**Gradatim · close task**`, the reply to the user's last answer too, and while you follow "add a task", with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. If the user didn't ask for this step, as with a remark that a task looks done, answer what they did say, then say in a line what it would write, and wait for the yes. The open sprint is the one `docs/sprints/README.md` lists `open`; with none, stop.
    - **The task** is the one the user names, else the task on the board whose file says `in-progress`, with a row in its log that opens "Built by the build task step". Stop, as "Stop" says, on a sealed task (`completed`, `completed-as-partial` or `deferred`); on a build that stopped, whose log has a row that opens "Build started by the build task step" and none that opens "Built by the build task step"; on a task with neither row; and on an ask that changes the project's direction. Each stop and each question of this step comes before any write.
    - **Git:** read the user's rules about git, in `AGENTS.md`, `docs/agents/development-cycle.md` and their own words. A rule of theirs wins: where one bars git writes, make none, and the final message shows the commands, on the branch the development cycle's Branch line gives the task: `git switch -c <branch>` first, where it doesn't exist yet. Otherwise the close commits on the branch its "Build started" row names: the task's own branch, never the base, or the base where the row says the task has no branch of its own. Where HEAD isn't on it, `git switch <branch>`; where the task's own branch is gone, `git switch -c <branch>` at HEAD, and the closing reply says so.
 
@@ -48,7 +48,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
    - one that rests on the sync, such as a fact the task added to an agent doc, is shown once the sync ran;
    - one that nothing on the machine can show, such as their own account, production or a payment, never a look it or its design names, is the user's: give it once, as numbered steps, each with what they should see, under `**Yours to check:**` in the closing reply, and wait for nothing: it is left to them, and their word at the closing question shows it.
 
-   Never read a secret into the chat, sign in as the user, deploy, push, use production or a paid service, or stop a process you didn't start.
+   Never read a secret into the chat, sign in as the user, deploy, push, use production or a paid service, or stop a process you didn't start. An app of the user's, such as Docker Desktop, is never yours to start, stop or restart. Where the gate or a criterion needs one that is down, say at once, in a line as you work, what to start, and go on with all that doesn't need it. If it is still down after that, ask them to start it, and wait for their word before the write.
 
    **A criterion that fails:** fix it now, as build task would: test first where its proof is a test, else the fix, then show it and run the project's gate. Where it can't be met now, ask, as a question of its own, whether to move it to a new task, through new sprint's "add a task" (`../new-sprint/references/add-a-task.md`), followed on its own and then back here; to move it into a `to-do` task of the open sprint that has no design yet; or to keep this task open, which stops. A criterion moved, or left to the user, closes the task `completed-as-partial`. In the task that takes it, it reads `- [ ] <criterion> *Moved from <ID> at its close.*`: "add a task" writes it so in a new task, and the write in a `to-do` one. Done when each criterion is shown, or moved at the user's word, or the task stays open.
 4. **Review.** One code review, the check the idea asks for at a task's close, in a subagent of its own, since the build shouldn't colour it.
@@ -113,6 +113,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
    **Git:** <the commit's message, on `<branch>`>, or, under the user's rule, the commands to run.
    <**Yours to check:** each step, numbered, with what you should see, where a criterion is left to the user>
    **Open:** <the findings left; what the report left for another step; each criterion and setting left to the user>, or nothing.
+   <Where no sprint and no other task on the board is closed: **Feedback:** a problem or an idea for Gradatim goes to https://github.com/citakilkay/gradatim/issues>
    **Next:** <draft PR, design task or close sprint>, with `<its skill>`, for <its task or the sprint>: <why>.
 
    Are you satisfied with this, and do we agree on it?

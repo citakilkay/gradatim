@@ -4,6 +4,27 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-23
+
+### Added
+
+- The install guide says how to have Gradatim [in one project only](docs/guides/install.md#claude-code) on Claude Code.
+- A place for what you have to say about Gradatim: on GitHub, a new issue offers a short form for a problem and one for an idea, and a question goes to Discussions. The README, the site and [the install guide](docs/guides/install.md#when-something-goes-wrong) link both.
+- Closing a project's first task gives the address of the issues page once, in its last message.
+
+### Changed
+
+- In a project that doesn't use Gradatim, an ordinary request, such as "What should I do next?", gets your agent's ordinary answer. There a step runs only when you name it. In a project set up with Gradatim, your own words still start a step.
+- Building a task, closing a task or a sprint and recording a demo no longer start, stop or restart an app of yours, such as Docker Desktop. Where your project's checks need one that is closed, the step asks you to start it. Building or closing a task first goes on with everything that doesn't need it, and waits for your word before the commit.
+- Closing a task: the review now holds the work against the task's scope too. An item under "In" that nothing built is a high finding, unless a decision replaced it.
+- When you stop the concept step at a question, it says whether the plan is in your documents or only in the chat, and so whether the next run goes on from it or asks again.
+
+### Fixed
+
+- Building a task: the last message says whether the steps were built in your session or in subagents, and why. It sometimes left that out.
+- Writing the architecture: the build and the hosting get a module of their own, so your first sprint plans the project's setup as a task. They could end up inside the app's shell.
+- The check of a project's documents no longer reports a broken link inside a line that a research report quotes from another file. The report's own links are checked as before.
+
 ## [1.6.2] - 2026-12-22
 
 ### Changed

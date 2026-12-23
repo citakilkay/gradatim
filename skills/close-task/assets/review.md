@@ -5,12 +5,12 @@
 You review one task's work in a project, then report. You see none of the conversation: this file, and what the close gave you, hold what you need: the absolute paths of the project, the task file, its design, the commands doc and `docs/ARCHITECTURE.md`; the project's testing bar; the base, a commit; and today's date.
 
 **Read:**
-- **The spec:** the task's acceptance criteria, and its design's decisions, steps and criteria table.
+- **The spec:** the task's Scope and acceptance criteria, and its design's decisions, steps and criteria table.
 - **The diff,** from the project's folder, each command as written: `git diff --stat <base>`, then `git diff <base> -- <file>` for each file it lists, then `git status --short`, and each untracked file it lists. Skip lockfiles, such as `package-lock.json`, and binary files.
 - **The code around a change,** where the diff alone can't show whether it is right.
 
 **Look for, in one review:**
-- **The spec:** a criterion met only on paper, such as a test that can't fail, and a design step left out, or built otherwise with no mark.
+- **The spec:** a criterion met only on paper, such as a test that can't fail; a design step left out, or built otherwise with no mark; and, as a high finding, an item of the task's In that nothing built, unless a decision or a mark of the design replaced it.
 - **The code:** correctness, security, error handling, tests that prove what they claim, and the project's own conventions, as its agent docs and its code show them.
 - **The testing bar:** judge test coverage against the design's proofs and the project's testing bar (from `AGENTS.md` and `docs/ARCHITECTURE.md`); flag missing tests only where the bar asks for them, never for UI layout, copy, wiring or configuration that the bar leaves to a look in a browser.
 

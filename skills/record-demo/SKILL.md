@@ -1,6 +1,6 @@
 ---
 name: record-demo
-description: "Records a short, paced video of the feature the user asks for in a Gradatim project's UI, or of the whole UI, with the project's own Playwright, and keeps its script beside the video. Use when the user asks for Gradatim's demo step, or to record, film or show a demo or a walkthrough of the app."
+description: "Records a short, paced video of a Gradatim project's UI, whole or the one feature asked for, with the project's own Playwright, and keeps its script beside it. Use when the user asks for Gradatim's demo step, or, in a Gradatim project, to record, film or show a demo or a walkthrough of the app."
 license: MIT
 ---
 
@@ -36,7 +36,7 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
 
 ## Steps
 
-1. **Start.** Open each reply with the line `**Gradatim · demo**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`: if it says Gradatim is made for another model than yours, say so once, above the heading, as it words it. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. Stop too where the code serves no page yet. If the user didn't ask for this step, as with a question on what a page looks like, answer what they did say, then say in a line what it would record and write, and wait for the yes.
+1. **Start.** Open each reply with the line `**Gradatim · demo**`, the reply to the user's last answer too, with what you found below it. Read the map of the host you run in, `../method/references/host-<host>.md`. The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line "The documents flow top-down: …"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project: stop, as "Stop" says. Stop too where the code serves no page yet. If the user didn't ask for this step, as with a question on what a page looks like, answer what they did say, then say in a line what it would record and write, and wait for the yes.
    - **Ready:** run `node <this skill's folder>/scripts/demo.mjs ready <the project's folder>`. Where it prints "not ready", install nothing, and ask in plain text, ending your reply:
 
      ```
@@ -56,6 +56,7 @@ Of the project's own files, it changes only `.gitignore`, with the line `docs/de
    - Name it `docs/demos/YYYY-MM-DD-<topic>.mjs`: today's date, and a topic of one to three lower-case words that no demo holds. To record a topic again after a change, copy its final walkthrough under today's date, with the draft mark, and fix what moved: the old pair stays as it is.
    - Fill `app` from the commands doc, or from the browser tests' own server: the command that serves the production build first, else the dev server, and its address. `size` stays 1280 by 720, or a phone's, such as 390 by 844, where the user asks.
    - Run `node <this skill's folder>/scripts/demo.mjs discover <the walkthrough> [<path> …]`, each path without its leading slash, such as `add`, and `.` for the home page. It serves the app and prints each page's tree.
+   - Where serving it needs an app of the user's that is down, such as Docker Desktop, ask them to start it, and end your reply: it is never yours to start, stop or restart.
    - **Its data:** where the pages the demo is about show data that its beats won't add, such as a list or a chart, and discover shows it empty or nearly so, ask once, before you write the beats, and end your reply:
 
      ```

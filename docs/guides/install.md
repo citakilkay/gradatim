@@ -19,6 +19,7 @@ claude plugin install gradatim@gradus
 
 In a session, the same is `/plugin marketplace add citakilkay/gradatim`, then `/plugin install gradatim@gradus`, which opens the plugin's details so that you choose where it installs.
 
+- **In one project only:** add `--scope local` to the install command, in the folder where you start your sessions. Gradatim then loads there alone, for you. `--scope project` does it for a team, through `.claude/settings.json`, which you commit; each person still runs the two commands once. Update from that folder, and uninstall with the same `--scope`. If Gradatim is already installed for every project, remove that copy first.
 - **Update:** `claude plugin marketplace update gradus`, which reads the repository again, then `claude plugin update gradatim@gradus`.
 - **Auto-update:** off for a marketplace from GitHub, until you turn it on. `init-project` offers to turn it on for Gradatim's marketplace; or run `/plugin`, open **Marketplaces**, choose `gradus`, and turn auto-update on. Claude Code then updates Gradatim in the background a few minutes into a session, and `/reload-plugins` or the next session loads it. Claude Code's desktop app turns that updater off for its sessions, so there the update comes from a session started in a terminal, or from the two commands above.
 - **Remove:** `claude plugin uninstall gradatim@gradus`. `claude plugin marketplace remove gradus` also drops the marketplace, and uninstalls every plugin installed from it.
@@ -164,7 +165,7 @@ With a key of your own, add Exa as an MCP server of your own with its key, as [E
 
 ## Calling a skill
 
-Each skill's guide names it, such as `init-project` for the first step. On every host you may also ask for a step in your own words, such as "research these topics": a step that writes, started that way, asks before it writes.
+Each skill's guide names it, such as `init-project` for the first step. In a project set up with Gradatim, you may also ask for a step in your own words on every host, such as "research these topics": a step that writes, started that way, asks before it writes.
 
 | Host | How you call a skill |
 |---|---|
@@ -181,7 +182,7 @@ Each skill's guide names it, such as `init-project` for the first step. On every
 Each sync runs one check of the project's documents: their links, ids, statuses and seals, and the checks of the plan, the architecture, the sprints and the designs, the release record and the demos, where those exist. You can run it yourself in the project's folder, with git and Node 20 or later:
 
 ```sh
-npx --yes "github:citakilkay/gradatim#v1.6.2" check
+npx --yes "github:citakilkay/gradatim#v1.6.3" check
 ```
 
 It prints each fault as `<path>:<line>  <kind>  <what>`, then the faults of sealed documents, which no step changes, then its notes, and a last line that names what it checked and ends with the number of faults. It exits with 0 when it finds no fault, 1 when it finds one, and 2 in a folder that holds no Gradatim project, such as the folder above a project's repositories. Name a project's folder after `check` to check one elsewhere. It writes nothing, and reads nothing from the network once it is downloaded.
@@ -195,7 +196,7 @@ In a project's CI, such as a GitHub Actions job:
 - uses: actions/setup-node@v4
   with:
     node-version: 20
-- run: npx --yes "github:citakilkay/gradatim#v1.6.2" check
+- run: npx --yes "github:citakilkay/gradatim#v1.6.3" check
 ```
 
 `fetch-depth: 0` gives the check the whole history. A shallow clone makes the last commit every seal's, so a sealed document changed in an earlier commit would pass unseen. A project begun on an older version of Gradatim may list faults on its first run, in documents of an older shape: the step that owns each document fixes them.
@@ -209,3 +210,4 @@ In a project's CI, such as a GitHub Actions job:
 - **A skill of the same name.** On Claude Code, Gradatim's skill stays apart under its full name, `/gradatim:<skill>`. On GitHub Copilot and Antigravity, a project's own skill of the same name wins over Gradatim's, and on OpenCode the two can clash. The `skills` command replaces a skill of the same name where it installs, as [its section](#another-agent-that-reads-skills) says.
 - **Antigravity's terminal sandbox blocks network or a rebase.** Global plugin scripts run inside the sandbox. A step asks you before a command leaves it, and says why: to reach the web, to start a local app server for a browser check, or, on Windows, to run `git rebase --continue` with `GIT_EDITOR` cleared. Without your yes it stays inside, and says what it couldn't check.
 - **A check is refused, or Node is missing.** A step that can't run one of its commands gives you the command to run yourself. Install Node 20 or later where a step's check can't start.
+- **Something else.** [Open an issue](https://github.com/citakilkay/gradatim/issues): its form asks for what helps. If you aren't sure it is a problem, ask in [Discussions](https://github.com/citakilkay/gradatim/discussions).

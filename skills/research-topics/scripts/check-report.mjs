@@ -26,7 +26,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, posix, resolve, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { projectRootOf } from '../../method/scripts/check-docs.mjs';
+import { projectRootOf, QUOTE } from '../../method/scripts/check-docs.mjs';
 
 export const REPORT_PARTS = ['TL;DR', 'Findings', 'The options', 'Risks, watch-outs and trade-offs', 'Gaps', 'Sources', 'Notes'];
 export const COMPARISON_PARTS = ['TL;DR', 'The ideas side by side', 'Risks, watch-outs and trade-offs', 'Gaps', 'Notes'];
@@ -67,9 +67,6 @@ const OTHER_PATH = /^\.\.[\\/][\w.-]+[\\/]/;
 const MARKED_PART = 'Risks, watch-outs and trade-offs';
 const LABELS = /^- \*\*(Risk|Watch out|Trade-off):\*\*/;
 const CONFIDENCE = /Confidence: (high|medium|low|inference)\b/i;
-// A quote line: `> "<the sentence>" [n]`, or with an inline link in a note:
-// `> "<the sentence>" ([<Title>](<url>))`. Anything after the citation is kept, such as a mark.
-const QUOTE = /^(\s*>\s*)"(.*)"\s*(\[(\d+)\]|\(\[[^\]]*\]\((https?:\/\/[^)\s]+)\)\))(.*)$/;
 const MARKS = { missing: 'unverified: not on the page', unreached: 'unverified: not reached' };
 const OLD_MARK = /\s*\(unverified: (?:not on the page|not reached)\)/g;
 const CITATION = /\[(\d+)\](?!\()/g;
