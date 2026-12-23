@@ -80,14 +80,15 @@
     <li class="muted" style="--v:12.5%"><span class="k">Ask about stored covers</span><span class="bar"></span><span class="n">0.25 day</span></li>
   </ul>
   <!-- A strip: every item of a list in one bar, each as wide as its size, --w, such as its dev-days;
-       strong accents an item. -->
+       critical and strong colour an item. -->
   <figure>
     <ol class="strip">
-      <li class="strong" style="--w:2"><a href="#item-1">1</a></li>
-      <li class="strong" style="--w:1"><a href="#item-2">2</a></li>
-      <li style="--w:0.5"><a href="#item-3">3</a></li>
+      <li class="critical" style="--w:0.5"><a href="#item-1">1</a></li>
+      <li class="strong" style="--w:2"><a href="#item-2">2</a></li>
+      <li style="--w:1"><a href="#item-3">3</a></li>
+      <li style="--w:0.5"><a href="#item-4">4</a></li>
     </ol>
-    <figcaption>Three items, each as wide as its size in dev-days; the accented ones are strong.</figcaption>
+    <figcaption>Four items, each as wide as its size in dev-days; the first is critical, the second strong.</figcaption>
   </figure>
   <!-- A diagram, for the rare shape no list draws: inline SVG with a viewBox, role="img", a title that
        says what it shows, and the kit's dg- classes. A worked example uses real numbers. -->
@@ -209,12 +210,19 @@
 </section>
 
 <section class="sec" id="items">
-  <h2 data-note="Ranked, strongest first">Two strong items and one optional</h2>
-  <!-- Ranked items: item k shows the rank k and has the id item-k, with one badge, strong or optional,
-       strong ones first. A mockup only where a screen changes. -->
+  <h2 data-note="Ranked, strongest first">One item of each level</h2>
+  <!-- Ranked items: item k shows the rank k and has the id item-k, with one badge, its level: critical,
+       strong, moderate or optional, in that order. A new idea takes the tag new beside moderate or
+       optional. A mockup only where a screen changes. -->
   <div class="items">
-    <article class="item strong" id="item-1">
+    <article class="item critical" id="item-1">
       <p class="rank">1</p>
+      <h3>Keep a book added with the network off</h3>
+      <p class="tags"><span class="tag critical">critical</span></p>
+      <p>A reload loses it. About 0.5 dev-day.</p>
+    </article>
+    <article class="item strong" id="item-2">
+      <p class="rank">2</p>
       <h3>Show a book's details as they arrive</h3>
       <p class="tags"><span class="tag strong">strong</span></p>
       <dl><dt>The problem</dt><dd>A book added offline shows only its ISBN.</dd><dt>The size</dt><dd>About 2 dev-days</dd></dl>
@@ -230,17 +238,17 @@
         <figcaption>The shelf on a phone, with a book whose details are on their way.</figcaption>
       </figure>
     </article>
-    <article class="item strong" id="item-2">
-      <p class="rank">2</p>
+    <article class="item moderate" id="item-3">
+      <p class="rank">3</p>
       <h3>Say the year in the finished count</h3>
-      <p class="tags"><span class="tag strong">strong</span></p>
+      <p class="tags"><span class="tag moderate">moderate</span> <span class="tag new">new</span></p>
       <div class="pair">
         <div class="side"><p class="label">Before</p><div class="mock desktop"><div class="mk-chrome"><i></i><i></i><i></i></div><div class="mk-bar"><span>Finished</span></div><div class="mk-box">12 books</div></div></div>
         <div class="side after"><p class="label">After</p><div class="mock desktop"><div class="mk-chrome"><i></i><i></i><i></i></div><div class="mk-bar"><span>Finished</span></div><div class="mk-box">12 books finished in 2026</div><p class="mk-note">The year, said</p></div></div>
       </div>
     </article>
-    <article class="item optional" id="item-3">
-      <p class="rank">3</p>
+    <article class="item optional" id="item-4">
+      <p class="rank">4</p>
       <h3>Sort a shelf by date added</h3>
       <p class="tags"><span class="tag optional">optional</span></p>
       <p>A long shelf is easier to scan newest first. About 0.5 dev-day.</p>

@@ -28,6 +28,9 @@
 //   plan holds;
 // - no slot "<…>" is left, in the issues and the deferred items too, and check-docs' faults in these folders
 //   count.
+// It also says where a review stands (REV-2), in a line before its summary, while no sprint is open and none is a
+// draft: the Days of each task `completed` or `completed-as-partial` in the sprints closed after the one that the
+// last review's row names, or in all of them with no review yet. From 40 dev-days a review is open, from 50 due.
 // A sprint is final once the sprints table lists it. A sprint folder that it doesn't list is a draft: it
 // gets a note, and its marks wait for the user's yes. Some checks hold in a draft only, since once a sprint
 // is final a decision may drop a story, the architecture may move one, and a sync may rename a title on the
@@ -67,6 +70,10 @@ const REVIEWS = 'Date|After|Report|Picks';
 const ITEM_LOG = 'Date|Event';
 const isDate = (text) => /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(Date.parse(`${text}T00:00:00Z`)) && new Date(`${text}T00:00:00Z`).toISOString().startsWith(text);
 const ITEM_STATUS = /^Status:\s*(open|addressed by ([A-Z]{3}-\d+))\s*$/;
+
+// Where a review stands, by the dev-days closed since the last one (REV-2).
+export const REVIEW_OPEN = 40;
+export const REVIEW_DUE = 50;
 
 const ids = (text, pattern) => [...text.matchAll(pattern)].map((m) => m[1]);
 const same = (text) => text.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').trim();
@@ -120,7 +127,7 @@ export function checkSprint(dir, { docs } = {}) {
   const shown = (file) => relative(root, file).split(sep).join('/');
   // A fault in a sealed document is listed apart, as check-docs does: no step may change it.
   const sealed = new Set(sealedDocuments(root));
-  const result = { faults: [], sealedFaults: [], notes: [], counts: { sprints: 0, tasks: 0, codes: 0, documents: 0 } };
+  const result = { faults: [], sealedFaults: [], notes: [], counts: { sprints: 0, tasks: 0, codes: 0, documents: 0 }, review: null };
   const fault = (path, line, kind, what) => (sealed.has(path) ? result.sealedFaults : result.faults).push({ path, line, kind, what });
 
   const RULES = row('Sprint rules and index')?.path ?? `${SPRINTS}/README.md`;
@@ -290,6 +297,8 @@ export function checkSprint(dir, { docs } = {}) {
   const openTasks = new Map();
   // Each task as its file says: its sprint, its status, whether that sprint is closed, and the stories it names.
   const taskState = new Map();
+  // Each listed sprint's board, for the review's count: each task's Days, and its Status there.
+  const boards = new Map();
 
   for (const n of sprintNumbers) {
     const readmeFile = readmes.get(n);
@@ -339,6 +348,8 @@ export function checkSprint(dir, { docs } = {}) {
             if (numbers && (first === undefined || Math.abs(Number(first) - total) > 1e-9))
               fault(readmeFile, capacity.line, 'capacity', `its Capacity starts with ${first ?? 'no number'}, and the board's Days add up to ${total}`);
           }
+          if (entry && col('Days') >= 0)
+            boards.set(n, board.rows.filter(({ id }) => id).map(({ id, cells }) => ({ id, days: Number(cellText(cells[col('Days')] ?? '')), status: col('Status') >= 0 ? cellText(cells[col('Status')] ?? '') : '' })));
           // The order: a dependency in this sprint comes earlier on the board, and is not the task itself.
           const position = new Map();
           board.rows.forEach(({ id }, i) => {
@@ -482,6 +493,24 @@ export function checkSprint(dir, { docs } = {}) {
     if (story.state === 'delivered' && !closedStories.has(id))
       fault(story.file, story.line, 'delivered', `${id} is \`delivered\`, and no \`completed\` or \`completed-as-partial\` task names it in its Story row: a sprint's close sets that status`);
 
+  // ---- Where a review stands (REV-2) ---------------------------------------------------------
+  // The Days of each task that its file, or else its board, says is completed, in the sprints closed after the one
+  // the last review's row names. A deferred task built nothing to review, and is planned anew. Not said while a
+  // sprint is open or a draft, since the next sprint is then under way.
+  const closedSprints = [...listed].filter(([, { status }]) => /^closed\b/.test(status)).map(([n]) => Number(n));
+  if (closedSprints.length > 0 && !drafting && ![...listed.values()].some(({ status }) => status === 'open')) {
+    const last = reviews?.header?.join('|') === REVIEWS ? /^sprint-(\d+)$/.exec(reviews.rows.at(-1)?.after ?? '')?.[1] : undefined;
+    const since = closedSprints.filter((n) => last === undefined || n > Number(last));
+    let days = 0;
+    for (const n of since)
+      for (const { id, days: own, status } of boards.get(String(n)) ?? []) {
+        const state = taskState.get(id)?.n === String(n) ? taskState.get(id).status : status;
+        if ((state === 'completed' || state === 'completed-as-partial') && Number.isFinite(own)) days += own;
+      }
+    days = Math.round(days * 100) / 100;
+    result.review = { days, sprints: since.length, state: days >= REVIEW_DUE ? 'due' : days >= REVIEW_OPEN ? 'open' : 'not due', reviewed: last !== undefined };
+  }
+
   // ---- Numbers: within a module, across the sprints -----------------------------------------
   const byCode = new Map();
   for (const t of tasks) byCode.set(t.code, [...(byCode.get(t.code) ?? []), t]);
@@ -540,12 +569,20 @@ export function checkSprint(dir, { docs } = {}) {
   return result;
 }
 
+// Where a review stands, in one line, or null where the check doesn't say: with a sprint open or a draft, or none closed.
+export function reviewLine(review) {
+  if (!review) return null;
+  const { days, sprints, state, reviewed } = review;
+  return `${reviewed ? 'since the last review' : 'with no review yet'}: ${days} dev-days in ${sprints} closed sprint${sprints === 1 ? '' : 's'}: a review is ${state} (open from ${REVIEW_OPEN}, due from ${REVIEW_DUE})`;
+}
+
 export function formatSprint(result) {
   const line = ({ path, line: at, kind, what }) => `${path}:${at}  ${kind}  ${what}`;
   const lines = result.faults.map(line);
   if (result.sealedFaults.length > 0) lines.push('sealed, left as they are:', ...result.sealedFaults.map((f) => `  ${line(f)}`));
   if (result.notes.length > 0) lines.push('notes:', ...result.notes.map((note) => `  ${note}`));
   const { sprints, tasks, codes, documents } = result.counts;
+  if (reviewLine(result.review)) lines.push(reviewLine(result.review));
   lines.push(`checked ${sprints} sprints, ${tasks} tasks and ${codes} module codes in ${documents} documents: ${result.faults.length} faults`);
   return lines;
 }

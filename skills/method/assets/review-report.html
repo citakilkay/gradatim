@@ -1,11 +1,13 @@
 <title>{{Project}} review, sprint {{n}}</title>
 <main class="kit" data-kind="review-report">
 
-<!-- A review report: one list of improvements to the architecture, the UX and the features, ranked from
-     the strongest down, each with a badge, strong or optional, and no categories. Item k shows the rank k
-     and has the id item-k; every strong item comes before every optional one; the top recommendation links
-     item 1, and the strip links every item. Fill each slot from the project as built and its documents, and
-     repeat an item as often as the list needs. Draw a mockup or a diagram only where it helps: the three
+<!-- A review report: one list of improvements to the architecture, the UX and the features, with new ideas
+     among them, ranked from the top down, and no categories. Each has a badge, its level: critical, strong,
+     moderate or optional, in that order down the list, as the item's class and as its tag. A new idea takes
+     the tag new too, beside moderate or optional alone, and says the need it serves and what shows the gap.
+     Item k shows the rank k and has the id item-k; the top recommendation links item 1, and the strip links
+     every item. Fill each slot from the project as built and its documents, and repeat an item as often as
+     the list needs. Draw a mockup or a diagram only where it helps: the three
      below, a phone, a before and after pair of desktop frames, and a diagram, use only the kit's classes.
      Each heading says what its section shows. Colours come only from the kit's classes and tokens, and
      parts.html, beside this template, holds any other part. Then run the wrap. The report is a draft until
@@ -24,28 +26,29 @@
   <p class="eyebrow">Review</p>
   <h1>{{Project}}, after sprint {{n}}</h1>
   <p class="standfirst">{{What the review found, in one or two sentences}}</p>
-  <p class="meta"><span><b>Made</b> {{YYYY-MM-DD}}</span> <span><b>Sprints</b> {{1 and 2}}</span> <span><b>Items</b> <span class="num">{{n}}</span>, <span class="num">{{n}}</span> strong</span> <span><b>Their size</b> about <span class="num">{{n}}</span> dev-days</span></p>
+  <p class="meta"><span><b>Made</b> {{YYYY-MM-DD}}</span> <span><b>Sprints</b> {{1 and 2}}</span> <span><b>Items</b> <span class="num">{{n}}</span>, <span class="num">{{n}}</span> critical or strong</span> <span><b>Their size</b> about <span class="num">{{n}}</span> dev-days</span></p>
 </header>
 
 <section class="sec" id="top">
   <h2 data-note="If nothing else gets read">{{The top recommendation, as a claim}}</h2>
   <div class="callout">
-    <p class="label">1 · strong</p>
+    <p class="label">1 · {{its level}}</p>
     <p><b>{{The first item's title}}.</b> {{Why it comes first, in one sentence}} <a href="#item-1">See item 1</a>.</p>
   </div>
-  <!-- Every item in rank order, each as wide as its size in dev-days, --w; strong items take class="strong". -->
+  <!-- Every item in rank order, each as wide as its size in dev-days, --w; a critical or a strong item takes
+       its level as its class. -->
   <figure>
     <ol class="strip">
       <li class="strong" style="--w:{{n}}"><a href="#item-1">1</a></li>
-      <li class="strong" style="--w:{{n}}"><a href="#item-2">2</a></li>
+      <li style="--w:{{n}}"><a href="#item-2">2</a></li>
       <li style="--w:{{n}}"><a href="#item-3">3</a></li>
     </ol>
-    <figcaption>Every item in rank order, each as wide as its size; the accented ones are strong. {{What to read from it}}</figcaption>
+    <figcaption>Every item in rank order, each as wide as its size; the coloured ones are critical or strong. {{What to read from it}}</figcaption>
   </figure>
 </section>
 
 <section class="sec" id="items">
-  <h2 data-note="Ranked, strongest first">{{The recommendations, as a claim, such as "Two strong items, both in the add flow"}}</h2>
+  <h2 data-note="Ranked, from the top down">{{The recommendations, as a claim, such as "Two strong items, both in the add flow"}}</h2>
   <div class="items">
     <article class="item strong" id="item-1">
       <p class="rank">1</p>
@@ -70,12 +73,14 @@
         <figcaption>{{What the mockup shows}}</figcaption>
       </figure>
     </article>
-    <article class="item strong" id="item-2">
+    <!-- A new idea: its need and what shows the gap, in place of the problem. -->
+    <article class="item moderate" id="item-2">
       <p class="rank">2</p>
       <h3>{{A short title that names the change}}</h3>
-      <p class="tags"><span class="tag strong">strong</span></p>
+      <p class="tags"><span class="tag moderate">moderate</span> <span class="tag new">new</span></p>
       <dl>
-        <dt>The problem</dt><dd>{{What hurts now}}</dd>
+        <dt>The need</dt><dd>{{The line of the concept, or the finding of a research report, that it serves}}</dd>
+        <dt>What shows the gap</dt><dd>{{A file and line, or a story's id; a page's title and address for what others offer}}</dd>
         <dt>The change</dt><dd>{{What to do}}</dd>
         <dt>What it wins</dt><dd>{{The gain}}</dd>
         <dt>The size</dt><dd>{{About n dev-days}}</dd>

@@ -127,7 +127,7 @@
           "source": "docs/guides/review-project.md",
           "label": "Review",
           "title": "Review: rank improvements to a built project's architecture, UX and features",
-          "description": "Reviews the project as built and ranks improvements to its architecture, UX and features in one report, whose picks become stories."
+          "description": "Reviews the project as built and ranks improvements to its architecture, UX and features, with new feature ideas, in one report, whose picks become stories."
         },
         {
           "source": "docs/guides/record-demo.md",

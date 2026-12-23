@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|
 | Agent file | `AGENTS.md` | living | init | concept: moves the idea into the concept, leaving a summary and a link · architecture: links its documents · the sync | every step; the host loads it in every session |
 | Agent docs | `docs/agents/<topic>.md` | living | architecture | architecture: a new topic, or a changed stack · the sync: what a decision or a task made stale, such as a command | every step, through `AGENTS.md` |
-| Research index | `docs/research/README.md` | living | research | research: a row for each report, "replaced by" when a newer report replaces one, and "checked again" when a report gains a note | decide, concept, architecture |
-| Research report | `docs/research/NN-<topic>.md` | append-only | research | research: a dated note at its end when a finding is checked again | decide, concept, architecture, design task |
+| Research index | `docs/research/README.md` | living | research | research: a row for each report, "replaced by" when a newer one replaces it, and "checked again" when one gains a note | decide, concept, architecture, review |
+| Research report | `docs/research/NN-<topic>.md` | append-only | research | research: a dated note at its end when a finding is checked again | decide, concept, architecture, design task, review |
 | Decisions index | `docs/decisions/README.md` | living | decide | decide and architecture: a row for each of their decisions, with its status · the change | every step from concept on |
 | Decision session | `docs/decisions/NN-<topic>.md` | append-only | decide | decide: a dated correction, or a forward note under a decision that a later one replaces · architecture: a forward note under a decision that its records replace · the change | concept, architecture, design task, review, the sync |
 | Architecture's records | `docs/decisions/architecture.md` | append-only | architecture | architecture: a dated section for each run · decide: a forward note under a record that a later decision replaces · the change | design task, review, the sync |

@@ -15,7 +15,7 @@ Read at each project's repository on 17 December 2026: [Superpowers v7.1.0](http
 
 ## Where Gradatim leads
 
-- **The whole cycle in one plugin.** Before any code: cited research, your decisions recorded, the MVP's stories with their estimates, the roadmap, and the architecture with its runbook. Then sprints: a board of tasks, each designed, built and closed with a code review, a draft pull request, and a release that is checked once it is out and rolled back when the check fails. Every two or three sprints, a review ranks what to improve.
+- **The whole cycle in one plugin.** Before any code: cited research, your decisions recorded, the MVP's stories with their estimates, the roadmap, and the architecture with its runbook. Then sprints: a board of tasks, each designed, built and closed with a code review, a draft pull request, and a release that is checked once it is out and rolled back when the check fails. Once 40 to 50 dev-days of work have closed, a review ranks what to improve and what to add.
 - **Documents that stay true.** Each close of a task or a sprint brings the documents it made stale in line, from the concept down to the open tasks, and a closed task's files are sealed. A check of the documents runs in your CI. [How it works](keep-docs-in-sync-with-code.md).
 - **An Agile cycle.** A backlog, sprint planning, acceptance criteria, a definition of done, a retrospective and a release, each with its step, and you as the product owner: [the Agile workflow](agile-workflow-for-claude-code.md).
 - **Nothing runs on its own.** Gradatim adds no hook, so nothing runs when a session starts. Each step runs when you ask for it, asks for your answers, and waits for your yes before a push, a release or a published page.

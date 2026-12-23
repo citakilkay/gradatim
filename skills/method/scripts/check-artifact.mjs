@@ -2,8 +2,9 @@
 // that loads nothing from the network but the kit's own fonts, runs no script, carries the kit's
 // look unchanged, and keeps its colours to the kit's tokens, so that it opens offline, in light and
 // dark, and publishes as it is. Which names an artifact may have comes from
-// ../references/documents.md. A review report's items are ranked 1, 2, 3 … with one badge each,
-// strong ones first (REV-1). A bar's share stays within the whole (MTH-15).
+// ../references/documents.md. A review report's items are ranked 1, 2, 3 … with one badge each, one of
+// four levels from critical down, in that order, and a new idea's mark beside moderate or optional
+// alone (REV-1, REV-2). A bar's share stays within the whole (MTH-15).
 // It writes nothing, needs no git, and reads no network.
 //
 // Usage, from anywhere:
@@ -144,7 +145,9 @@ const FORBIDDEN = ['iframe', 'frame', 'frameset', 'object', 'embed', 'applet', '
 const DATA_ONLY = ['src', 'srcset', 'poster', 'background', 'action', 'formaction', 'ping', 'data', 'archive', 'codebase', 'manifest'];
 const LINK_OK = /^(?:https?:|mailto:)/i;
 const DATE = /\b\d{4}-\d{2}-\d{2}\b/;
-const BADGES = ['strong', 'optional'];
+// A review report's levels, from the highest down (REV-2). A report sealed with the two of REV-1 holds only those.
+const BADGES = ['critical', 'strong', 'moderate', 'optional'];
+const NEW_UNDER = 2;
 const decoded = (fragment) => {
   try {
     return decodeURIComponent(fragment);
@@ -305,11 +308,12 @@ export function checkArtifactText(text, fileName, kinds = artifactKinds()) {
         else if (!firstCells.some((td) => td && DATE.test(textOf(text, td)))) fault(table.line, 'content', 'the change log has no dated row');
       }
     }
-    // A review report's items (REV-1): item k shows the rank k and has the id item-<k>, with one badge, strong or
-    // optional; no strong item sits below an optional one; and the top recommendation links item 1.
+    // A review report's items (REV-1, REV-2): item k shows the rank k and has the id item-<k>, with one badge, its
+    // level; no item sits below one of a lower level; a new idea's mark, a second tag, comes once and only beside
+    // moderate or optional; and the top recommendation links item 1.
     if (kind?.document === 'Review report') {
       const items = all('article').filter((e) => inMain(e) && classesOf(e).includes('item'));
-      let optional = null;
+      let lowest = null;
       items.forEach((card, index) => {
         const k = index + 1;
         const rank = elements.find((e) => inside(card, e) && classesOf(e).includes('rank'));
@@ -317,14 +321,19 @@ export function checkArtifactText(text, fileName, kinds = artifactKinds()) {
         if (card.attrs.get('id') !== `item-${k}`) fault(card.line, 'content', `item ${k} has the id "${card.attrs.get('id') ?? ''}", where "item-${k}"`);
         const badges = elements.filter((e) => inside(card, e) && classesOf(e).includes('tag') && BADGES.some((b) => classesOf(e).includes(b)));
         if (badges.length !== 1) {
-          fault(card.line, 'content', badges.length === 0 ? `item ${k} has no badge: one <span class="tag strong"> or <span class="tag optional">` : `item ${k} has ${badges.length} badges, where one is needed`);
+          fault(card.line, 'content', badges.length === 0 ? `item ${k} has no badge: one ${BADGES.map((b) => `<span class="tag ${b}">`).join(', ').replace(/, (?=[^,]*$)/, ' or ')}` : `item ${k} has ${badges.length} badges, where one is needed`);
           return;
         }
         const badge = BADGES.find((b) => classesOf(badges[0]).includes(b));
         const own = BADGES.find((b) => classesOf(card).includes(b));
         if (own && own !== badge) fault(card.line, 'content', `item ${k}'s class says ${own}, and its badge ${badge}`);
-        if (badge === 'optional') optional ??= k;
-        else if (optional !== null) fault(card.line, 'content', `item ${k} is strong, below item ${optional}, which is optional: strong items rank first`);
+        const level = BADGES.indexOf(badge);
+        if (lowest !== null && level < lowest.level)
+          fault(card.line, 'content', `item ${k} is ${badge}, below item ${lowest.k}, which is ${BADGES[lowest.level]}: the items rank from ${BADGES[0]} down to ${BADGES.at(-1)}`);
+        else if (lowest === null || level > lowest.level) lowest = { k, level };
+        const marks = elements.filter((e) => inside(card, e) && classesOf(e).includes('tag') && classesOf(e).includes('new'));
+        if (marks.length > 1) fault(card.line, 'content', `item ${k} has ${marks.length} new marks, where one is enough`);
+        if (marks.length > 0 && level < NEW_UNDER) fault(card.line, 'content', `item ${k} is ${badge} and marked new: a new idea is ${BADGES.slice(NEW_UNDER).join(' or ')}`);
       });
       const top = all('section').find((e) => inMain(e) && e.attrs.get('id') === 'top');
       if (items.length > 0 && !(top && all('a').some((a) => inside(top, a) && a.attrs.get('href') === '#item-1')))

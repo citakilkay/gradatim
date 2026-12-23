@@ -16,7 +16,7 @@
 | 10 | draft PR | `draft-pr` | Opens a draft pull request, with an explainer when it is large | After a task's close, where a pull request is due; any time for two branches | design task for the next task; close sprint when no task is left to do | 9a |
 | 11 | close sprint | `close-sprint` | Checks the sprint's critical changes, defers what is left, brings the main documents in line, and seals the sprint | When the sprint's work is done | release when there is something to ship; else review when it is due; else new sprint | 9b |
 | 12 | release | `ship-release` | Ships by the runbook, checks the release and records it. Rolls back a release that fails its check | After a sprint's close, and any time | review when it is due; else new sprint | — |
-| 13 | review | `review-project` | Ranks improvements to the architecture, the UX and the features in an artifact, with badges. The user's picks become stories | Suggested after two or three sprint closes | new sprint; decide or architecture for a pick that changes the direction | 10 |
+| 13 | review | `review-project` | Ranks improvements to the architecture, the UX and the features, and new ideas, in an artifact, with badges. The user's picks become stories | Open from 40 dev-days, due from 50 | new sprint; decide or architecture for a pick that changes the direction | 10 |
 | 14 | demo | `record-demo` | Records a walkthrough of the feature the user asks for, or the whole UI | Any time the project has a UI | the step the user was on | Bonus |
 | 15 | fix conflict | `fix-merge-conflict` | Resolves a merge's or a rebase's conflicts by what each side meant, and checks the result | When git stops on a conflict, or a branch can't merge into its base | the step the user was on | — |
 
@@ -62,7 +62,7 @@ Read the project's state from its documents, never from memory:
 - **A task closed** is `completed` or `completed-as-partial`: where a pull request is due, draft PR comes next until its pull request is up or merged, as [documents.md](documents.md) says.
 - **A pull request is due** as the development cycle's Pull requests line says, under a rule that bars git writes too. With no such line, it is due for each task but one developer's task built on the base, as `AGENTS.md` and its start row say.
 - **Something to ship:** a task of a closed sprint whose work users run, a setup task's too, which no release in `docs/RELEASES.md` holds yet. Release then comes before review and new sprint.
-- **A review is due** once two sprints have closed after the one that the last row of the Reviews in `docs/sprints/README.md` names, or since the first sprint if no review has run. Suggest it after two closes, and again after three.
+- **A review** goes by the dev-days closed since the last one, which `check-sprint.mjs` prints with no sprint open: the Days of each task completed in the sprints closed after the one that the last row of the Reviews in `docs/sprints/README.md` names, or in all with no review yet. From 40 it is open: name it, and keep the next step. From 50 it is due.
 - **The steps done so far** show in which documents exist. [documents.md](documents.md) names the step that creates each.
 
 At the end of a step, propose the next one from the Next column, read against this state. When the next step lacks a document it needs, propose the step that creates it.

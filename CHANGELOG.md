@@ -4,6 +4,20 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-23
+
+### Added
+
+- A review now proposes new features too. A fourth look reads your concept, your plan, your decisions and your research reports, and proposes up to five ideas, each with the need it serves and what in today's product shows the gap. Where an idea rests on what comparable products offer and none of your reports covers it, the look searches the web, at most five times, with nothing of your project or of you in a search's words, and cites each page. Ask for "new features alone" to run only that look.
+- A review's report has four levels in place of two: critical, strong, moderate and optional, with a "new" mark on an idea. A new idea is never critical or strong.
+
+### Changed
+
+- A review comes by the work closed, not by the number of sprints. A sprint's close counts the dev-days of the tasks completed since the last review: from 40 it says that a review is open and keeps its next step, and from 50 it offers the review. A task deferred at a close doesn't count. You can still start a review at any time.
+- A review's picks recommend the critical and the strong items. A critical or a strong pick's story goes first in the milestone under way, a moderate one's joins the next phase, and an optional one's the last phase. In a draft that an earlier version left, an optional pick used to join the next phase; it now joins the last.
+- A review keeps a finding that you left as it is at a task's close, and names that close, so that you can weigh it again.
+- The check of a project's sprints prints the dev-days closed since the last review, while no sprint is open.
+
 ## [1.6.3] - 2026-12-23
 
 ### Added

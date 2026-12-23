@@ -25,7 +25,7 @@ Fifteen steps, each run by a skill of its own:
 10. [Draft PR](../docs/guides/draft-pr.md): a draft pull request, with an explainer page when the change is large.
 11. [Close sprint](../docs/guides/close-sprint.md): the sprint's critical changes shown again, what is left deferred, and the sprint sealed.
 12. [Release](../docs/guides/ship-release.md): shipped by the runbook, checked once it is out, and rolled back when the check fails.
-13. [Review](../docs/guides/review-project.md): improvements to the architecture, the UX and the features, ranked, with your picks as stories.
+13. [Review](../docs/guides/review-project.md): improvements to the architecture, the UX and the features, and ideas for new features, ranked, with your picks as stories.
 14. [Demo](../docs/guides/record-demo.md): a short, paced video of the feature you ask for.
 15. [Fix conflict](../docs/guides/fix-merge-conflict.md): a merge's or a rebase's conflicts, resolved by what each side meant.
 
@@ -34,7 +34,7 @@ At any time, [method](../docs/guides/method.md) tells where a project stands and
 ## How the cycle runs
 
 - **The task loop:** design task, build task, close task, and a draft PR where a pull request is due, one task at a time, in the order of the sprint's board.
-- **The sprint loop:** new sprint, the task loops and close sprint; then a release when there is something to ship, and a review every two or three sprints.
+- **The sprint loop:** new sprint, the task loops and close sprint; then a release when there is something to ship, and a review once 40 to 50 dev-days of work have closed since the last one.
 - **You stay the product owner:** each writing step writes its work, then asks whether you are satisfied, and "Not yet" changes it. A push, a release or a published page waits for your yes.
 - **Documents that stay true:** closing a task or a sprint brings the documents it made stale in line, from the concept down to the tasks, and a closed task's files are sealed.
 

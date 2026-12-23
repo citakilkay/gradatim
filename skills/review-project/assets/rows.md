@@ -21,7 +21,7 @@ Status: `planned` · Estimate: <n> dev-days · Depends on: <ids, or —> · Deci
 
 ## The roadmap
 
-- Each story joins its milestone's list: a strong pick's before the first `planned` story that its dependencies allow, an optional pick's after the stories it depends on, else at the list's end: `<k>. <id> · <Title>`, renumbered.
+- Each story joins its milestone's list, as `<k>. <id> · <Title>`, renumbered. A critical or a strong pick goes before the first `planned` story its dependencies allow, after the picks ranked above it. A moderate pick joins the next phase, an optional one the last phase, at its list's end; where no phase follows, the last milestone.
 - Its milestone's row: the new sum of its stories.
 - The plan's line: `about <the rows' new total> dev-days`, its range moved by the same days.
 - The change log: `| YYYY-MM-DD | <ids> added: the picks of the review after sprint <n> |`.
@@ -45,6 +45,6 @@ In `docs/sprints/README.md`, under `## Reviews`. A first review puts the table w
 | YYYY-MM-DD | sprint-<n> | [NN-review-sprint-<n>.html](../artifacts/NN-review-sprint-<n>.html) | item <k>: <id> · item <k>: to decide · item <k>: to architecture |
 ```
 
-- **After:** the last closed sprint, which the report is named after. The next review is due two closed sprints after it.
+- **After:** the last closed sprint, which the report is named after. The next review counts from it: open once 40 dev-days have closed after it, and due from 50.
 - **Picks:** each pick by its rank and what it became, joined with " · ", or "none: the report alone".
 - **The change log:** `| YYYY-MM-DD | The review after sprint <n>: <its picks, in a few words> |`.

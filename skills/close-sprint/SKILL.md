@@ -115,7 +115,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
       On a branch of its own, `git switch -c close-sprint-<n>` comes first. On a task's branch whose pull request is open, `git push origin <branch>` waits for the closing yes. Stage each path by name, a deleted file too: never the whole tree, or a pattern such as `*.md`. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. Under a rule that bars git writes, run none of them, and show them.
 
    Done when the marks are written, the checks end with "0 faults", and the commit is made or its commands shown.
-5. **Next step.** Take the next step from the cycle's Next column (`../method/references/cycle.md`) and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. There is something to ship where a task closed `completed` or `completed-as-partial` that no release's Holds line names changed the project's own files, a setup task too: it needs no story. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End in plain text, since a dialog would cover the summary: first each change of the check, shown, deferred, or left with the user's reason; and what the sprint taught. Then:
+5. **Next step.** Take the next step from the cycle's Next column (`../method/references/cycle.md`) and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. Where the review stands is the last check-design's line on it, by the dev-days closed since the last one: name an open review in the Review line and keep the next step, and offer the review only where it is due. There is something to ship where a task closed `completed` or `completed-as-partial` that no release's Holds line names changed the project's own files, a setup task too: it needs no story. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End in plain text, since a dialog would cover the summary: first each change of the check, shown, deferred, or left with the user's reason; and what the sprint taught. Then:
 
    ```
    **Close sprint: done.**
@@ -126,7 +126,7 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
    **Git:** <the commit's message, on `<branch>`, and its push, which waits for your yes, or none>, or, under the user's rule, the commands to run.
    **Chosen for you:** <a rule of the sprints that the close changed, in its new words; each call the user didn't make>, or nothing.
    **Open:** <what the check left, with the user's reason; a pull request to merge; each seal that no commit holds, which can't be checked until it is committed; what the report left for another step>, or nothing.
-   **Review:** <due: two sprints have closed since the last review, or in all where none has run; or not due yet>.
+   **Review:** <not due: <n> of 40 dev-days closed since the last review | open: <n> dev-days closed since the last review, and <the next step> stays next | due: <n> dev-days closed since the last review>.
    **Next:** <release, review or new sprint>, with `<its skill>`: <why>. <Each due step whose skill isn't installed, named so.>
 
    Are you satisfied with this, and do we agree on it?

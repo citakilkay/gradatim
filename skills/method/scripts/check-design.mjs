@@ -27,7 +27,7 @@ import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cellText, checkDocs, docsFolder, headerValue, inFolder, linkTarget, mapRows, projectFiles, relativeLinks, sealedDocuments, slotIn, unfencedLines } from './check-docs.mjs';
-import { checkSprint, parse, rawHeader, under } from './check-sprint.mjs';
+import { checkSprint, parse, rawHeader, reviewLine, under } from './check-sprint.mjs';
 
 const NEVER = /$^/;
 // The parts of the template, as level-2 headings, in its order.
@@ -209,6 +209,8 @@ export function checkDesign(dir, { docs: given } = {}) {
   result.faults.push(...sprint.faults);
   result.sealedFaults.push(...sprint.sealedFaults);
   result.notes.push(...sprint.notes);
+  // Where a review stands (REV-2), as check-sprint found it: close sprint reads it here.
+  result.review = sprint.review;
   // check-docs' "slot" in a design is the fault just above.
   for (const f of docs.faults) if (f.path.startsWith(PLANS) && f.kind !== 'slot') result.faults.push(f);
   for (const f of docs.sealedFaults) if (f.path.startsWith(PLANS) && f.kind !== 'slot') result.sealedFaults.push(f);
@@ -221,6 +223,7 @@ export function formatDesign(result) {
   if (result.sealedFaults.length > 0) lines.push('sealed, left as they are:', ...result.sealedFaults.map((f) => `  ${line(f)}`));
   if (result.notes.length > 0) lines.push('notes:', ...result.notes.map((note) => `  ${note}`));
   const { designs, final, tasks } = result.counts;
+  if (reviewLine(result.review)) lines.push(reviewLine(result.review));
   lines.push(`checked ${designs} designs, ${final} of them final, and ${tasks} tasks: ${result.faults.length} faults`);
   return lines;
 }

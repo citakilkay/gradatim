@@ -111,9 +111,9 @@ h3{font-family:var(--sans);font-weight:600;font-size:.95rem;letter-spacing:.01em
 /* ---------- tags ---------- */
 .tag{display:inline-block;font-family:var(--mono);font-size:.78em;line-height:1.5;padding:1px 6px;border-radius:2px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--rule);letter-spacing:.02em;white-space:nowrap;vertical-align:.08em}
 .tag.accent,.tag.strong,.tag.changed,.tag.planned{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
-.tag.ok,.tag.delivered{background:var(--settled-soft);color:var(--settled);border-color:color-mix(in srgb,var(--settled) 30%,transparent)}
-.tag.warn,.tag.affected{background:var(--caution-soft);color:var(--caution);border-color:color-mix(in srgb,var(--caution) 32%,transparent)}
-.tag.stop,.tag.dropped{background:var(--critical-soft);color:var(--critical);border-color:color-mix(in srgb,var(--critical) 30%,transparent)}
+.tag.ok,.tag.delivered,.tag.new{background:var(--settled-soft);color:var(--settled);border-color:color-mix(in srgb,var(--settled) 30%,transparent)}
+.tag.warn,.tag.affected,.tag.moderate{background:var(--caution-soft);color:var(--caution);border-color:color-mix(in srgb,var(--caution) 32%,transparent)}
+.tag.stop,.tag.dropped,.tag.critical{background:var(--critical-soft);color:var(--critical);border-color:color-mix(in srgb,var(--critical) 30%,transparent)}
 
 /* ---------- callouts: the label states the claim, the text backs it ---------- */
 .callout{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:18px 20px;margin:0 0 20px;border-radius:0 3px 3px 0}
@@ -234,6 +234,7 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);margin-to
 .strip li{flex:var(--w,1) 1 0;min-width:1.9rem;margin:0}
 .strip a{display:flex;align-items:center;justify-content:center;height:38px;padding:0 4px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--surface-2);color:var(--ink-2);font-family:var(--mono);font-size:12px;text-decoration:none;white-space:nowrap;overflow:hidden}
 .strip li.strong a{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.strip li.critical a{border-color:var(--critical);background:var(--critical-soft);color:var(--critical)}
 .strip a:hover{border-color:var(--accent);color:var(--ink)}
 
 /* ---------- phase cards: an aim, then labelled lines ---------- */
@@ -304,8 +305,11 @@ figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);margin-to
 .items{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 22px}
 .item{position:relative;border:1px solid var(--rule);border-left:4px solid var(--rule-strong);border-radius:0 3px 3px 0;background:var(--surface);padding:18px 20px 18px 64px}
 .item.strong{border-left-color:var(--accent)}
+.item.critical{border-left-color:var(--critical)}
+.item.moderate{border-left-color:var(--caution)}
 .item .rank{position:absolute;left:18px;top:14px;margin:0;font-family:var(--mono);font-size:24px;line-height:1.2;color:var(--ink-3)}
 .item.strong .rank{color:var(--accent)}
+.item.critical .rank{color:var(--critical)}
 .item.optional .rank{color:var(--ink-3)}
 .item h3{margin:0 0 8px;font-size:1.02rem}
 .item .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}

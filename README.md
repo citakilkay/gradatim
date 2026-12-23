@@ -150,7 +150,7 @@ Fifteen steps in three phases, each run by its own skill.
 ```
 
 - **The task loop:** design task, build task, close task, and draft PR where a pull request is due, one task at a time, in the order of the open sprint's board.
-- **The sprint loop:** new sprint, the task loops, and close sprint; then release when there is something to ship, and review every two or three sprints.
+- **The sprint loop:** new sprint, the task loops, and close sprint; then release when there is something to ship, and review once 40 to 50 dev-days of work have closed since the last one.
 - **Anytime steps:** `research`, `decide` (a change of direction), `concept` (a changed plan), `architecture` (a changed stack), `release`, `demo` (once the project has a UI), and `fix conflict` (when git stops on a conflict).
 
 Each skill's guide says when to use it, how to call it, what it reads and writes, and what comes next.
@@ -171,7 +171,7 @@ Each skill's guide says when to use it, how to call it, what it reads and writes
 | 10 | draft PR | [`draft-pr`](docs/guides/draft-pr.md) | Opens a draft pull request, with an explainer when it is large | `/gradatim:draft-pr OPS-1` |
 | 11 | close sprint | [`close-sprint`](docs/guides/close-sprint.md) | Checks the sprint's critical changes, defers what is left, brings the main documents in line, and seals the sprint | `/gradatim:close-sprint` |
 | 12 | release | [`ship-release`](docs/guides/ship-release.md) | Ships by the runbook, checks the release and records it. Rolls back a release that fails its check | `/gradatim:ship-release` |
-| 13 | review | [`review-project`](docs/guides/review-project.md) | Ranks improvements to the architecture, the UX and the features in an artifact, with badges. The user's picks become stories | `/gradatim:review-project` |
+| 13 | review | [`review-project`](docs/guides/review-project.md) | Ranks improvements to the architecture, the UX and the features, and new ideas, in an artifact, with badges. The user's picks become stories | `/gradatim:review-project` |
 | 14 | demo | [`record-demo`](docs/guides/record-demo.md) | Records a walkthrough of the feature the user asks for, or the whole UI | `/gradatim:record-demo Adding a book by ISBN` |
 | 15 | fix conflict | [`fix-merge-conflict`](docs/guides/fix-merge-conflict.md) | Resolves a merge's or a rebase's conflicts by what each side meant, and checks the result | `/gradatim:fix-merge-conflict` |
 

@@ -34,9 +34,9 @@ Look for an empty state that says nothing, a dead end, a missing message or conf
 
 ```
 **Look at the <code | UI | features>:** <n> candidates, or none.
-- **<C1>** · <strong | optional> · <a short title that names the change>: <the problem, in one sentence>. Evidence: <file:line, a screen with its route and width, or a story's id and its line>. Change: <the change, in one sentence>. Wins: <the gain>. Size: about <n> dev-days.<Decisions: it goes against D<n>.>
+- **<C1>** · <critical | strong | moderate | optional> · <a short title that names the change>: <the problem, in one sentence>. Evidence: <file:line, a screen with its route and width, or a story's id and its line>. Change: <the change, in one sentence>. Wins: <the gain>. Size: about <n> dev-days.<Decisions: it goes against D<n>.>
 **Read and ran:** <what you read, and each command you ran, with what it showed>.
 **Declined to judge:** <what you couldn't show, and why>, or nothing.
 ```
 
-`strong` is for what costs something now, with a clear change; `optional` for a gain that can wait.
+`critical` is for users or their data at risk now, or a delivered story that doesn't work; `strong` for what costs something now, with a clear change; `moderate` for a clear gain that can wait for the next phase; `optional` for polish.

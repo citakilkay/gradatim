@@ -29,7 +29,7 @@ A team splits its work between roles. Gradatim gives each job to a step, and you
 | Refinement | `/gradatim:design-task OPS-1`: one task brainstormed with you, and its design written before any code |
 | The work of the sprint | `/gradatim:build-task OPS-1`, then `/gradatim:close-task OPS-1`, one task at a time, in the board's order |
 | The definition of done | Each acceptance criterion shown by what runs: a command's output, the app started, a browser it drives. A task closes once each is shown, or moved at your word |
-| Sprint review | `/gradatim:record-demo` records the feature you ask for as a short video. Every two or three sprints, `/gradatim:review-project` ranks improvements, and your picks become stories |
+| Sprint review | `/gradatim:record-demo` records the feature you ask for as a short video. Once 40 to 50 dev-days of work have closed since the last one, `/gradatim:review-project` ranks improvements and ideas for new features, and your picks become stories |
 | Retrospective | `/gradatim:close-sprint` writes down what the sprint taught, and changes the sprint's rules to match. The next planning reads them |
 | Release | `/gradatim:ship-release`: shipped by the runbook, checked once it is out, and rolled back when the check fails |
 
