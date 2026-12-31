@@ -114,6 +114,8 @@ It deletes an issue or a deferred item at its end, as the map says. It runs the 
 
       On a branch of its own, `git switch -c close-sprint-<n>` comes first. On a task's branch whose pull request is open, `git push origin <branch>` waits for the closing yes. Stage each path by name, a deleted file too: never the whole tree, or a pattern such as `*.md`. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. Under a rule that bars git writes, run none of them, and show them.
 
+   9. **GitHub:** where the sprint rules turn issues on, send, as `../method/references/trackers.md` says.
+
    Done when the marks are written, the checks end with "0 faults", and the commit is made or its commands shown.
 5. **Next step.** Take the next step from the cycle's Next column (`../method/references/cycle.md`) and the project's state: the release where there is something to ship, then the review where it is due, then the new sprint. Where the review stands is the last check-design's line on it, by the dev-days closed since the last one: name an open review in the Review line and keep the next step, and offer the review only where it is due. There is something to ship where a task closed `completed` or `completed-as-partial` that no release's Holds line names changed the project's own files, a setup task too: it needs no story. Name each of them that is due, in that order, and say of each whose `../<skill>/SKILL.md` doesn't exist that it isn't installed yet. Offer the first that is installed. End in plain text, since a dialog would cover the summary: first each change of the check, shown, deferred, or left with the user's reason; and what the sprint taught. Then:
 

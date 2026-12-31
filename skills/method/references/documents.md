@@ -1,6 +1,6 @@
 # The documents
 
-*Every document that Gradatim's steps write in a project. Written by MTH-1 on 2026-10-28.*
+*Every document that Gradatim's steps write in a project.*
 
 | Document | Path | Kind | Created by | Changed by, and why | Read by |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@
   - its Status;
   - its Story: story ids, or the milestone a setup task serves;
   - Depends on;
-  - Takes: the file names of any issue or deferred item it takes;
+  - Takes: the file names of any issue or deferred item it takes, or a GitHub issue's number;
   - From, for a task taken over from the project: its file, as a path in backticks;
   - Design: a link to its design, once it has one.
 - **A sprint's README** has a header too, with its Status row.

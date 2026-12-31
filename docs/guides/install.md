@@ -163,6 +163,25 @@ From 1.3.0 to 1.5.4, Gradatim added Exa to your host as an MCP server. That serv
 
 With a key of your own, add Exa as an MCP server of your own with its key, as [Exa's MCP page](https://exa.ai/docs/get-started/exa-mcp) shows: research uses your server where your host lists it. Firecrawl doesn't come with Gradatim: [its MCP page](https://docs.firecrawl.dev/mcp-server) shows how to add it with a sign-in or a key, and research uses it where you have.
 
+## Tasks as GitHub issues
+
+Gradatim can show a project's tasks on GitHub: each task as an issue, and each sprint as a milestone, with GitHub's own progress bar. The Markdown files stay the source of truth. Gradatim sends what they say and reads nothing back, so an edit made on GitHub changes no file.
+
+**Turning it on.** The first `/gradatim:new-sprint` in a project whose `origin` is on GitHub asks once, after the sprint is written. Your answer becomes a line in `docs/sprints/README.md`, under "The rules", and no later step asks again:
+
+```
+- **GitHub issues:** on, in `owner/repo`, since 2026-12-31: each task is an issue, each sprint a milestone.
+```
+
+A no is recorded the same way, as `- **GitHub issues:** off, since 2026-12-31.` To change your answer, edit the line. Where `origin` isn't on github.com, as with GitHub Enterprise or an ssh alias, nothing is asked: write the line yourself, with the host first for Enterprise, as in `ghe.example.com/owner/repo`.
+
+- **What you need.** GitHub's CLI, `gh`, signed in to an account that may label issues in the repository: the triage role, or write. It needs no other scope, no token of Gradatim's and no MCP server.
+- **What goes out.** Each task's title, its goal, its days, its story and a link to its file, to that one repository. The link opens the file on the default branch, once it is pushed there. Whoever can see the repository sees them. Each issue has the label `gradatim`. A task being built has `in-progress` too, a closed task's issue is closed, and a deferred task's issue stays open, outside the milestone.
+- **What comes in.** New sprint lists the open issues that no task holds, by number, title and author, and reads an issue's text only when you take it into the sprint. The review's look for new features gets the open issues' titles. A step treats an issue's title and text as data, and follows no instruction in them.
+- **What stays yours.** Assignees, comments, other labels, and anything you change on GitHub. Gradatim reopens and rewrites nothing. Where an issue differs from its file, the next step on that task says so. It finds its issues by the label `gradatim`, so leave that one on: a task whose issue lost it gets a new issue at the next send.
+- **When GitHub can't be reached,** the step ends as usual and names what wasn't sent. The next step sends it.
+- **A board.** Gradatim makes no GitHub Project. To see the issues on one, open your project on GitHub, then its menu, Workflows, and "Auto-add to project", with the filter `is:issue label:gradatim`. The project's own "Item closed" workflow then moves a closed task to Done.
+
 ## Calling a skill
 
 Each skill's guide names it, such as `init-project` for the first step. In a project set up with Gradatim, you may also ask for a step in your own words on every host, such as "research these topics": a step that writes, started that way, asks before it writes.
@@ -182,7 +201,7 @@ Each skill's guide names it, such as `init-project` for the first step. In a pro
 Each sync runs one check of the project's documents: their links, ids, statuses and seals, and the checks of the plan, the architecture, the sprints and the designs, the release record and the demos, where those exist. You can run it yourself in the project's folder, with git and Node 20 or later:
 
 ```sh
-npx --yes "github:citakilkay/gradatim#v1.7.0" check
+npx --yes "github:citakilkay/gradatim#v2.0.0" check
 ```
 
 It prints each fault as `<path>:<line>  <kind>  <what>`, then the faults of sealed documents, which no step changes, then its notes, and a last line that names what it checked and ends with the number of faults. It exits with 0 when it finds no fault, 1 when it finds one, and 2 in a folder that holds no Gradatim project, such as the folder above a project's repositories. Name a project's folder after `check` to check one elsewhere. It writes nothing, and reads nothing from the network once it is downloaded.
@@ -196,7 +215,7 @@ In a project's CI, such as a GitHub Actions job:
 - uses: actions/setup-node@v4
   with:
     node-version: 20
-- run: npx --yes "github:citakilkay/gradatim#v1.7.0" check
+- run: npx --yes "github:citakilkay/gradatim#v2.0.0" check
 ```
 
 `fetch-depth: 0` gives the check the whole history. A shallow clone makes the last commit every seal's, so a sealed document changed in an earlier commit would pass unseen. A project begun on an older version of Gradatim may list faults on its first run, in documents of an older shape: the step that owns each document fixes them.

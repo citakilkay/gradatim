@@ -35,7 +35,7 @@ Superpowers takes one feature from a design talked out with you to a merged bran
 
 | | Limits |
 |---|---|
-| Gradatim | Each step asks for your answers and waits for your yes, so it doesn't run unattended. Built for a project of several sprints, not a one-off script or a change of a few lines. Six hosts. The backlog stays in the repository, with no issue tracker. Newer, with a smaller community than the other three |
+| Gradatim | Each step asks for your answers and waits for your yes, so it doesn't run unattended. Built for a project of several sprints, not a one-off script or a change of a few lines. Six hosts. The backlog stays in the repository: it can show on GitHub as issues, and on no other tracker. Newer, with a smaller community than the other three |
 | Superpowers | One feature at a time: no backlog, sprints, roadmap or release step. A hook loads its instructions at each session's start, and its skills start on their own |
 | Spec Kit | Needs Python 3.11 or later, uv and its own command line, which writes its commands into each project. A spec for each feature, with no sprints or roadmap across features, and no release step in its core. Its core reports where the spec, the plan and the tasks disagree, and leaves the fix to you or an extension |
 | The BMAD Method | Needs uv, and Node.js 22 or later for its installer. Plans in initiatives, epics and stories, with a retrospective at each epic's end. It plans a launch, but has no step that ships a release or rolls one back |

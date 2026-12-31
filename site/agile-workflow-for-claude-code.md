@@ -39,7 +39,7 @@ A team splits its work between roles. Gradatim gives each job to a step, and you
 
 - **No daily stand-up.** Between steps, `/gradatim:method` reads the project's documents, then tells you where the project stands and which step comes next.
 - **Estimates in dev-days, not story points.** Each story and each task carries its estimate in a senior developer's days, and a sprint is sized in them.
-- **The backlog lives in the repository, not in a tracker.** The stories, the sprint's board and each task are Markdown files beside the code, so every teammate's agent reads the same ones.
+- **The backlog lives in the repository, not in a tracker.** The stories, the sprint's board and each task are Markdown files beside the code, so every teammate's agent reads the same ones. With your yes, each task also shows on GitHub as an issue and each sprint as a milestone, sent from the files, which stay the source of truth.
 - **Steps hand off through files, not through agents you talk to.** A role here is a step with the documents it reads and the documents it writes, not a persona with a name. The BMAD Method gives each role a named agent you talk to ([its repository at v7.2.1](https://github.com/bmad-code-org/BMAD-METHOD/releases/tag/v7.2.1), read on 17 December 2026). In Gradatim the hand-off between two roles is a file in your repository, so nothing rests on a conversation that someone has to remember.
 
 ## Why the documents matter more with agents

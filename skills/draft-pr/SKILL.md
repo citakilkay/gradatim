@@ -80,7 +80,7 @@ It also reads the task's commits, or those between the two branches, and their d
      <The page's address; or `docs/artifacts/NN-pr-<topic>.html` on this branch, to download and open in a browser.>
      ```
 
-     Write it for a reviewer who hasn't worked in this part of the code. Name a document by its path in a code span, report only what ran, and drop "Explainer" where there is none. With no task behind the head, the title has no ID, and "Tasks" is left out. A task that isn't closed goes under "Risks", with its status and its last row. On a stacked branch it opens "Stacked on <its link>: merge that one first." Where the project has a pull request template of its own, fill that, with these parts in it.
+     Write it for a reviewer who hasn't worked in this part of the code. Name a document by its path in a code span, report only what ran, and drop "Explainer" where there is none. With no task behind the head, the title has no ID, and "Tasks" is left out. A task that isn't closed goes under "Risks" too, with its status there as well, such as `in-progress`, and its last row. On a stacked branch it opens "Stacked on <its link>: merge that one first." Where the project has a pull request template of its own, fill that, with these parts in it.
 
    Done when the description is written, and the explainer is wrapped with "no fault", and published where it can be.
 5. **Open.** With no question before it but the demo's: the user asked for the pull request, and the open draft can still change, at the closing question's "Not yet" or at the user's word. Run these, the first two only where the project keeps the explainer:
@@ -102,7 +102,7 @@ It also reads the task's commits, or those between the two branches, and their d
    ```
    **Draft PR: done.**
    **Opened:** <the link, or, by hand, where to open it>, a draft from `<head>` into `<base>`, for <the task or tasks, or the head's change>.
-   **Explainer:** <the page's address, or the file's path>, or none: <why>.
+   **Explainer:** <the page's address, or the file's path>, since <what calls for one, such as its dev-days>; or none: <why>.
    <Where the branch holds a demo: **Demo:** `docs/demos/<its walkthrough's name>.webm`, which git ignores: where you have it, drag it into the pull request's description on GitHub, where it plays.>
    **Written:** <the explainer's file, where the project keeps it; else nothing in the project, since git shows the pull request's state; with no Gradatim project, also that the step read only git, GitHub and your rules>.
    **Git:** `<head>` pushed, with the commit "<its message>" where there is one; or, under the user's rule, the commands to run.

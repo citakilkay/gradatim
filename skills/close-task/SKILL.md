@@ -46,7 +46,7 @@ It also reads the project's code and the task's diff. It writes the project's ow
    - the build's evidence stands where nothing it rests on has changed since, the user's word included;
    - a criterion whose code or files changed since is shown again by what runs: the app through `node <this skill's folder>/../method/scripts/app.mjs`, and a browser you drive, a phone's screen and touch emulated where it names one, said so, keeping no screenshot;
    - one that rests on the sync, such as a fact the task added to an agent doc, is shown once the sync ran;
-   - one that nothing on the machine can show, such as their own account, production or a payment, never a look it or its design names, is the user's: give it once, as numbered steps, each with what they should see, under `**Yours to check:**` in the closing reply, and wait for nothing: it is left to them, and their word at the closing question shows it.
+   - one that nothing on the machine can show, such as a payment, is left to the user: numbered steps under `**Yours to check:**` in the closing reply, and their word at the closing question shows it.
 
    Never read a secret into the chat, sign in as the user, deploy, push, use production or a paid service, or stop a process you didn't start. An app of the user's, such as Docker Desktop, is never yours to start, stop or restart. Where the gate or a criterion needs one that is down, say at once, in a line as you work, what to start, and go on with all that doesn't need it. If it is still down after that, ask them to start it, and wait for their word before the write.
 
@@ -101,9 +101,10 @@ It also reads the project's code and the task's diff. It writes the project's ow
       ```
 
       Stage by path, never the whole tree or a draft. The message has no description, and no `$`, `%`, `!`, backticks or double quotes. Under a rule that bars git writes, run neither, and show them.
+   7. **GitHub:** where the sprint rules turn issues on, send, as `../method/references/trackers.md` says.
 
    Done when the marks are written, the check ends with "0 faults", and the commit is made or its commands shown.
-7. **Next step.** Take the next step from the cycle's Next column (`../method/references/cycle.md`) and the project's state: draft PR, for this task's pull request, where one is due, as the development cycle's Pull requests line says, even under a rule that bars git writes, or with no remote yet; with no such line, as the cycle says. Where none is due, it is design task for the next task, or close sprint when no task is left to do. End in plain text, since a dialog would cover the summary: first each criterion with its evidence, reused, checked again or moved; each finding by its id, applied, left or pushed back with its reason, and the gate after the picks; and each of the project's own docs that changed. Then:
+7. **Next step.** Take the next step from the cycle's Next column (`../method/references/cycle.md`) and the project's state: draft PR, for this task's pull request, where one is due, even with no remote yet. Where none is due, it is design task for the next task, or close sprint when no task is left to do. End in plain text, since a dialog would cover the summary: first each criterion with its evidence, reused, checked again or moved; each finding by its id, applied, left or pushed back with its reason, and the gate after the picks; and each of the project's own docs that changed. Then:
 
    ```
    **Close task: done.**
@@ -126,76 +127,35 @@ It also reads the project's code and the task's diff. It writes the project's ow
 
 ## Stop
 
-- If `AGENTS.md` has no line "The documents flow top-down: …", write nothing, and reply:
+Write nothing more, and reply with this block, filled from the row that fits:
 
-  ```
-  **Gradatim · close task**
+```
+**Gradatim · close task**
 
-  **Close task: stopped.** This folder holds no Gradatim project: <what you found>. Nothing was written.
-  **Next:** init, with `init-project`: it sets the project up.
-  1. Start `init-project` now (Recommended)
-  2. Stop here
-  ```
-- If no sprint is open, write nothing, and reply:
+**Close task: stopped.** <the row's words>. <"Nothing was written.", or what was written, and kept>
+**Next:** <the step>, with `<its skill>`: <what it does>.
+1. Start `<its skill>` now (Recommended)
+2. Stop here
+```
 
-  ```
-  **Gradatim · close task**
+| When | The row's words | Next |
+|---|---|---|
+| `AGENTS.md` has no line "The documents flow top-down: …" | This folder holds no Gradatim project: <what you found> | init, with `init-project`: it sets the project up |
+| No sprint is open | No sprint is open: <what you found> | new sprint, with `new-sprint`: it plans the next sprint's tasks |
+| The task is sealed | <The task> is sealed: <its status>. Work it still needs becomes a new task | new sprint, with `new-sprint`: its "add a task" adds the work to the open sprint |
+| Its log has a row that opens "Build started by the build task step", and none that opens "Built by the build task step" | <The task>'s build stopped: <its last row> | build task, with `build-task`: it goes on from where the build stopped |
+| Its log has neither row | <The task> has no build row: <its status and its last row> | build task, with `build-task`: it builds the task and writes the evidence the close reads |
+| The ask changes the project's direction, as the change (`../method/references/change.md`) says | <The ask> changes the project's direction: <why, in a line> | decide, with `decide-direction`, or architecture, with `write-architecture`, for the stack or the modules: it makes the change |
 
-  **Close task: stopped.** No sprint is open: <what you found>. Nothing was written.
-  **Next:** new sprint, with `new-sprint`: it plans the next sprint's tasks.
-  1. Start `new-sprint` now (Recommended)
-  2. Stop here
-  ```
-- If the task is sealed, write nothing, and reply:
+With neither row, option 2 is "Close it anyway: I check each criterion myself, by what runs", and 3 "Stop here". On 2, go on from Read, and show each criterion again by what runs.
 
-  ```
-  **Gradatim · close task**
+If the user keeps the task open at a criterion, or the sync leaves a criterion that rests on it unmet, write no status and no seal, keep what was written, and reply, with no option; kept open at the closing question, its status goes back to `in-progress`, amended, as Next step says:
 
-  **Close task: stopped.** <The task> is sealed: <its status>. Nothing was written. Work it still needs becomes a new task.
-  **Next:** new sprint, with `new-sprint`: its "add a task" adds the work to the open sprint.
-  1. Start `new-sprint` now (Recommended)
-  2. Stop here
-  ```
-- If the task's build stopped, with a row that opens "Build started by the build task step" and none that opens "Built by the build task step", write nothing, and reply:
+```
+**Gradatim · close task**
 
-  ```
-  **Gradatim · close task**
+**Close task: stopped.** <ID> stays `in-progress`: <the criterion, and why it is open>. Nothing was sealed. <What was written, and kept, or "Nothing was written.">
+**Next:** <what clears it>, then close task again.
+```
 
-  **Close task: stopped.** <The task>'s build stopped: <its last row>. Nothing was written.
-  **Next:** build task, with `build-task`: it goes on from where the build stopped.
-  1. Start `build-task` now (Recommended)
-  2. Stop here
-  ```
-- If the task has neither row, write nothing, and reply:
-
-  ```
-  **Gradatim · close task**
-
-  **Close task: stopped.** <The task> has no build row: <its status and its last row>. Nothing was written.
-  **Next:** build task, with `build-task`: it builds the task and writes the evidence the close reads.
-  1. Start `build-task` now (Recommended)
-  2. Close it anyway: I check each criterion myself, by what runs
-  3. Stop here
-  ```
-
-  On 2, go on from Read, and show each criterion again by what runs.
-- If the ask changes the project's direction, as the change (`../method/references/change.md`) says, write nothing more, and reply:
-
-  ```
-  **Gradatim · close task**
-
-  **Close task: stopped.** <The ask> changes the project's direction: <why, in a line>. <What was written, and kept, or "Nothing was written.">
-  **Next:** <decide, with `decide-direction`, or architecture, with `write-architecture`, for the stack or the modules>: it makes the change.
-  1. Start `<its skill>` now (Recommended)
-  2. Stop here
-  ```
-- If the user keeps the task open at a criterion, or the sync leaves a criterion that rests on it unmet, write no status and no seal, keep what was written, and reply, with no option; kept open at the closing question, its status goes back to `in-progress`, amended, as Next step says:
-
-  ```
-  **Gradatim · close task**
-
-  **Close task: stopped.** <ID> stays `in-progress`: <the criterion, and why it is open>. Nothing was sealed. <What was written, and kept, or "Nothing was written.">
-  **Next:** <what clears it>, then close task again.
-  ```
-
-In each, offer only a skill whose `../<skill>/SKILL.md` exists, or say it isn't installed, with no option.
+In each, offer only a skill whose `../<skill>/SKILL.md` exists, or say it isn't installed, with no option. The reply to the user's choice after a stop opens with the heading too.

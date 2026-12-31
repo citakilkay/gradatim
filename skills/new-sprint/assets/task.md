@@ -47,6 +47,6 @@ Parent: [sprint <n>](README.md)
 
 - **The id** is the module's code and the next number in that module, across all sprints.
 - **The story** is one that the task's module names. A task in a module that names no story serves a milestone, and names it: the MVP, or phase <k>.
-- **Takes** copies what the task needs from each issue or deferred item, and names the file in backticks, never through a link, since the file is deleted later.
+- **Takes** copies what the task needs from each issue or deferred item, and names the file in backticks, never through a link, since the file is deleted later. A GitHub issue that the task takes is named as `` `#12` ``, and its need is written in the step's own words.
 - **The questions** come with a proposed answer each. A choice that the architecture pins to the task's story comes first, naming its record, such as D11, and the task's design settles it.
 - **Ids in the text** name only tasks that have files. The check reads an example id as a task with no file, even in a code span, so name none.

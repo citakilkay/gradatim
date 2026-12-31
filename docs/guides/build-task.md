@@ -30,7 +30,7 @@
 | Design | `docs/plans/<ID>-<slug>-design.md` | reads, changes |
 | Issue | `docs/issues/YYYY-MM-DD-<ID>-<topic>.md` | reads, creates, changes |
 
-It also reads the project's code, and any document the task or its design points to, such as a decision. It writes the project's own files that the task needs, outside the map, as documents.md's rule 4 says: its code, its tests, its configuration and its CI. It changes no agent doc, runbook or architecture, since those are close task's, but through the sync for a change it took; and it changes the design only by a departure, marked under its step. It never writes a `CLAUDE.md`.
+It also reads the project's code, and any document the task or its design points to, such as a decision. It writes the project's own files that the task needs, outside the map, as documents.md's rule 4 says: its code, its tests, its configuration and its CI. It changes no agent doc, runbook or architecture, since those are close task's, but through the sync for a change it took; and it changes the design only by a departure, marked under its step.
 
 <!-- end of the generated block -->
 

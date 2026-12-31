@@ -43,4 +43,7 @@ None yet.
 - **The codes** are the first column of the architecture's modules table, one row each, with the module's name. A code stays once it is listed: a new module adds a row, and nothing takes one out.
 - **The sprints table** gets a row for a sprint only with the sprint's marks: ``| [sprint-<n>](sprint-<n>/README.md) | `open` | YYYY-MM-DD |``. Close sprint changes the Status to `closed YYYY-MM-DD`. A first draft has the header and no row.
 - **Reviews:** "None yet." until the review step's first run. Each run of the review step writes a row for it, with its marks, under the header `| Date | After | Report | Picks |`: the date, the last closed sprint as `sprint-<n>`, a link to its report in `../artifacts/`, and what each pick became. The row makes the report final, and the cycle reads the last row to tell when the next review is due.
+- **GitHub issues:** the block above holds no line for them. Once new sprint has asked, the rules gain one of these two as their last line, and the user changes the answer by editing it:
+  - ``- **GitHub issues:** on, in `owner/repo`, since YYYY-MM-DD: each task is an issue, each sprint a milestone.``
+  - `- **GitHub issues:** off, since YYYY-MM-DD.`
 - **A line of the rules** changes only with a step's marks, and the change log says what changed.

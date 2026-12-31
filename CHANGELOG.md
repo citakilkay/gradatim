@@ -4,6 +4,25 @@ Every notable change to Gradatim, newest first. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
+A project that you already have needs no change.
+
+### Added
+
+- Tasks as GitHub issues. A project's tasks can show on GitHub: each task as an issue and each sprint as a milestone, with GitHub's own progress bar. Where your project's `origin` is on GitHub, a new sprint asks once; your answer is a line in the sprint rules, and no later step asks again. With a yes, the steps keep the issues up to date through your own `gh`: a task being built has the label `in-progress`, a closed task's issue is closed, and a deferred task's issue stays open, outside the milestone. The Markdown files stay the source of truth: nothing is read back into them, and what you change on GitHub stays as you left it. [The install guide](docs/guides/install.md#tasks-as-github-issues) says what goes out, what comes in and how to see the issues on a board.
+- With issues on, a new sprint lists the open GitHub issues that no task holds, and a task can take one by its number. A review's look for new features reads the open issues' titles.
+
+### Changed
+
+- What only a skill's author needs, the writing rules, the checklist and the skill template, is no longer installed with the skills, where a step at work in your project could open it. It is in the repository, in `docs/authoring/`.
+- Build task and close task say the same in fewer words. Where one of them can't go on, its message has one form, whatever the reason.
+
+### Fixed
+
+- Opening a draft pull request: the last message says why the pull request has an explainer page, as it says why one has none. It often left that out. For a task that isn't closed, the description gives the task's status under "Risks" too.
+- Adding a small task to a sprint no longer brings a new story with it where a story of your plan holds the work, such as what a user sees while a page loads. Your plan then stays as it was.
+
 ## [1.7.0] - 2026-12-23
 
 ### Added

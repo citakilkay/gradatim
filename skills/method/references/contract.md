@@ -1,6 +1,6 @@
 # The contract
 
-*The hard lines every Gradatim skill keeps, each carried in its steps: MTH-2's of 2026-10-29, cut by MTH-5.*
+*The hard lines every Gradatim skill keeps, each carried in its steps.*
 
 ## Start
 
@@ -12,7 +12,7 @@ Ask only what the project's documents don't answer, one question at a time or a 
 
 ## Written first, asked after
 
-Write your output final, its checks at "0 faults", then its marks (statuses, index rows, links, seals, the sync) and its commit. Only a stopped run leaves drafts. Then ask once if the user is satisfied, with the next step from [cycle.md](cycle.md)'s Next column: a skill whose `../<skill>/SKILL.md` exists, started only at their word. "Not yet" changes what you wrote. A push, a release, publishing and a deletion no commit holds wait for the yes; silence is never one.
+Write your output final, its checks at "0 faults", then its marks (statuses, index rows, links, seals, the sync) and its commit. Only a stopped run leaves drafts. Then ask once if the user is satisfied, with the next step from [cycle.md](cycle.md)'s Next column: a skill whose `../<skill>/SKILL.md` exists, started only at their word. "Not yet" changes what you wrote. A push, a release, publishing and a deletion no commit holds wait for the yes, an issue for the sprint rules' one; silence is never one.
 
 ## Git and GitHub
 

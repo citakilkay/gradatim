@@ -11,12 +11,12 @@
 **The task:**
 - its module and code, from the architecture's modules table, which the sprint rules' Code table copies;
 - its story, by the work:
-  - work a story holds, a part of it, a bug in it or groundwork for it: that story's id;
+  - work a story holds, a bug in it, groundwork for it, or a part of it that its text leaves out, such as what a user sees while it works or when it fails: that story's id;
   - something a user gets that no story holds: a new story, written with the task. It is not a change;
   - a chore that serves no story: the milestone, `the MVP` or `phase <k>`, as a setup task's;
   - followed from build task or close task, for a change to its task or a criterion moved from it: that task's story or milestone, and no new story;
 - its id, the next number in its module across all sprints, drafts counted;
-- its dependencies, its days and its Takes: the open issues or deferred items it takes, by file name in backticks, or —.
+- its dependencies, its days and its Takes: the open issues or deferred items it takes, by file name in backticks, a GitHub issue as `` `#12` ``, or —.
 
 Build its file from `../assets/task.md`.
 
@@ -37,6 +37,7 @@ Status: `planned` · Estimate: <the task's days> dev-days · Depends on: <ids, o
 - a new story: its heading and line; in the roadmap, its id in its milestone's list after the stories it depends on, the milestone's sum and the plan's total; its id in its module's Stories cell in the architecture; a change-log row in each. Then the overview, where one exists, made again in place by [the kit](../../method/references/artifacts.md): the plan's total, the milestone's bar and dev-days, the story in its milestone's track, and a change-log row; then the wrap;
 - the task file, its row on the sprint's board in its place, the new Capacity, and a log row in the sprint's README: "Add a task" wrote <ID>: <n> dev-days;
 - on each issue or deferred item it takes, `Status: addressed by <ID>` and a log row;
-- then run `node <this file's folder>/../../method/scripts/check-sprint.mjs <the project's folder>`, and after a new story or a change `check-plan.mjs` and `check-architecture.mjs` from the same folder, and fix each fault until each ends with "0 faults".
+- then run `node <this file's folder>/../../method/scripts/check-sprint.mjs <the project's folder>`, and after a new story or a change `check-plan.mjs` and `check-architecture.mjs` from the same folder, and fix each fault until each ends with "0 faults";
+- where the sprint rules turn GitHub issues on, send, as `../../method/references/trackers.md` says.
 
 Then go back to the step that sent you here, or to Next step. Its closing reply names the task, with its id, title, story, days, dependencies and Takes, its place on the board, and the new capacity against the sprint's size; a new story's line, with its place in the roadmap and its module; and each change, with what you wrote for it.

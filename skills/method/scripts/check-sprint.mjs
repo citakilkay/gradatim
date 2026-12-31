@@ -27,7 +27,9 @@
 //   sprint it came after, a link to its report of that sprint, which exists, and its picks, whose stories the
 //   plan holds;
 // - no slot "<…>" is left, in the issues and the deferred items too, and check-docs' faults in these folders
-//   count.
+//   count;
+// - the rules' line on GitHub issues, where there is one, is in one of its two forms (TRK-1), and a task's Takes may
+//   name an issue on GitHub, as `#12`, beside the files.
 // It also says where a review stands (REV-2), in a line before its summary, while no sprint is open and none is a
 // draft: the Days of each task `completed` or `completed-as-partial` in the sprints closed after the one that the
 // last review's row names, or in all of them with no review yet. From 40 dev-days a review is open, from 50 due.
@@ -46,6 +48,7 @@
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ruleOf } from './github-issues.mjs';
 import { cellsOf, cellText, checkDocs, docsFolder, headerValue, inFolder, linkTarget, mapRows, ownUpToOf, projectFiles, relativeLinks, reviewsOf, sealedDocuments, slotIn, tablesIn, unfencedLines } from './check-docs.mjs';
 
 const STORY_ID = /(?<![\w./-])(M\d+|P\d+\.\d+)(?![./-]?\w)/g;
@@ -160,6 +163,9 @@ export function checkSprint(dir, { docs } = {}) {
     const rules = partOf(doc, 'The rules');
     if (rules && !SIZE.test(under(doc, rules).lines.map(([, raw]) => raw).join(' ')))
       fault(RULES, rules.line, 'missing part', 'its rules give no size: "about <a> to <b> senior dev-days"');
+    // No line on GitHub issues is fine: the question wasn't asked yet, or origin isn't on GitHub (TRK-1).
+    const tracked = ruleOf(read(RULES));
+    if (tracked?.fault) fault(RULES, tracked.line, 'rules', tracked.fault);
     const log = partOf(doc, 'Change log');
     if (log && !under(doc, log).tables.some((t) => t.header.join('|') === LOG))
       fault(RULES, log.line, 'missing part', 'its change log has no table with the columns Date and Change');
@@ -431,7 +437,9 @@ export function checkSprint(dir, { docs } = {}) {
         // A file name may hold letters of any language.
         const names = [...raw.matchAll(/[\p{L}\p{N}_.-]+\.md/gu)].map((m) => m[0]);
         const rest = raw.replace(/`[^`]+`/g, '').replace(/[\s,;]+/g, '');
-        if (names.length === 0 || rest !== '') fault(t.file, takes?.line ?? 1, 'takes', `its Takes, "${cellText(raw)}", is neither — nor the names of files in backticks`);
+        // An issue on GitHub that the task took, as `#12` (TRK-1).
+        const numbers = [...raw.matchAll(/`#\d+`/g)];
+        if ((names.length === 0 && numbers.length === 0) || rest !== '') fault(t.file, takes?.line ?? 1, 'takes', `its Takes, "${cellText(raw)}", is neither — nor the names of files, or GitHub issues as \`#12\`, in backticks`);
         const taken = new Set();
         for (const name of names) {
           const path = [ISSUES, DEFERRED].map((items) => `${items}/${name}`).find(has);

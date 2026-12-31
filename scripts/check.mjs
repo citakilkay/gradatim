@@ -263,7 +263,7 @@ if (version && !changelog.includes(`## [${version}]`)) error('CHANGELOG.md', `no
 // The frontmatter keys a Gradatim skill may use: the Agent Skills spec's, less `allowed-tools`,
 // whose values are one host's tool names, and `compatibility`, a host's needs. Every host reads the
 // frontmatter, so behaviour for one host goes in a file only that host reads
-// (skills/method/references/writing-rules.md, rule 5).
+// (docs/authoring/writing-rules.md, rule 5).
 const FRONTMATTER_KEYS = ['name', 'description', 'license', 'metadata'];
 // The frontmatter's reader, parseFrontmatter, is in ./frontmatter.mjs, which the guides' script reads too (REL-1).
 
@@ -378,6 +378,9 @@ if (skillsSh) {
 // The sample's states hold a made-up project's files, whose links are that project's
 // (tests/sample/README.md), so their links aren't checked here: the tests check them as projects.
 const SAMPLE_LAYER = /^tests\/sample\/[^/]+\//;
+// The writing rules, the checklist and the skill template, which only a skill's author reads: out of skills/, so that no
+// run meets them, and public with it (MTH-22).
+const AUTHORING = 'docs/authoring/';
 const markdownFiles = files.filter((file) => file.endsWith('.md') && !SAMPLE_LAYER.test(file)).map((file) => join(root, file));
 // A skill that only the tests load links as if it sat in skills/, where the runner puts it.
 const TEST_SKILL_FILE = /^tests\/skills\/([^/]+)\/(.+)$/;
@@ -417,6 +420,11 @@ for (const file of markdownFiles) {
     const isSkill = shown(file).startsWith('skills/') || TEST_SKILL_FILE.test(shown(file));
     if (isSkill && relative(skillsRoot, target).startsWith('..') && relative(testSkillsRoot, target).startsWith('..')) {
       report('leaves skills/, which a host may install alone');
+      continue;
+    }
+    // The authors' files link only what goes public with them: the skills, and each other.
+    if (shown(file).startsWith(AUTHORING) && !['skills/', AUTHORING].some((folder) => shown(target).startsWith(folder))) {
+      report(`leaves skills/ and ${AUTHORING}, which go public together`);
       continue;
     }
     const fault = targetFault(root, target, fragment);
@@ -515,13 +523,14 @@ else {
   }
 }
 
-// Every Markdown file in skills/ but the maps and the writing rules, which name what the rest may not.
+// Every Markdown file in skills/ and of the authors' files, but the maps and the writing rules, which name what the
+// rest may not.
 const portableFiles = files.filter(
   (file) =>
-    (file.startsWith('skills/') || file.startsWith('tests/skills/')) &&
+    ['skills/', 'tests/skills/', AUTHORING].some((folder) => file.startsWith(folder)) &&
     file.endsWith('.md') &&
     !isMap(file) &&
-    file !== 'skills/method/references/writing-rules.md',
+    file !== `${AUTHORING}writing-rules.md`,
 );
 for (const file of portableFiles) {
   readFileSync(join(root, file), 'utf8')
@@ -540,7 +549,7 @@ for (const file of portableFiles) {
 // gives models gives each kind exactly one, and Claude Code's map gives them.
 const kinds = existsSync(capabilitiesFile) ? kindsIn(readFileSync(capabilitiesFile, 'utf8')) : [];
 if (existsSync(capabilitiesFile) && kinds.length === 0) error(shown(capabilitiesFile), `no table of the kinds of a subagent's job, headed "Kind"`);
-for (const file of portableFiles.filter((file) => file !== 'skills/method/references/checklist.md'))
+for (const file of portableFiles.filter((file) => file !== `${AUTHORING}checklist.md`))
   readFileSync(join(root, file), 'utf8')
     .split(/\r?\n/)
     .forEach((line, index) => {
@@ -727,6 +736,15 @@ else {
   if (bytes > ARTIFACTS_BYTES) warn(shown(artifactsFile), `${bytes} bytes; it stays under ${ARTIFACTS_BYTES}, since each step that makes an artifact reads it`);
 }
 
+// How a step sends tasks to GitHub (TRK-1) stays small: only a project with issues on reads it, at each step that sends.
+const trackersFile = join(referencesDir, 'trackers.md');
+const TRACKERS_BYTES = 3000;
+if (!existsSync(trackersFile)) error(shown(trackersFile), `missing`);
+else {
+  const bytes = Buffer.byteLength(readFileSync(trackersFile, 'utf8'));
+  if (bytes > TRACKERS_BYTES) warn(shown(trackersFile), `${bytes} bytes; it stays under ${TRACKERS_BYTES}, since each step that sends reads it`);
+}
+
 // ---- Contract -------------------------------------------------------------------------------
 
 // Every skill follows the contract's shape (MTH-2's design, decision 16; writing-rules.md, rules
@@ -765,7 +783,8 @@ const CLOSING_QUESTION = 'Are you satisfied with this, and do we agree on it?';
 // AGENTS.md; the template holds it too.
 const PROJECT_SENTENCE = "The project's `AGENTS.md` is this folder's, the main repository's that it names, or, in a folder no repository holds, the one in a repository just below it with the line \"The documents flow top-down: …\"; each `docs/` path is then that repository's. If none holds that line, this folder holds no Gradatim project:";
 const OWN_PROJECT_WORDING = ['init-project', 'method', 'draft-pr', 'hello'];
-const skillTemplate = join(referencesDir, '..', 'assets', 'skill-template.md');
+const skillTemplate = join(root, AUTHORING, 'skill-template.md');
+if (!existsSync(skillTemplate)) error(shown(skillTemplate), `missing`);
 if (existsSync(skillTemplate) && !readFileSync(skillTemplate, 'utf8').includes(PROJECT_SENTENCE))
   error(shown(skillTemplate), `Start doesn't say where the project's AGENTS.md is, word for word: "${PROJECT_SENTENCE} …" (INI-2)`);
 if (existsSync(skillTemplate) && !readFileSync(skillTemplate, 'utf8').includes(`\n\n${WHOLE_SET_LINE}\n\n`))
